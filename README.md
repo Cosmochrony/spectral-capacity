@@ -12,11 +12,9 @@ modes under bounded flux, the spectral capacity functional measures the
 ## Core Result
 
 For a finite group $G$ with symmetric generating set $S$, the **spectral capacity**
-of the Cayley graph $\Gamma(G,S)$  is defined as
+of the Cayley graph $\Gamma(G,S)$ is defined as
 
-\[
-C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}
-\]
+$C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}$
 
 where
 
