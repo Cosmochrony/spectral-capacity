@@ -11,8 +11,8 @@ modes under bounded flux, the spectral capacity functional measures the
 
 ## Core Result
 
-For a finite group \(G\) with symmetric generating set \(S\), the **spectral capacity**
-of the Cayley graph \(\Gamma(G,S)\) is defined as
+For a finite group $G$ with symmetric generating set $S$, the **spectral capacity**
+of the Cayley graph $\Gamma(G,S)$  is defined as
 
 \[
 C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}
@@ -20,9 +20,9 @@ C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lamb
 
 where
 
-- \(\rho\) runs over the irreducible representations of \(G\)
-- \(\lambda_\rho\) is the Laplacian eigenvalue in sector \(\rho\)
-- \((\dim\rho)^2\) is the Peter–Weyl multiplicity of the sector in \(\ell^2(G)\)
+- $\rho$  runs over the irreducible representations of $G$ 
+- $\lambda_\rho$  is the Laplacian eigenvalue in sector $\rho$ 
+- $(\dim\rho)^2$  is the Peter–Weyl multiplicity of the sector in $\ell^2(G)$ 
 
 This functional corresponds to the **Peter–Weyl weighted sum of admissible
 mode amplitudes**:
@@ -37,7 +37,7 @@ of the relational substrate under bounded-flux constraints. :contentReference[oa
 ## Interference and Penalised Variants
 
 A naive aggregation over sectors introduces an artefact:
-constructive alignment between the generating set \(S\) and certain
+constructive alignment between the generating set $S$  and certain
 representations can artificially lower eigenvalues and inflate capacity.
 
 To correct for this effect, interference-penalised variants are introduced.
@@ -67,7 +67,7 @@ analytic continuity. :contentReference[oaicite:1]{index=1}
 
 ## Binary-Polyhedral Maximality Conjecture
 
-Using the penalised functional \(C_\alpha\), we investigate whether
+Using the penalised functional $C_\alpha$ , we investigate whether
 **binary polyhedral groups**
 
 Q₈ ⊂ 2T ⊂ 2O ⊂ 2I ⊂ SU(2)
@@ -77,7 +77,7 @@ maximise spectral capacity among finite groups of comparable order
 and generating-set size.
 
 Preliminary computations at fixed valence show that the interference-penalised
-functional restores the quaternionic advantage of \(Q₈\) and suggests that
+functional restores the quaternionic advantage of $Q₈$  and suggests that
 binary polyhedral groups occupy privileged positions in the admissibility
 hierarchy.
 
@@ -118,7 +118,7 @@ This framework is:
 - representation-theoretic
 - compatible with spectral admissibility
 - analytically computable for finite groups
-- extensible to large-\(p\) Ramanujan graph families
+- extensible to large-\(p$  Ramanujan graph families
 
 It does not assume:
 
