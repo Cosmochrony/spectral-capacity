@@ -25,9 +25,7 @@ where
 This functional corresponds to the **Peter–Weyl weighted sum of admissible
 mode amplitudes**:
 
-\[
-C(G,S) \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}.
-\]
+$C(G,S) \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$.
 
 It therefore quantifies the **total admissible spectral capacity**
 of the relational substrate under bounded-flux constraints. :contentReference[oaicite:0]{index=0}
@@ -42,23 +40,13 @@ To correct for this effect, interference-penalised variants are introduced.
 
 ### Hard-threshold capacity
 
-\[
-C_0(G,S)=
-\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}
-\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}
-\mathbf{1}[\mu_\rho\le0]
-\]
+$C_0(G,S)= \sum_{\rho\in\widehat{G},\,\lambda_\rho>0} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \mathbf{1}[\mu_\rho\le0]$
 
 Only neutral or negatively aligned sectors contribute.
 
 ### Soft penalised capacity
 
-\[
-C_\alpha(G,S)=
-\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}
-\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}
-e^{-\alpha \max(\mu_\rho,0)}
-\]
+$C_\alpha(G,S)= \sum_{\rho\in\widehat{G},\,\lambda_\rho>0} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} e^{-\alpha \max(\mu_\rho,0)}$
 
 This smoothly suppresses constructively aligned sectors while preserving
 analytic continuity. :contentReference[oaicite:1]{index=1}
@@ -69,7 +57,6 @@ Using the penalised functional $C_\alpha$ , we investigate whether
 **binary polyhedral groups**
 
 Q₈ ⊂ 2T ⊂ 2O ⊂ 2I ⊂ SU(2)
-
 
 maximise spectral capacity among finite groups of comparable order
 and generating-set size.
