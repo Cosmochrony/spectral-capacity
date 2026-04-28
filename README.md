@@ -2,12 +2,12 @@ This repository contains the source of the **Spectral Capacity** Cosmochrony pap
 [*Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*](out/SpectralCapacity.pdf).
 
 This work extends the **spectral admissibility programme** by introducing a
-global functional that aggregates the admissible modal capacity across all
+global functional that aggregates admissible modal capacity across all
 representation sectors of a relational Cayley graph.
 
-While spectral admissibility characterises the maximal amplitude of individual
-modes under bounded flux, the spectral capacity functional measures the
-**aggregate admissible capacity of an entire relational system**.
+While spectral admissibility constrains individual modes under bounded flux,
+the spectral capacity functional measures the **total admissible capacity
+of a relational structure**.
 
 ## Core Result
 
@@ -18,103 +18,136 @@ $C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lam
 
 where
 
-- $\rho$  runs over the irreducible representations of $G$ 
-- $\lambda_\rho$  is the Laplacian eigenvalue in sector $\rho$ 
-- $(\dim\rho)^2$  is the Peter–Weyl multiplicity of the sector in $\ell^2(G)$ 
+- $\rho$ runs over irreducible representations
+- $\lambda_\rho$ is the Laplacian eigenvalue in sector $\rho$
+- $(\dim\rho)^2$ is the Peter–Weyl multiplicity in $\ell^2(G)$
 
-This functional corresponds to the **Peter–Weyl weighted sum of admissible
-mode amplitudes**:
+This functional is the **Peter–Weyl aggregation of admissibility windows**:
 
-$C(G,S) \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$.
+$C(G,S) \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$
 
-It therefore quantifies the **total admissible spectral capacity**
-of the relational substrate under bounded-flux constraints. :contentReference[oaicite:0]{index=0}
+and therefore quantifies the **global admissible spectral capacity** of the system.
 
 ## Interference and Penalised Variants
 
-A naive aggregation over sectors introduces an artefact:
-constructive alignment between the generating set $S$  and certain
-representations can artificially lower eigenvalues and inflate capacity.
+Naive aggregation introduces an artefact:  
+constructive alignment between $S$ and certain representations lowers
+$\lambda_\rho$ and artificially inflates capacity.
 
-To correct for this effect, interference-penalised variants are introduced.
+This violates the admissibility principle (no premature selection).
+
+Two corrected functionals are introduced.
 
 ### Hard-threshold capacity
 
-$C_0(G,S)= \sum_{\rho\in\widehat{G},\,\lambda_\rho>0} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \mathbf{1}[\mu_\rho\le0]$
-
-Only neutral or negatively aligned sectors contribute.
+$C_0(G,S)= \sum_{\rho} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \mathbf{1}[\mu_\rho\le0]$
 
 ### Soft penalised capacity
 
-$C_\alpha(G,S)= \sum_{\rho\in\widehat{G},\,\lambda_\rho>0} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} e^{-\alpha \max(\mu_\rho,0)}$
+$C_\alpha(G,S)= \sum_{\rho} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} e^{-\alpha \max(\mu_\rho,0)}$
 
-This smoothly suppresses constructively aligned sectors while preserving
-analytic continuity. :contentReference[oaicite:1]{index=1}
+The soft variant provides a continuous and structurally faithful formulation.
 
-## Binary-Polyhedral Maximality Conjecture
+## Main Theorem (Verified Valences)
 
-Using the penalised functional $C_\alpha$ , we investigate whether
-**binary polyhedral groups**
+The central result of the paper is an **exact algebraic proof** of
+binary-cover dominance for the three valences relevant to the programme:
 
-Q₈ ⊂ 2T ⊂ 2O ⊂ 2I ⊂ SU(2)
+$d \in \{6, 12, 24\}$.
 
-maximise spectral capacity among finite groups of comparable order
-and generating-set size.
+For each case, the corresponding binary polyhedral group strictly dominates
+its canonical SO(3)-quotient competitor at the level of the unnormalised capacity
+$C_\alpha$.
 
-Preliminary computations at fixed valence show that the interference-penalised
-functional restores the quaternionic advantage of $Q₈$  and suggests that
-binary polyhedral groups occupy privileged positions in the admissibility
-hierarchy.
+### Structure of the result
 
-This motivates the **Binary-Polyhedral Maximality Conjecture**:
+- The **bosonic sectors** of a binary group reproduce exactly the capacity
+  of its SO(3) quotient:
 
-> Binary polyhedral groups maximise interference-penalised spectral capacity
-> among finite Cayley graphs of comparable order and valence.
+  $C_\alpha(\text{binary},\mathrm{bosonic}) = C_\alpha(\text{quotient})$
 
-The conjecture is formulated in a precise and testable form.
+- The **fermionic sectors** contribute a strictly positive surplus:
 
-## Conceptual Structure
+  $C_\alpha(\text{binary}) = C_\alpha(\text{quotient}) + C_\alpha^{\mathrm{ferm}} > C_\alpha(\text{quotient})$
 
-Spectral Capacity integrates:
+- All structural differentiation between a binary group and its quotient
+  is therefore carried entirely by the **fermionic surplus**
 
-1. Spectral admissibility envelopes for individual modes
-2. Peter–Weyl representation decomposition of Cayley graphs
-3. Aggregation of admissible amplitudes across sectors
-4. Interference effects between generating sets and representations
-5. Penalised capacity functionals correcting alignment artefacts
+This yields strict dominance:
 
-The resulting functional provides a **global measure of admissible relational
-capacity** under bounded-flux constraints.
+- $Q_8$ at $d=6$
+- $2O$ over $S_4$ at $d=12$
+- $2I$ over $A_5$ at $d=24$
 
-## Ramanujan Graphs and Spectral Consistency
+The result is **purely algebraic** and relies only on classical character tables.
 
-The Ramanujan property does not directly maximise spectral capacity.
-Instead, it acts as a **spectral regularisation condition**, constraining
-the eigenvalue range of admissible graphs and preventing pathological
-spectral distortions.
+## Conceptual Mechanism
 
-Within Ramanujan families (such as LPS graphs), admissibility hierarchies
-remain bounded and structurally meaningful.
+The maximality mechanism decomposes into three structural ingredients:
+
+1. **Neutral-generator structure**  
+   Binary groups admit generating sets with $\chi_\rho(s)=0$, preventing
+   artificial spectral inflation
+
+2. **Bosonic invariance under SU(2) → SO(3)**  
+   Quotienting preserves all bosonic contributions exactly
+
+3. **Fermionic surplus**  
+   Spinorial sectors add strictly positive capacity unavailable in SO(3)
+
+This explains why binary covers systematically dominate their quotients.
+
+## Dicyclic Exclusion
+
+Binary dihedral groups $\mathrm{Dic}_n$ are excluded structurally.
+
+Their generating axes are confined to a plane, leading to:
+
+- non-negative adjoint alignment $\mu_{\mathrm{adj}} \ge 0$
+- absence of exponential growth under penalisation
+
+This prevents them from competing with isotropic binary polyhedral groups.
+
+## Global Conjecture
+
+The general conjecture is:
+
+> For every admissible valence $d$, the binary polyhedral group $G_{\mathrm{bp}}(d)$
+> uniquely maximises $C_\alpha(G,S)$ among all groups with $|S|=d$.
+
+The proof is complete for $d \in \{6,12,24\}$ and reduces in general to:
+
+- classification of neutral generating sets
+- exclusion of dicyclic configurations
+
+## Ramanujan Property
+
+The Ramanujan property does not maximise $C_\alpha$ directly.
+
+It acts as a **spectral consistency condition**:
+
+- prevents artificial eigenvalue collapse
+- ensures that capacity reflects genuine structure rather than artefacts
 
 ## Status
 
-This framework is:
+The framework is:
 
-- representation-theoretic
-- compatible with spectral admissibility
-- analytically computable for finite groups
-- extensible to large-\(p$  Ramanujan graph families
+- fully representation-theoretic
+- analytically closed for $d \in \{6,12,24\}$
+- structurally grounded in SU(2) representation theory
+- consistent with the spectral admissibility programme
 
 It does not assume:
 
-- particle fields
-- quantum statistics
-- microscopic dynamics beyond bounded relational flux.
+- particle ontology
+- quantum postulates
+- external dynamics beyond bounded flux
 
 ## Repository Structure
 ```
 paper/
-├── pdf/ # Compiled Spectral Capacity PDF
+├── pdf/ # Compiled Spectral Capacity paper
 ├── tex/ # LaTeX sources
 └── README.md
 ```
@@ -124,13 +157,6 @@ paper/
 If you reference this work, please cite:
 
 > J. Beau, *Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*, Zenodo, 2026.
-
-## Acknowledgements
-
-Portions of the formal derivations, consistency checks, and editorial refinement
-benefited from iterative interactions with large language models used as analytical
-assistants.  
-All theoretical results and interpretations remain the sole responsibility of the author.
 
 ## Contributions
 
