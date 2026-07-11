@@ -31,7 +31,7 @@
   \begin{abstract}
     The bounded-flux admissibility constraint of the Cosmochrony framework assigns to each
     spectral sector $\rho$ of a finite Cayley graph a maximal effective amplitude
-    $A^{\max}_{\rho} = c_{\chi}/\sqrt{\lambda_{\rho}}$.
+    $A^{\max}_{\rho} = c_{\mathrm{BI}}/\sqrt{\lambda_{\rho}}$.
     Aggregated over all irreducible sectors with Peter\textendash Weyl multiplicities
     $(\dim\rho)^{2}$, this local constraint defines a global functional
     $C(G,S) = \sum_{\rho} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$ on finite group structures.
@@ -74,10 +74,10 @@
       irreducible sector $\rho \in \widehat{G}$ of a finite Cayley graph $\Gamma(G, S)$
       a maximal effective amplitude
       \begin{equation}
-        A^{\max}_{\rho} = \frac{c_{\chi}}{\sqrt{\lambda_{\rho}}},
+        A^{\max}_{\rho} = \frac{c_{\mathrm{BI}}}{\sqrt{\lambda_{\rho}}},
       \end{equation}
       where $\lambda_{\rho} = |S| - \mu_{\rho}$ is the Laplacian eigenvalue of $\rho$ and
-      $c_{\chi}$ is the Born\textendash Infeld saturation constant~\cite{Beau2026c}.
+      $c_{\mathrm{BI}}$ is the Born\textendash Infeld saturation constant~\cite{Beau2026c}.
       The main result of the one-mode analysis is that the spin-$\frac{1}{2}$ sector achieves
       the largest $A^{\max}_{\rho}$ on $Q_{8}$, $2I$, and every member of the LPS family:
       this is a local statement, sector by sector.
@@ -98,7 +98,7 @@
       \begin{equation}
         \label{eq:C-def}
         C(G, S)
-        = \frac{1}{c_{\chi}} \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
+        = \frac{1}{c_{\mathrm{BI}}} \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
         (\dim\rho)^{2}\, A^{\max}_{\rho}
         = \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
         \frac{(\dim\rho)^{2}}{\sqrt{\lambda_{\rho}}}.
@@ -188,11 +188,11 @@
       The weight $(\dim\rho)^2$ is the Peter--Weyl multiplicity: in
       $\ell^2(G)$ each irrep $\rho$ appears with multiplicity $(\dim\rho)^2$,
       so $\CC(G,S)$ is precisely the sum of one-mode capacity contributions
-      $c_\chi / \sqrt{\lambda_\rho}$, each weighted by its $\ell^2(G)$
+      $c_{\mathrm{BI}} / \sqrt{\lambda_\rho}$, each weighted by its $\ell^2(G)$
       multiplicity.
       Concretely,
       \begin{equation}
-        \CC(G,S) = \frac{1}{c_\chi} \sum_{\rho \neq \mathbf{1}}
+        \CC(G,S) = \frac{1}{c_{\mathrm{BI}}} \sum_{\rho \neq \mathbf{1}}
         (\dim\rho)^2 \, A^{\max}_\rho,
         \label{eq:C-Amax}
       \end{equation}
@@ -260,7 +260,7 @@
       with $S$: sectors where the generating set does not constructively excite
       the mode.
       In these sectors, $\lambda_\rho \geq |S|$, so the admissibility window
-      is at most $c_\chi / \sqrt{|S|}$ — genuinely controlled.
+      is at most $c_{\mathrm{BI}} / \sqrt{|S|}$ — genuinely controlled.
       Sectors with $\mu_\rho = 0$ exactly (such as the quaternionic sector of
       $Q_8$) satisfy the condition and contribute maximally within their
       dimension class.
@@ -1068,7 +1068,7 @@ $\det\circ\rho \equiv 1$, which may be verified directly.
         \end{equation}
         In particular, $A^{\max}_\rho \le \|\hat{A}_\rho\|_F \le \sqrt{d}/\dim\rho$, and
         \begin{equation}\label{eq:plancherel-cap}
-          \CC_\alpha(G,S) \;\le\; \frac{d}{c_\chi}
+          \CC_\alpha(G,S) \;\le\; \frac{d}{c_{\mathrm{BI}}}
           \qquad \text{for all } \alpha \ge 0.
         \end{equation}
       \end{lemma}
@@ -1138,19 +1138,19 @@ $\det\circ\rho \equiv 1$, which may be verified directly.
           \Delta'(\alpha)
           \;=\;\;
           &\underbrace{
-            9\cdot\frac{A^{\max}_{\mathrm{adj}}}{c_\chi}
+            9\cdot\frac{A^{\max}_{\mathrm{adj}}}{c_{\mathrm{BI}}}
             \cdot\tfrac{1}{3}\,e^{\alpha/3}
           }_{\text{adjoint sector of }2I,\;>0} \nonumber \\[6pt]
           &\quad+\;
           \underbrace{
             \sum_{\substack{\rho \ne 1,\,\mathrm{adj} \\ \rho \in \mathrm{Irr}(2I)}}
-            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_\chi}
+            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_{\mathrm{BI}}}
             \cdot|\mu_\rho|\,e^{\alpha|\mu_\rho|}
           }_{\ge\,0\ \text{(all }\mu_\rho < 0\text{ for }2I)}
           \;+\;
           \underbrace{
             \sum_{\rho \ne 1,\,\mathrm{Dic}_n}
-            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_\chi}
+            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_{\mathrm{BI}}}
             \cdot\mu_\rho\,e^{-\alpha\mu_\rho}
           }_{\ge\,0\ \text{(all }\mu_\rho \ge 0)}.
         \end{align}
@@ -1159,9 +1159,9 @@ $\det\circ\rho \equiv 1$, which may be verified directly.
         $\inf_{\alpha > 0}\Delta(\alpha) = \lim_{\alpha \to 0^+}\Delta(\alpha) = \Delta(0)$.
 
         \textit{Step~3 (base case $\alpha = 0$).}
-        Lemma~\ref{lem:plancherel} gives $\CC_0(\mathrm{Dic}_n,S) \le d/c_\chi$,
+        Lemma~\ref{lem:plancherel} gives $\CC_0(\mathrm{Dic}_n,S) \le d/c_{\mathrm{BI}}$,
         uniformly in~$n$.
-        The value $\CC_0(2I,S_{2I}) > d/c_\chi$ is verified by direct computation
+        The value $\CC_0(2I,S_{2I}) > d/c_{\mathrm{BI}}$ is verified by direct computation
         (Table~\ref{tab:d24}); this inequality is stable under small perturbations
         of~$S_{2I}$, confirming that it is not a fine-tuned effect.
         Hence $\Delta(0) > 0$.
@@ -1178,7 +1178,7 @@ $\det\circ\rho \equiv 1$, which may be verified directly.
     \item The spectral capacity $\CC(G,S)$ is the natural Peter--Weyl
     aggregate of per-sector admissibility windows.
     It reduces to $\sum_{\rho \neq \mathbf{1}} (\dim\rho)^2
-    A^{\max}_\rho / c_\chi$, making the physical content
+    A^{\max}_\rho / c_{\mathrm{BI}}$, making the physical content
     transparent.
 
     \item The naive functional $\CC$ is inflated by sectors with
