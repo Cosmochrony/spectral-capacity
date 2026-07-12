@@ -1,5 +1,5 @@
 This repository contains the source of the **Spectral Capacity** Cosmochrony paper  
-[*Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*](out/SpectralCapacity.pdf).
+*Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*.
 
 This work extends the **spectral admissibility programme** by introducing a
 global functional that aggregates admissible modal capacity across all
