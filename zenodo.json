@@ -3,6 +3,5 @@
   "web_url": "https://cosmochrony.org/science/spectral/program/capacity/",
   "main_tex": "tex/SpectralCapacity.tex",
   "zenodo_id": 18945273,
-  "doi": "10.5281/zenodo.18945273",
-  "version": "1.15.1"
+  "doi": "10.5281/zenodo.18945273"
 }
