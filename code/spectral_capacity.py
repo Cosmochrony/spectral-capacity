@@ -200,6 +200,26 @@ def table_d24():
     for n in (60, 120, 480):
         S = [x for k in range(1, 13) for x in (k, n - k)]
         row(cyclic(n), S, f"Z_{n}, S={{±1,...,±12}}")
+    # A5 (five-cycles) against 2I (order-10 elements): crossing of the normalised capacities
+    f = lambda a: (capacities(A5, A5.by_order(5), (a,))[0][0] / A5.n
+                   - capacities(I2, I2.by_order(10), (a,))[0][0] / I2.n)
+    lo, hi = 0.0, 0.25
+    assert f(lo) < 0 < f(hi)
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+    print(f"normalised A5 - 2I(ord10) changes sign at alpha* = {lo:.7f}"
+          f" (2I leads for alpha < alpha*, A5 for alpha > alpha*)")
+    # a generating set of 2I that is not a class union: 8 elements each of order 3, 4 and 6
+    p, q = PHI / 2, 1 / (2 * PHI)
+    reps = [(H, 0, -p, -q), (H, -q, 0, -p), (H, -p, q, 0), (H, -H, -H, H),
+            (0, q, -p, H), (0, -p, H, q), (0, -p, -H, -q), (0, H, -q, -p),
+            (-H, H, H, -H), (-H, 0, -p, -q), (-H, -q, 0, -p), (-H, -p, q, 0)]
+    S = [I2.idx[qkey(x)] for x in reps]
+    S = S + [I2.inv[x] for x in S]
+    assert len(set(S)) == 24 and I2.generated(S) == I2.n
+    print("orders in S:", sorted(I2.order[x] for x in S))
+    row(I2, S, "2I, S=8 each of orders 3, 4, 6")
 
 
 def neutral_counterexample():
@@ -227,9 +247,9 @@ def neutral_counterexample():
         ja2 = D.table[ja, a]
         S = [j, D.inv[j], ja, D.inv[ja], ja2, D.inv[ja2]]
         assert all(abs(D.elems[s][0]) < 1e-9 for s in S)  # traceless (neutral) generators
-        Ca, _ = capacities(D, S, al)
+        Ca, C0 = capacities(D, S, al)
         print(f"Dic_{n:<3}|G|={D.n:<4}<S>={D.generated(S):<4}"
-              + ", ".join(f"a={a:g}:{v:.3f}" for a, v in zip(al, Ca)))
+              + ", ".join(f"a={a:g}:{v:.3f}" for a, v in zip(al, Ca)) + f", C_0:{C0:.3f}")
 
 
 def lift_check():

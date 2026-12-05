@@ -9,8 +9,8 @@ singles out binary polyhedral groups. Version 3.0 answers that it does not.
 
 Versions 1.0–2.1 were titled *Spectral Capacity Functional and the Binary-Polyhedral Maximality
 Conjecture*. They claimed that binary polyhedral groups maximise the penalised capacity at fixed
-valence, proved it for $d \in \{6, 12, 24\}$, and extended it to all finite subgroups of
-$\mathrm{SU}(2)$ with neutral generators. Version 3.0 recomputes every value by explicit
+valence, claimed a proof for $d \in \{6, 12, 24\}$, and extended the claim to all finite subgroups
+of $\mathrm{SU}(2)$ with neutral generators. Version 3.0 recomputes every value by explicit
 diagonalisation of the Cayley Laplacian (`code/spectral_capacity.py`) and withdraws:
 
 - the valence-6 maximality of $Q_8$ (former Theorem, part (i)) and the claim that every competitor
@@ -62,9 +62,13 @@ This compares a double cover only with its own quotient.
 
 - $d = 6$: $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum $0, 6^4, 8^3$;
   $\mathrm{Dic}_3$ has $C_\alpha = 4.3712 > 2.6937 = C_\alpha(Q_8)$ for every $\alpha$.
-- Every even valence $d = 2m$: $C_\alpha(\mathbb{Z}_n, \{\pm1,\dots,\pm m\}) \to \infty$ as $n \to \infty$ (proved).
-- $d = 24$: in normalised capacity $C_{\alpha,\mathrm{sc}} = C_\alpha/(|G|\sqrt{d})$, $A_5$ exceeds
-  $2I$ for every $\alpha \ge 0.0254$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
+- Every even valence $d = 2m$: $C_\alpha(\mathbb{Z}_n, \{\pm1,\dots,\pm m\})$ and its normalised form
+  $C_{\alpha,\mathrm{sc}} = C_\alpha/(|G|\sqrt{d})$ tend to infinity as $n \to \infty$ (proved).
+- $d = 24$: in normalised capacity, $A_5$ (five-cycles) exceeds $2I$ with its order-10 elements for
+  every $\alpha > \alpha^\ast \approx 0.02542$, and $\mathbb{Z}_{120}$ exceeds both class-union
+  generating sets of $2I$ for every $\alpha$. A generating set of $2I$ that is not a class union
+  (eight elements each of orders 3, 4 and 6) exceeds both $A_5$ and $\mathbb{Z}_{120}$: capacity is
+  a property of the pair $(G, S)$, not of the group.
 - Neutral generators, $d = 6$: every neutral generating set of $2I$ has $C_\alpha \le 54.754$,
   while $\mathrm{Dic}_{80}$ has $C_\alpha > 92.65$ for every $\alpha$ (not every binary dihedral
   group does: $\mathrm{Dic}_3$ gives $4.37$).

@@ -41,15 +41,18 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     interference-penalised variant $C_\alpha$ downweights sectors constructively aligned with the
     generating set.
     Earlier versions of this paper claimed that binary polyhedral groups maximise $C_\alpha$ at
-    fixed valence, proved it for $d \in \{6, 12, 24\}$, and extended it to all finite subgroups of
-    $\mathrm{SU}(2)$ with neutral generators.
+    fixed valence, claimed a proof for $d \in \{6, 12, 24\}$, and extended the claim to all finite
+    subgroups of $\mathrm{SU}(2)$ with neutral generators.
     Version~3.0 recomputes every value by brute-force diagonalisation of the Cayley Laplacian and
     finds that these maximality claims are false.
     At $d = 6$, $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum, and the binary dihedral
     group $\mathrm{Dic}_3$ has larger capacity than $Q_8$ for every $\alpha$.
-    At every even valence, $C_\alpha$ is unbounded over cyclic groups, and in the computed range
-    it grows with the order over binary dihedral groups with neutral generators.
-    At $d = 24$, the normalised capacity of $A_5$ exceeds that of $2I$ for every $\alpha \geq 0.25$.
+    At every even valence, $C_\alpha$ and its normalisation by $|G|$ are unbounded over cyclic
+    groups, and in the computed range $C_\alpha$ grows with the order over binary dihedral groups
+    with neutral generators.
+    At $d = 24$, the normalised capacity of $A_5$ (five-cycles) exceeds that of $2I$ with its
+    order-$10$ elements for every $\alpha > \alpha^\ast \approx 0.02542$, while another generating
+    set of $2I$ exceeds both: capacity is a property of the pair $(G, S)$, not of the group.
     What survives is an exact statement about central lifts.
     If $\widetilde G \to G$ is a central extension of degree two and $\widetilde S$ is a generating
     set of $\widetilde G$, then $C_\alpha(\widetilde G, \widetilde S)$ equals the capacity of the
@@ -93,6 +96,9 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \item the former valence-$6$ and valence-$24$ tables, the Step~B survey table and its
         placeholder figure, and the claim that $2I$ beats $A_5$ by $+37\%$;
       \item the reading of the unnormalised functional as the physically selected one;
+      \item comparisons at $d = 24$ stated for the group $2I$: they hold for its class-union
+        generating sets only, and a generating set of $2I$ that is not a class union exceeds both
+        $A_5$ and $\mathbb{Z}_{120}$ (Table~\ref{tab:d24});
       \item the remark that $S_5$ lies outside the rotational scope (its claims were not
         reproduced, and the conjecture it protected is withdrawn), and the remark ``Why the
         conjecture is plausible''.
@@ -416,19 +422,22 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
           \midrule
           $2I$, order-$10$ elements & 120 & 0.0417 & 0.0299 & 0.0266 & 0.0254 & 0.0252 \\
           $2I$, order-$5$ elements & 120 & 0.0416 & 0.0287 & 0.0239 & 0.0215 & 0.0211 \\
+          $2I$, $S_\ast$ (orders $3, 4, 6$) & 120 & 0.0437 & 0.0392 & 0.0392 & 0.0392 & 0.0392 \\
           $A_5$, five-cycles & 60 & 0.0410 & 0.0323 & 0.0292 & 0.0275 & 0.0273 \\
           $\mathbb{Z}_{120}$, $\{\pm1, \ldots, \pm12\}$ & 120 & 0.0433 & 0.0369 & 0.0358 & 0.0347 & 0.0326 \\
           \bottomrule
         \end{tabular}
         \caption{Normalised penalised capacity $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$
           at valence $d = 24$.
-          Against the order-$10$ set, $2I$ leads $A_5$ only for $\alpha < 0.0254$ (by the closed
+          Against the order-$10$ set, $2I$ leads $A_5$ only for $\alpha < \alpha^\ast \approx 0.02542$
+          ($\alpha^\ast = 0.0254151$; by the closed
           forms of Theorem~\ref{thm:lift-cases}, the normalised difference is proportional to
           $1.2209 + 4.0249\,e^{-4\alpha} - 5.6569\,e^{-6\alpha}$), and $A_5$ leads for every larger
           $\alpha$ (by about $8\%$ at $\alpha = 5$).
-          The cyclic group $\mathbb{Z}_{120}$, of the same order as $2I$, exceeds both in
-          $\CC_{\alpha,\mathrm{sc}}$, and hence also in $\CC_\alpha$ against $2I$, for every
-          $\alpha$.}
+          The cyclic group $\mathbb{Z}_{120}$, of the same order as $2I$, exceeds $A_5$ and both
+          class unions of $2I$ in $\CC_{\alpha,\mathrm{sc}}$ for every $\alpha$.
+          The set $S_\ast$ of $2I$ (eight elements each of orders $3$, $4$ and~$6$, not a union of
+          conjugacy classes; listed in the script) exceeds every other row.}
         \label{tab:d24}
       \end{table}
 
@@ -439,6 +448,15 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       versions are inverted.
       For the unnormalised capacity, $\CC_\alpha(2I) > \CC_\alpha(A_5)$ for every $\alpha$ with
       either class union (Section~\ref{sec:lift}).
+
+      The comparisons of Table~\ref{tab:d24} are between pairs $(G, S)$.
+      The $24$-element symmetric generating set $S_\ast$ of $2I$, made of eight elements of each of
+      the orders $3$, $4$ and~$6$, was found by a local search over $\pm$-pairs and is verified by
+      the script: it generates $2I$, its Laplacian spectrum is
+      $0, 2.3381^{4}, 24^{85}, 25.6619^{4}, 28^{26}$, and its normalised capacity exceeds those of
+      $A_5$ and $\mathbb{Z}_{120}$ for every tabulated $\alpha$.
+      Statements of the form ``$A_5$ (or $\mathbb{Z}_{120}$) exceeds $2I$'' therefore hold for the
+      class-union generating sets of $2I$, not for the group.
 
   \section{The Binary-Polyhedral Maximality Conjecture and Its Status}
     \label{sec:conjecture}
@@ -485,10 +503,15 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
           $Q_8$ is therefore not the unique maximiser.
           Without the restriction to order~$8$, $\mathrm{Dic}_3$ exceeds $Q_8$ in
           $\CC_{\alpha,\mathrm{sc}}$.
-        \item Item~2 is false.
-          $\CC_{\alpha}(A_5)/|A_5| > \CC_\alpha(2I)/|2I|$ for every $\alpha \geq 0.0254$, and the
-          cyclic subgroup $\mathbb{Z}_{120} \subset \mathrm{SU}(2)$ exceeds $2I$ for every
-          $\alpha$ (Table~\ref{tab:d24}).
+        \item Item~2, as stated, is false: the cyclic subgroups $\mathbb{Z}_n \subset
+          \mathrm{SU}(2)$ admit $24$-element symmetric generating sets, and
+          $\CC_\alpha(\mathbb{Z}_n, S_n)/n$ is unbounded in $n$ for every $\alpha$
+          (Proposition~\ref{prop:unbounded}(b)), whereas $2I$ has finitely many generating sets.
+          Under the preamble's restriction to groups of comparable order it is not refuted:
+          $A_5$ (for $\alpha > \alpha^\ast$) and $\mathbb{Z}_{120}$ exceed the class-union
+          generating sets of $2I$, but the generating set $S_\ast$ of $2I$ exceeds both
+          (Table~\ref{tab:d24}), and the maximum over all generating sets of $2I$ was not
+          computed.
         \item Item~3 has not been tested.
       \end{enumerate}
     \end{remark}
@@ -513,7 +536,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       The groups $2O$ and $2I$ have neutral generating sets; $2T$ does not, since its six
       elements of order~$4$ generate only $Q_8$.
       The binary dihedral groups $\mathrm{Dic}_n$ have neutral generating sets as well (for
-      instance $\{\pm j, \pm ja, \pm ja^2\}$, with $a$ of order $2n$).
+      instance $\{\pm j, \pm ja, \pm ja^2\}$, with $a$ of order $2n$ and $n \geq 3$).
       Neutrality therefore does not distinguish the binary polyhedral family, and the capacity
       of neutral generating sets grows with $n$ over $\mathrm{Dic}_n$ in the computed range
       $n \leq 80$ (Section~\ref{sec:withdrawn}).
@@ -591,7 +614,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \label{prop:lift}
         Let $\pi\colon \widetilde G \to G$ be a surjective homomorphism with kernel
         $\{1, z\}$ central of order~$2$.
-        Let $\widetilde S$ be a symmetric multiset in $\widetilde G$ that generates $\widetilde G$,
+        Let $\widetilde S$ be a symmetric multiset in $\widetilde G$ that generates $\widetilde G$
+        and contains neither $1$ nor $z$ (so that $\pi(\widetilde S)$ contains no identity element),
         and let $S = \pi(\widetilde S)$, counted as a multiset ($|S| = |\widetilde S| = d$).
         Write $\ell^2(\widetilde G) = \ell^2_+ \oplus \ell^2_-$ for the decomposition into functions
         even and odd under $f \mapsto f(\cdot\, z)$.
@@ -787,13 +811,13 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \label{rem:normalisation}
         Theorem~\ref{thm:lift-cases} is a statement about the unnormalised capacity.
         Because $|\widetilde G| = 2|G|$, it does not transfer to $\CC_{\alpha,\mathrm{sc}}$: at
-        $d = 24$, $A_5$ has the larger normalised capacity for every $\alpha \geq 0.25$
-        (Table~\ref{tab:d24}).
+        $d = 24$, $A_5$ with its five-cycles has a larger normalised capacity than $2I$ with its
+        order-$10$ elements for every $\alpha > \alpha^\ast \approx 0.02542$ (Table~\ref{tab:d24}).
         Versions~1.0--2.1 attributed this to ``a non-structural scaling factor'' and concluded that
         the unnormalised capacity is the physically meaningful one.
-        That conclusion is not supported: the unnormalised capacity grows with the order of the
-        group at fixed valence (Proposition~\ref{prop:unbounded}), so no normalisation examined
-        here selects binary polyhedral groups.
+        That conclusion is not supported: both the unnormalised and the normalised capacity are
+        unbounded at fixed even valence (Proposition~\ref{prop:unbounded}), so no normalisation
+        examined here selects binary polyhedral groups.
         Which normalisation, if any, carries physical meaning is left open.
       \end{remark}
 
@@ -806,7 +830,15 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \label{prop:unbounded}
         Fix $m \geq 1$, $d = 2m$, $S_n = \{\pm1, \ldots, \pm m\} \subset \mathbb{Z}_n$ for
         $n > 2m$, and $\alpha \geq 0$.
-        Then $\CC_\alpha(\mathbb{Z}_n, S_n) \to \infty$ as $n \to \infty$.
+        Let $c_m = 4\pi^2\sum_{j=1}^m j^2$ and $K_n = \lfloor (n-1)/2 \rfloor$, and let
+        $H_K = \sum_{k=1}^K 1/k$ be the harmonic number.
+        Then:
+        \begin{enumerate}
+          \item[\textup{(a)}] $\CC_\alpha(\mathbb{Z}_n, S_n) \geq 2e^{-\alpha d}\, n\, H_{K_n}/\sqrt{c_m}$,
+            so $\CC_\alpha(\mathbb{Z}_n, S_n) \to \infty$ as $n \to \infty$;
+          \item[\textup{(b)}] $\CC_{\alpha,\mathrm{sc}}(\mathbb{Z}_n, S_n) \geq
+            2e^{-\alpha d}\, H_{K_n}/\sqrt{c_m d}$, so the normalised capacity is also unbounded.
+        \end{enumerate}
       \end{proposition}
 
       \begin{proof}
@@ -814,20 +846,24 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \[
           \lambda_k = 2\sum_{j=1}^m \bigl(1 - \cos(2\pi jk/n)\bigr), \qquad k = 0, \ldots, n-1 .
         \]
-        Using $1 - \cos x \leq x^2/2$,
-        $0 < \lambda_1 = \lambda_{n-1} \leq c_m/n^2$ with $c_m = 4\pi^2\sum_{j=1}^m j^2$.
+        Using $1 - \cos x \leq x^2/2$, for $1 \leq k \leq K_n$ the indices $k$ and $n - k$ are
+        distinct and $0 < \lambda_k = \lambda_{n-k} \leq c_m k^2/n^2$; the eigenvalues are positive
+        because $S_n$ generates $\mathbb{Z}_n$.
         Every weight in~\eqref{eq:Calpha} is at least $e^{-\alpha d}$, so
         \[
-          \CC_\alpha(\mathbb{Z}_n, S_n) \geq \frac{2e^{-\alpha d}}{\sqrt{\lambda_1}}
-          \geq \frac{2e^{-\alpha d}\, n}{\sqrt{c_m}} \longrightarrow \infty .
+          \CC_\alpha(\mathbb{Z}_n, S_n) \geq \sum_{k=1}^{K_n} \frac{2e^{-\alpha d}}{\sqrt{\lambda_k}}
+          \geq \frac{2e^{-\alpha d}\, n}{\sqrt{c_m}} \sum_{k=1}^{K_n} \frac1k
+          = \frac{2e^{-\alpha d}\, n\, H_{K_n}}{\sqrt{c_m}} .
         \]
+        Dividing by $n\sqrt d$ gives~(b).
+        Both bounds tend to infinity, since $H_{K_n} \to \infty$.
       \end{proof}
 
       \noindent
       Numerically, the hard-threshold capacity also grows:
       $\CC_0(\mathbb{Z}_n, \{\pm1,\pm2,\pm3\}) = 3.36,\ 7.80,\ 24.78$ for $n = 12, 30, 100$, and the
-      normalised $\CC_{\alpha,\mathrm{sc}}$ of $\mathbb{Z}_{120}$ exceeds that of $2I$ at $d = 24$
-      for every $\alpha$ (Table~\ref{tab:d24}).
+      normalised $\CC_{\alpha,\mathrm{sc}}$ of $\mathbb{Z}_{120}$ exceeds those of the class-union
+      generating sets of $2I$ at $d = 24$ for every $\alpha$ (Table~\ref{tab:d24}).
       Binary dihedral groups with neutral generators show the same growth
       (Section~\ref{subsec:neutral-counterexample}).
 
@@ -876,11 +912,11 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       has $\CC_\alpha \leq 54.754$.
       In $\mathrm{Dic}_{80}$ (order $320$), the neutral set $\{\pm j, \pm ja, \pm ja^2\}$ generates
       the group and gives $\CC_\alpha = 176.3$ at $\alpha = 0$, $92.66$ at $\alpha = 50$ and
-      $\CC_0 = 92.655$, so $\CC_\alpha > 92.65 > 54.754$ for every $\alpha$.
+      $\CC_0 = 92.655$ (script output), so $\CC_\alpha > 92.65 > 54.754$ for every $\alpha$.
       Over $\mathrm{Dic}_n$, $n = 3, 5, 10, 20, 40, 80$, these capacities grow with $n$, slightly
       faster than linearly at $\alpha = 0$ ($\CC/n = 1.89, 2.05, 2.20$ for $n = 20, 40, 80$; script
       output).
-      Not every binary dihedral group exceeds $2I$: $\mathrm{Dic}_3$ gives $4.37$.
+      Not every binary dihedral group exceeds the neutral sets of $2I$: $\mathrm{Dic}_3$ gives $4.37$.
 
       The proof given for the statement fails at several points:
       the canonical set of $2I$ it used (order-$10$ elements) is not neutral, since
@@ -1011,9 +1047,12 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         The penalty is motivated by axiom A3, not derived from it.
       \item Recomputed by explicit diagonalisation, the valence-$6$ and valence-$24$ comparisons
         of earlier versions do not hold: $Q_8$, $D_4$ and $\mathbb{Z}_8$ share one spectrum,
-        $\mathrm{Dic}_3$ exceeds $Q_8$, $A_5$ exceeds $2I$ in normalised capacity for
-        $\alpha \geq 0.25$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
-      \item At fixed valence the capacity is unbounded (Proposition~\ref{prop:unbounded}), so the
+        $\mathrm{Dic}_3$ exceeds $Q_8$, and $A_5$ (five-cycles) exceeds $2I$ with its order-$10$
+        elements in normalised capacity for $\alpha > \alpha^\ast \approx 0.02542$; another
+        generating set of $2I$ exceeds both $A_5$ and $\mathbb{Z}_{120}$, so these comparisons are
+        between pairs $(G, S)$.
+      \item At fixed even valence the capacity, unnormalised or normalised, is unbounded
+        (Proposition~\ref{prop:unbounded}), so the
         global maximality conjecture is refuted, and the maximality proposition for neutral
         generating sets is false.
       \item What holds is the central-lift decomposition (Proposition~\ref{prop:lift}): a double
