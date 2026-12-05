@@ -45,8 +45,8 @@ The penalty is motivated by axiom A3 (no premature selection), not derived from 
 
 ## Results
 
-**Central-lift decomposition (proved).** If $\pi\colon\widetilde G\to G$ has central kernel of
-order 2 and $\widetilde S$ generates $\widetilde G$, then
+**Central-lift decomposition (proved).** If $\pi\colon\widetilde G\to G$ has central kernel
+$\{1, z\}$ of order 2 and $\widetilde S$ generates $\widetilde G$ and contains neither $1$ nor $z$, then
 
 $C_\alpha(\widetilde G,\widetilde S) = C_\alpha(G,\pi(\widetilde S)) + C_\alpha^{-}$, with $C_\alpha^{-} > 0$,
 

@@ -36,8 +36,10 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     The bounded-flux admissibility constraint of the Cosmochrony framework assigns to each
     spectral sector $\rho$ of a finite Cayley graph a maximal effective amplitude
     $A^{\max}_{\rho} = c_{\mathrm{BI}}/\sqrt{\lambda_{\rho}}$.
-    Aggregated with Peter\textendash Weyl multiplicities $(\dim\rho)^{2}$, these windows define the
-    spectral capacity $C(G,S) = \sum_{\lambda_\rho > 0} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$, and an
+    The spectral capacity $C(G,S)$ is the sum of $1/\sqrt{\lambda}$ over the positive eigenvalues of
+    the Cayley Laplacian, with multiplicity; when $S$ is a union of conjugacy classes it is the
+    aggregate of these windows with Peter\textendash Weyl multiplicities,
+    $\sum_{\lambda_\rho > 0} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$, and an
     interference-penalised variant $C_\alpha$ downweights sectors constructively aligned with the
     generating set.
     Earlier versions of this paper claimed that binary polyhedral groups maximise $C_\alpha$ at
@@ -54,8 +56,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     order-$10$ elements for every $\alpha > \alpha^\ast \approx 0.02542$, while another generating
     set of $2I$ exceeds both: capacity is a property of the pair $(G, S)$, not of the group.
     What survives is an exact statement about central lifts.
-    If $\widetilde G \to G$ is a central extension of degree two and $\widetilde S$ is a generating
-    set of $\widetilde G$, then $C_\alpha(\widetilde G, \widetilde S)$ equals the capacity of the
+    If $\widetilde G \to G$ is a central extension of degree two, with kernel $\{1, z\}$, and
+    $\widetilde S$ is a generating set of $\widetilde G$ containing neither $1$ nor $z$, then $C_\alpha(\widetilde G, \widetilde S)$ equals the capacity of the
     quotient with the image multiset, plus a strictly positive odd-sector surplus.
     The surplus is $4\sqrt3$ for $2O$ over $S_4$ at $d = 12$, and
     $24e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$ for $2I$ over $A_5$ at $d = 24$.
@@ -824,9 +826,9 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
   \section{Withdrawn Statements and Counterexamples}
     \label{sec:withdrawn}
 
-    \subsection{Fixed valence: capacity is unbounded}
+    \subsection{Fixed even valence: capacity is unbounded}
 
-      \begin{proposition}[Unboundedness at fixed valence]
+      \begin{proposition}[Unboundedness at fixed even valence]
         \label{prop:unbounded}
         Fix $m \geq 1$, $d = 2m$, $S_n = \{\pm1, \ldots, \pm m\} \subset \mathbb{Z}_n$ for
         $n > 2m$, and $\alpha \geq 0$.
@@ -1056,7 +1058,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         global maximality conjecture is refuted, and the maximality proposition for neutral
         generating sets is false.
       \item What holds is the central-lift decomposition (Proposition~\ref{prop:lift}): a double
-        cover has the capacity of its quotient, with the image multiset, plus a strictly positive
+        cover, with a generating set avoiding the kernel $\{1, z\}$, has the capacity of its
+        quotient, with the image multiset, plus a strictly positive
         odd-sector surplus, equal to $4\sqrt3$ for $2O$ over $S_4$ and to
         $24e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$ for $2I$ over $A_5$.
       \item The Ramanujan property bounds the non-trivial eigenvalues on both sides and does not
