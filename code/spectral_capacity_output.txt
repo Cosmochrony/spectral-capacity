@@ -1,4 +1,4 @@
-=== Valence d = 6 (Tables 1-2) ===
+=== Valence d = 6 (Table tab:d6) ===
 Q8, S={±i,±j,±k}                    |G|=8    d=6   <S>=8    spectrum 0^1, 6^4, 8^3
                                     C_alpha  a=0:   2.6937  a=0.25:   2.6937  a=0.5:   2.6937  a=1:   2.6937  a=5:   2.6937   C_0:   2.6937
                                     C_sc     a=0:   0.1375  a=0.25:   0.1375  a=0.5:   0.1375  a=1:   0.1375  a=5:   0.1375   C_0,sc:   0.1375
@@ -37,7 +37,7 @@ Z_100, S={±1,±2,±3}                 |G|=100  d=6   <S>=100  spectrum (50 dist
                                     C_alpha  a=0:  55.2711  a=0.25:  37.0925  a=0.5:  31.8136  a=1:  29.2634  a=5:  27.1915   C_0:  24.7784
                                     C_sc     a=0:   0.2256  a=0.25:   0.1514  a=0.5:   0.1299  a=1:   0.1195  a=5:   0.1110   C_0,sc:   0.1012
 
-=== Valence d = 12: 2O over S4 (Theorem, lift) ===
+=== Valence d = 12: 2O over S4 (Theorem) ===
 2O, S=order-8 elements              |G|=48   d=12  <S>=48   spectrum 0^1, 8^9, 12^28, 16^9, 24^1
                                     C_alpha  a=0:  13.7190  a=0.25:  11.7076  a=0.5:  10.9677  a=1:  10.5953  a=5:  10.5370   C_0:  10.5370
                                     C_sc     a=0:   0.0825  a=0.25:   0.0704  a=0.5:   0.0660  a=1:   0.0637  a=5:   0.0634   C_0,sc:   0.0634
@@ -46,7 +46,7 @@ S4, 4-cycles twice (image multiset) |G|=24   d=12  <S>=24   spectrum 0^1, 8^9, 1
                                     C_sc     a=0:   0.0817  a=0.25:   0.0575  a=0.5:   0.0486  a=1:   0.0441  a=5:   0.0434   C_0,sc:   0.0434
 difference C(2O) - C(S4 multiset): [6.928203, 6.928203, 6.928203, 6.928203, 6.928203]  4*sqrt(3) = 6.928203
 
-=== Valence d = 24: 2I over A5 (Table 3, Theorem, lift) ===
+=== Valence d = 24: 2I over A5 (Table tab:d24, Theorem) ===
 2I, S=order-10 elements             |G|=120  d=24  <S>=120  spectrum 0^1, 18^24, 20^18, 24^25, 28^36, 30^16
                                     C_alpha  a=0:  24.5094  a=0.25:  17.5706  a=0.5:  15.6540  a=1:  14.9154  a=5:  14.8277   C_0:  14.8277
                                     C_sc     a=0:   0.0417  a=0.25:   0.0299  a=0.5:   0.0266  a=1:   0.0254  a=5:   0.0252   C_0,sc:   0.0252
@@ -78,7 +78,7 @@ Dic_20 |G|=80  <S>=80  a=0:37.837, a=0.5:26.735, a=1:24.882, a=5:23.326, a=50:23
 Dic_40 |G|=160 <S>=160 a=0:81.917, a=0.5:53.822, a=1:49.857, a=5:46.839, a=50:46.326
 Dic_80 |G|=320 <S>=320 a=0:176.316, a=0.5:108.285, a=1:99.780, a=5:93.828, a=50:92.664
 
-=== Central-lift decomposition (Proposition): C(cover) - C(quotient) = odd-sector part ===
+=== Central-lift sector check: even/odd sector sizes and smallest odd eigenvalue ===
 Q8 -> V4               d=6   even/odd sector sizes 4/4; min odd Laplacian eigenvalue 6.0000 (> 0)
 2O -> S4               d=12  even/odd sector sizes 24/24; min odd Laplacian eigenvalue 12.0000 (> 0)
 2I -> A5               d=24  even/odd sector sizes 60/60; min odd Laplacian eigenvalue 18.0000 (> 0)

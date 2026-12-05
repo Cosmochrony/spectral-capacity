@@ -62,18 +62,19 @@ This compares a double cover only with its own quotient.
 
 - $d = 6$: $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum $0, 6^4, 8^3$;
   $\mathrm{Dic}_3$ has $C_\alpha = 4.3712 > 2.6937 = C_\alpha(Q_8)$ for every $\alpha$.
-- Fixed valence: $C_\alpha(\mathbb{Z}_n, \{\pm1,\dots,\pm m\}) \to \infty$ as $n \to \infty$ (proved).
+- Every even valence $d = 2m$: $C_\alpha(\mathbb{Z}_n, \{\pm1,\dots,\pm m\}) \to \infty$ as $n \to \infty$ (proved).
 - $d = 24$: in normalised capacity $C_{\alpha,\mathrm{sc}} = C_\alpha/(|G|\sqrt{d})$, $A_5$ exceeds
-  $2I$ for every $\alpha \ge 0.25$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
+  $2I$ for every $\alpha \ge 0.0254$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
 - Neutral generators, $d = 6$: every neutral generating set of $2I$ has $C_\alpha \le 54.754$,
-  while $\mathrm{Dic}_{80}$ reaches $C_\alpha \ge 92.66$.
+  while $\mathrm{Dic}_{80}$ has $C_\alpha > 92.65$ for every $\alpha$ (not every binary dihedral
+  group does: $\mathrm{Dic}_3$ gives $4.37$).
 
 **Ramanujan window.** The Ramanujan property bounds every non-trivial eigenvalue in
 $[(\sqrt{d-1}-1)^2, (\sqrt{d-1}+1)^2]$. It constrains the spectrum and does not maximise $C$.
 
 **Neutral generators.** The finite groups with faithful two-dimensional traceless generators are
-classified (Klein): they include the binary dihedral groups, which spectral capacity does not
-separate from the binary polyhedral groups.
+classified (Klein): $Q_8$, $2O$, $2I$ and the binary dihedral groups ($2T$ is excluded), and
+spectral capacity does not separate the binary dihedral groups from the others.
 
 ## Status
 
@@ -85,7 +86,7 @@ not supply.
 
 ```bash
 cd code
-pip install -r requirements.txt
+pip install -r requirements.txt   # Python 3.11+, numpy
 python spectral_capacity.py
 ```
 

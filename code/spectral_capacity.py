@@ -161,7 +161,7 @@ def row(G, S, label, alphas=ALPHAS):
 # ---------------------------------------------------------------- tables
 
 def table_d6():
-    print("=== Valence d = 6 (Tables 1-2) ===")
+    print("=== Valence d = 6 (Table tab:d6) ===")
     row(Q8, Q8.by_order(4), "Q8, S={±i,±j,±k}")
     for omit in [x for x in range(D4.n) if D4.order[x] == 2]:
         S = [x for x in range(D4.n) if x not in (D4.e, omit)]
@@ -177,7 +177,7 @@ def table_d6():
 
 
 def table_d12():
-    print("\n=== Valence d = 12: 2O over S4 (Theorem, lift) ===")
+    print("\n=== Valence d = 12: 2O over S4 (Theorem) ===")
     S2O = O2.by_order(8)
     Ca2O, _ = row(O2, S2O, "2O, S=order-8 elements")
     four = [x for x in range(S4.n) if S4.order[x] == 4]
@@ -187,7 +187,7 @@ def table_d12():
 
 
 def table_d24():
-    print("\n=== Valence d = 24: 2I over A5 (Table 3, Theorem, lift) ===")
+    print("\n=== Valence d = 24: 2I over A5 (Table tab:d24, Theorem) ===")
     Ca10, _ = row(I2, I2.by_order(10), "2I, S=order-10 elements")
     row(I2, I2.by_order(5), "2I, S=order-5 elements")
     CaA5, _ = row(A5, A5.by_order(5), "A5, S=5-cycles")
@@ -233,7 +233,7 @@ def neutral_counterexample():
 
 
 def lift_check():
-    print("\n=== Central-lift decomposition (Proposition): C(cover) - C(quotient) = odd-sector part ===")
+    print("\n=== Central-lift sector check: even/odd sector sizes and smallest odd eigenvalue ===")
     cases = [(Q8, Q8.by_order(4), "Q8 -> V4"), (O2, O2.by_order(8), "2O -> S4"),
              (I2, I2.by_order(10), "2I -> A5"), (I2, I2.by_order(4), "2I -> A5 (order-4)")]
     for G, S, label in cases:

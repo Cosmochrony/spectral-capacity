@@ -23,7 +23,7 @@
 \newcommand{\Ghat}{\widehat{G}}
 \newcommand{\diag}{\mathrm{diag}}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdftitle={Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}, pdfauthor={J\'er\^ome Beau}}
+\hypersetup{pdftitle={Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}, pdfauthor={J\'er\^ome Beau}, pdfsubject={Spectral capacity of finite Cayley graphs, version 3.0}, pdfkeywords={Spectral graph theory, Cayley graphs, central extensions, SU(2) subgroups}}
 
 \title{Spectral Capacity of Finite Cayley Graphs:\\
 Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
@@ -47,8 +47,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     finds that these maximality claims are false.
     At $d = 6$, $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum, and the binary dihedral
     group $\mathrm{Dic}_3$ has larger capacity than $Q_8$ for every $\alpha$.
-    At fixed valence, $C_\alpha$ is unbounded over cyclic groups, and it grows with the order
-    over binary dihedral groups with neutral generators.
+    At every even valence, $C_\alpha$ is unbounded over cyclic groups, and in the computed range
+    it grows with the order over binary dihedral groups with neutral generators.
     At $d = 24$, the normalised capacity of $A_5$ exceeds that of $2I$ for every $\alpha \geq 0.25$.
     What survives is an exact statement about central lifts.
     If $\widetilde G \to G$ is a central extension of degree two and $\widetilde S$ is a generating
@@ -92,8 +92,21 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         for Cayley graphs'', whose identity and bound are false;
       \item the former valence-$6$ and valence-$24$ tables, the Step~B survey table and its
         placeholder figure, and the claim that $2I$ beats $A_5$ by $+37\%$;
-      \item the reading of the unnormalised functional as the physically selected one.
+      \item the reading of the unnormalised functional as the physically selected one;
+      \item the remark that $S_5$ lies outside the rotational scope (its claims were not
+        reproduced, and the conjecture it protected is withdrawn), and the remark ``Why the
+        conjecture is plausible''.
     \end{itemize}
+    The Conjecture ``Binary-polyhedral maximality at fixed valence'' is kept as a record with its
+    status: item~1 holds only with a tie, item~2 is false, item~3 is untested
+    (Remark~\ref{rem:conj-status}).
+    The following statements kept from version~2.1 are corrected: the proof of the Ramanujan
+    window (both bounds follow from the definition); the quaternion algebra has real dimension~$4$,
+    not~$3$; binary dihedral groups also have neutral generators; $2T$ has no neutral generating
+    set and is excluded from the neutral-generator classification; only $2I$ among the binary
+    polyhedral groups is perfect.
+    The chain sentence of the introduction no longer attributes a derivation of the Heisenberg
+    carrier from admissibility to~\cite{Beau2026HeisenbergStructure}.
     Parts~(ii) and~(iii) of the former theorem are kept, as instances of a general central-lift
     decomposition (Proposition~\ref{prop:lift}); the printed formula of part~(ii) placed the
     penalty inside the square root and is corrected.
@@ -110,7 +123,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \begin{equation}
         A^{\max}_{\rho} = \frac{c_{\mathrm{BI}}}{\sqrt{\lambda_{\rho}}},
       \end{equation}
-      where $\lambda_{\rho} = |S| - \mu_{\rho}$ is the Laplacian eigenvalue of $\rho$ and
+      where $\lambda_{\rho} = |S| - \mu_{\rho}$ is the Laplacian eigenvalue of $\rho$ (for $S$ a
+      union of conjugacy classes; Remark~\ref{rem:irrep-form}) and
       $c_{\mathrm{BI}}$ is the Born\textendash Infeld saturation constant~\cite{Beau2026c}.
       The one-mode analysis finds that the spin-$\frac{1}{2}$ sector achieves
       the largest $A^{\max}_{\rho}$ on $Q_{8}$, $2I$, and every member of the LPS family:
@@ -166,19 +180,21 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
           surplus (Proposition~\ref{prop:lift}); the $2O/S_4$ and $2I/A_5$ cases are computed in
           closed form (Theorem~\ref{thm:lift-cases}).
         \item Counterexamples to binary-polyhedral maximality at $d = 6$, at $d = 24$, among
-          neutral generating sets, and for every fixed valence (Section~\ref{sec:withdrawn}).
+          neutral generating sets, and at every even valence (Section~\ref{sec:withdrawn}).
       \end{itemize}
-      The chain ``admissibility $\Rightarrow \mathrm{Heis}_3 \rightsquigarrow \mathrm{SU}(2)$
-      carrier (supplied) $\Rightarrow \mathfrak{su}(2)$ of dimension three''
-      of~\cite{Beau2026HeisenbergStructure,Beau2026l,Beau2026a27} is not extended by this paper:
-      no global spectral dominance of binary polyhedral groups follows from spectral capacity.
+      The programme's carriers are supplied, not derived: the admissibility constraints do not
+      select the Heisenberg carrier~\cite{Beau2026HeisenbergStructure}, and O23~\cite{Beau2026a27}
+      shows that the neutral traceless sector of a supplied $\mathrm{SU}(2)$ spinor carrier is
+      $\mathfrak{su}(2)$, of dimension three.
+      This paper does not add a selection step: no global spectral dominance of binary
+      polyhedral groups follows from spectral capacity.
 
   \section{The Spectral Capacity Functional}
     \label{sec:functional}
 
     \subsection{Definition}
 
-      Let $G$ be a finite group and $S$ a symmetric multiset of elements of $G$
+      Let $G$ be a finite group and $S$ a symmetric multiset of non-identity elements of $G$
       ($s \in S \Rightarrow s^{-1} \in S$ with the same multiplicity), $|S| = d$.
       The Cayley adjacency operator acts on $\ell^2(G)$ by $(Af)(x) = \sum_{s \in S} f(xs)$,
       and the Laplacian is $L = d - A$.
@@ -240,7 +256,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
   \section{Interference-Penalised Variants}
     \label{sec:penalised}
 
-    \subsection{Hard-threshold variant $\CC_0$}
+    \subsection{\texorpdfstring{Hard-threshold variant $\CC_0$}{Hard-threshold variant C0}}
 
       \begin{definition}[Hard-threshold capacity]
         \label{def:C0}
@@ -258,7 +274,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       Retained sectors have $\lambda \geq d$, so each admissibility window is at most
       $c_{\mathrm{BI}}/\sqrt{d}$.
 
-    \subsection{Soft variant $\CC_\alpha$}
+    \subsection{\texorpdfstring{Soft variant $\CC_\alpha$}{Soft variant C-alpha}}
 
       \begin{definition}[Soft interference-penalised capacity]
         \label{def:Calpha}
@@ -274,6 +290,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \noindent
       For $S$ a union of conjugacy classes the weight of sector $\rho$ is
       $e^{-\alpha\max(\mu_\rho, 0)}$.
+      Its normalised form is $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$, and likewise
+      $\CC_{0,\mathrm{sc}}$.
       One has $\CC_\alpha|_{\alpha = 0} = \CC$ and $\CC_\alpha \to \CC_0$ as
       $\alpha \to \infty$, since every eigenvalue with $0 < \lambda < d$ is damped to zero.
       For $\alpha > 0$, constructively aligned eigenvalues are weighted by
@@ -297,7 +315,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
 
     \begin{proposition}[Ramanujan window]
       \label{prop:ramanujan-regularization}
-      Let $\Gamma(G,S)$ be a connected $d$-regular Ramanujan Cayley graph.
+      Let $\Gamma(G,S)$ be a connected $d$-regular Ramanujan Cayley graph, $d \geq 3$.
       Every non-trivial Laplacian eigenvalue $\lambda$ with $|d - \lambda| \neq d$ satisfies
       \begin{equation}
         (\sqrt{d-1}-1)^2 \;\leq\; \lambda \;\leq\; (\sqrt{d-1}+1)^2 .
@@ -318,7 +336,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     \end{proof}
 
     For a Ramanujan family (such as the LPS graphs), the admissibility ratio
-    $R_p = \sqrt{\lambda_{\max} / \lambda_{1/2}}$ therefore satisfies
+    $R_p = \sqrt{\lambda_{\max} / \lambda_{1/2}}$, with $\lambda_{\max}$ the largest non-trivial
+    eigenvalue other than $2d$ (which occurs for bipartite graphs), therefore satisfies
     $1 \leq R_p \leq (\sqrt{p}+1)/(\sqrt{p}-1)$: the spin-$\tfrac{1}{2}$ advantage of the
     one-mode analysis is bounded.
     By contrast, the cyclic graphs of Section~\ref{sec:withdrawn} are far from Ramanujan, and
@@ -337,7 +356,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       $\CC_\alpha$ and $\CC_0$ from Definitions~\ref{def:capacity}--\ref{def:Calpha}.
       Its full output is stored in \nolinkurl{code/spectral_capacity_output.txt}.
 
-    \subsection{Valence $d = 6$}
+    \subsection{\texorpdfstring{Valence $d = 6$}{Valence d = 6}}
 
       \begin{table}[h]
         \centering
@@ -380,7 +399,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       false ($D_4$, $\mathbb{Z}_8$ and $\mathrm{Dic}_3$ share the property), as is the claim that
       cyclic groups score zero under $\CC_0$.
 
-    \subsection{Valence $d = 24$}
+    \subsection{\texorpdfstring{Valence $d = 24$}{Valence d = 24}}
 
       The order-$10$ elements of $2I$ form two conjugacy classes of size~$12$; so do the
       order-$5$ elements.
@@ -403,8 +422,10 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \end{tabular}
         \caption{Normalised penalised capacity $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$
           at valence $d = 24$.
-          $2I$ leads $A_5$ only at $\alpha = 0$; for every $\alpha \geq 0.25$, $A_5$ leads
-          (by about $8\%$ at $\alpha = 5$ against the order-$10$ set).
+          Against the order-$10$ set, $2I$ leads $A_5$ only for $\alpha < 0.0254$ (by the closed
+          forms of Theorem~\ref{thm:lift-cases}, the normalised difference is proportional to
+          $1.2209 + 4.0249\,e^{-4\alpha} - 5.6569\,e^{-6\alpha}$), and $A_5$ leads for every larger
+          $\alpha$ (by about $8\%$ at $\alpha = 5$).
           The cyclic group $\mathbb{Z}_{120}$, of the same order as $2I$, exceeds both in
           $\CC_{\alpha,\mathrm{sc}}$, and hence also in $\CC_\alpha$ against $2I$, for every
           $\alpha$.}
@@ -459,13 +480,13 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \begin{enumerate}
         \item Item~1 holds only with a tie.
           The subgroups of order~$8$ of $\mathrm{SU}(2)$ are $Q_8$ and $\mathbb{Z}_8$; each has
-          exactly one symmetric $6$-element generating set, and the two Cayley graphs have the
-          same spectrum (Table~\ref{tab:d6}).
+          exactly one symmetric generating subset of six non-identity elements, and the two Cayley
+          graphs have the same spectrum (Table~\ref{tab:d6}).
           $Q_8$ is therefore not the unique maximiser.
           Without the restriction to order~$8$, $\mathrm{Dic}_3$ exceeds $Q_8$ in
           $\CC_{\alpha,\mathrm{sc}}$.
         \item Item~2 is false.
-          $\CC_{\alpha}(A_5)/|A_5| > \CC_\alpha(2I)/|2I|$ for every $\alpha \geq 0.25$, and the
+          $\CC_{\alpha}(A_5)/|A_5| > \CC_\alpha(2I)/|2I|$ for every $\alpha \geq 0.0254$, and the
           cyclic subgroup $\mathbb{Z}_{120} \subset \mathrm{SU}(2)$ exceeds $2I$ for every
           $\alpha$ (Table~\ref{tab:d24}).
         \item Item~3 has not been tested.
@@ -489,11 +510,13 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       $\chi_\rho(s) = 0$.
       In $\mathrm{SU}(2)$ these are exactly the elements of order~$4$, by the Pauli
       tracelessness identity $\Tr(\sigma_a) = 0$.
-      Binary polyhedral groups have neutral generating sets, but so do the binary dihedral groups
-      $\mathrm{Dic}_n$ (for instance $\{\pm j, \pm ja, \pm ja^2\}$, with $a$ of order $2n$).
+      The groups $2O$ and $2I$ have neutral generating sets; $2T$ does not, since its six
+      elements of order~$4$ generate only $Q_8$.
+      The binary dihedral groups $\mathrm{Dic}_n$ have neutral generating sets as well (for
+      instance $\{\pm j, \pm ja, \pm ja^2\}$, with $a$ of order $2n$).
       Neutrality therefore does not distinguish the binary polyhedral family, and the capacity
-      of neutral generating sets is unbounded over $\mathrm{Dic}_n$
-      (Section~\ref{sec:withdrawn}).
+      of neutral generating sets grows with $n$ over $\mathrm{Dic}_n$ in the computed range
+      $n \leq 80$ (Section~\ref{sec:withdrawn}).
       Three independent traceless directions are possible in dimension~$2$
       because the traceless anti-Hermitian sector is
       $\mathfrak{su}(2) \cong \mathrm{Im}\,\mathbb{H}$, of real dimension $3$;
@@ -553,8 +576,9 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       last case ($\mathbb{O}$) is non-associative.
     \end{proof}
 
-    Spanning $\mathfrak{su}(2)$ does not determine the group: the binary dihedral groups also
-    contain three linearly independent neutral elements (Remark~\ref{rem:spanning-insufficient}).
+    Spanning $\mathfrak{su}(2)$ does not determine the group: for even $n$, the binary dihedral
+    group $\mathrm{Dic}_n$ also contains three linearly independent neutral elements
+    (Remark~\ref{rem:spanning-insufficient}).
     The classification of the groups generated by neutral elements is recalled in
     Section~\ref{sec:neutral-classification}.
 
@@ -621,7 +645,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       isotypic blocks of the irreducible representations with $\rho(z) = -1$ (the spinorial,
       or fermionic, irreducible representations in the $\mathrm{SU}(2)$ case).
 
-    \subsection{The cases $2O \to S_4$ and $2I \to A_5$}
+    \subsection{\texorpdfstring{The cases $2O \to S_4$ and $2I \to A_5$}{The cases 2O to S4 and 2I to A5}}
 
       \begin{theorem}[Lift surplus at valences $12$ and $24$]
         \label{thm:lift-cases}
@@ -697,6 +721,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         irreps have $\mu = 4$ and weight $e^{-4\alpha}$, giving $18e^{-4\alpha}/\sqrt{20}$; the
         four- and five-dimensional ones contribute $16/\sqrt{30}$ and $25/\sqrt{24}$.
         The odd sector gives $(4 + 4 + 16)\,e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$.
+        Since $\langle S_{2I}\rangle = 2I$ (the extension $2I \to A_5$ does not split, so a lift of
+        a generating set of $A_5$ generates $2I$; the script confirms it),
         Proposition~\ref{prop:lift} completes the proof.
         At $\alpha = 0$ the surplus is $12.4602$, and it decreases to $36/\sqrt{28} = 6.8034$ as
         $\alpha \to \infty$, in agreement with the script output.
@@ -746,7 +772,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         $E_{1/2}' = E_{1/2} \otimes \mathrm{sign}$.
         All three spinorial irreps have $\mu = 0$ and $\lambda = 12$, so the odd sector contributes
         $(4 + 4 + 16)/\sqrt{12} = 4\sqrt3$, independently of $\alpha$.
-        Proposition~\ref{prop:lift} completes the proof.
+        Since $\langle S_{2O}\rangle = 2O$ (the extension $2O \to S_4$ does not split; the script
+        confirms it), Proposition~\ref{prop:lift} completes the proof.
         The quotient capacity
         \[
           \CC_\alpha(S_4, \pi(S_{2O})) = \frac{1}{\sqrt{24}} + \frac{4}{\sqrt{12}} + \frac{9}{\sqrt{16}}
@@ -807,7 +834,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \begin{conjecture}[Global maximality; versions 1.0--2.1, refuted]
         \label{conj:global}
         For every valence $d$ admissible in the programme,
-        the binary polyhedral group $G_{\mathrm{bp}}(d)$ uniquely maximises $C_\alpha(G, S)$
+        the binary polyhedral group $G_{\mathrm{bp}}(d)$ uniquely maximises $\CC_\alpha(G, S)$
         among all groups $G$ with a generating set of size~$d$, for all $\alpha \geq 0$.
       \end{conjecture}
 
@@ -816,10 +843,10 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       valence, $\CC_\alpha$ is unbounded over cyclic groups, which are finite subgroups of
       $\mathrm{SU}(2)$.
 
-    \subsection{Valence $6$}
+    \subsection{\texorpdfstring{Valence $6$}{Valence 6}}
 
       Part~(i) of the former Theorem ``Binary cover dominance for the verified valences'' stated
-      that $C_\alpha(Q_8, \{\pm i, \pm j, \pm k\}) \geq C_\alpha(G, S)$ for every competitor at
+      that $\CC_\alpha(Q_8, \{\pm i, \pm j, \pm k\}) \geq \CC_\alpha(G, S)$ for every competitor at
       valence~$6$ and every $\alpha$, with equality only for $Q_8$.
       It is false: $\CC_\alpha(\mathrm{Dic}_3) = 4.3712 > 2.6937 = \CC_\alpha(Q_8)$ for every
       $\alpha$, $D_4$ and $\mathbb{Z}_8$ attain equality, and $\CC_\alpha(\mathbb{Z}_n)$ is
@@ -848,9 +875,12 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       $\CC_\alpha$ is non-increasing in $\alpha$, every neutral $6$-element generating set of $2I$
       has $\CC_\alpha \leq 54.754$.
       In $\mathrm{Dic}_{80}$ (order $320$), the neutral set $\{\pm j, \pm ja, \pm ja^2\}$ generates
-      the group and gives $\CC_\alpha = 176.3$ at $\alpha = 0$ and $92.66$ at $\alpha = 50$.
-      Over $\mathrm{Dic}_n$, $n = 3, 5, 10, 20, 40, 80$, these capacities grow roughly linearly in
-      $n$ (script output).
+      the group and gives $\CC_\alpha = 176.3$ at $\alpha = 0$, $92.66$ at $\alpha = 50$ and
+      $\CC_0 = 92.655$, so $\CC_\alpha > 92.65 > 54.754$ for every $\alpha$.
+      Over $\mathrm{Dic}_n$, $n = 3, 5, 10, 20, 40, 80$, these capacities grow with $n$, slightly
+      faster than linearly at $\alpha = 0$ ($\CC/n = 1.89, 2.05, 2.20$ for $n = 20, 40, 80$; script
+      output).
+      Not every binary dihedral group exceeds $2I$: $\mathrm{Dic}_3$ gives $4.37$.
 
       The proof given for the statement fails at several points:
       the canonical set of $2I$ it used (order-$10$ elements) is not neutral, since
@@ -860,8 +890,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       $f = \mathbf 1_S/d$ gives $\sum_{\rho}\dim\rho\,\|\hat A_\rho\|_F^2 = |G|/d$), and the bound
       $\CC_\alpha \leq d/c_{\mathrm{BI}}$ drawn from it is false, since $\CC_\alpha$ does not involve
       $c_{\mathrm{BI}}$ and grows with $|G|$;
-      the derivative $\Delta'(\alpha)$ was computed with the wrong sign
-      ($\CC_\alpha$ is non-increasing in $\alpha$);
+      the derivative $\Delta'(\alpha)$ contained a growing factor $e^{\alpha/3}$, which no term of
+      $\CC_\alpha$ can produce, since each term is non-increasing in $\alpha$;
       and the case $2T$ was attributed to a table that contains no $2T$ data.
       The lemma and the proposition are withdrawn.
 
@@ -882,7 +912,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         \item \emph{(Klein classification.)}
           Let $\bar\rho : G \to \mathrm{SO}(3)$ denote the image of $\rho$
           under the double cover $\mathrm{SU}(2) \twoheadrightarrow \mathrm{SO}(3)$.
-          If $\bar\rho(G)$ is neither cyclic nor dihedral, then $\rho(G) \in \{2T, 2O, 2I\}$.
+          Under the hypotheses of~(i), if $\bar\rho(G)$ is neither cyclic nor dihedral, then
+          $\rho(G) \in \{2O, 2I\}$.
           If $\bar\rho(G) \cong D_2$, then $\rho(G) \cong Q_8$.
       \end{enumerate}
     \end{namedtheorem}
@@ -896,11 +927,14 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     binary dihedral groups $\mathrm{Dic}_n$, and the exceptional groups $2T$, $2O$, $2I$, with
     images in $\mathrm{SO}(3)$ the cyclic groups, the dihedral groups $D_n$, $A_4$, $S_4$ and
     $A_5$.
+    Under~(i), $\bar\rho(G)$ is generated by half-turns (Remark~\ref{rem:half-turns}); the
+    half-turns of $A_4$ generate only $V_4 \cong D_2$, so $A_4$ cannot occur, and $2T$ is
+    excluded.
     Thus
     \[
-      \bar\rho(G) \in \{D_2, A_4, S_4, A_5\}
+      \bar\rho(G) \in \{D_2, S_4, A_5\}
       \;\Longrightarrow\;
-      \rho(G) \in \{Q_8,\, 2T,\, 2O,\, 2I\}.
+      \rho(G) \in \{Q_8,\, 2O,\, 2I\}.
     \]
     The statement identifies the groups; it does not compare their capacities, and the binary
     dihedral case $\bar\rho(G) \cong D_n$, $n \geq 3$, is admissible.
@@ -908,18 +942,22 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     \begin{remark}[When $\det\circ\rho = 1$ is automatic]
       The determinant condition holds automatically when $G$ is perfect
       ($G = [G, G]$), since then every homomorphism $G \to \mathbb{C}^*$ is trivial.
-      The groups $2T$, $2O$, $2I$ are perfect; $Q_8$ is not perfect
-      ($Q_8 / [Q_8, Q_8] \cong \mathbb{Z}_2 \times \mathbb{Z}_2$), but its
-      unique irreducible $2$-dimensional representation does satisfy
-      $\det\circ\rho \equiv 1$, which may be verified directly.
+      Among the binary polyhedral groups only $2I$ is perfect.
+      $2T$ and $2O$ are not ($2T/[2T,2T] \cong \mathbb{Z}_3$, $2O/[2O,2O] \cong \mathbb{Z}_2$), nor is
+      $Q_8$ ($Q_8/[Q_8,Q_8] \cong \mathbb{Z}_2 \times \mathbb{Z}_2$).
+      Their natural two-dimensional representations have determinant~$1$ by construction, since
+      they lie in $\mathrm{SU}(2)$, but the condition is not automatic: $2T$ has two-dimensional
+      irreducible representations (the natural one tensored with a non-trivial character of
+      order~$3$) whose determinant is not~$1$.
     \end{remark}
 
     \begin{remark}[Lie-algebra spanning does not suffice]
       \label{rem:spanning-insufficient}
       Requiring the neutral generators $\{\rho(s) : s \in S\}$ to span $\mathfrak{su}(2)$ does not
-      exclude binary dihedral groups: $\mathrm{Dic}_n$ is generated by $s = i\sigma_y$ and
-      $t = i(\cos\theta\,\sigma_y - \sin\theta\,\sigma_x)$, whose commutator is proportional to
-      $i\sigma_z$, so the real span of $\{s, t, st\}$ is $\mathfrak{su}(2)$.
+      exclude binary dihedral groups.
+      For odd $n$ the neutral elements of $\mathrm{Dic}_n$ are the $\pm j a^k$, which span only a
+      plane; for even $n$, the neutral generating set $\{\pm j, \pm ja, \pm a^{n/2}\}$, with
+      $a^{n/2} = i$, spans $\mathfrak{su}(2)$ and generates $\mathrm{Dic}_n$.
       The condition on $\bar\rho(G)$ in part~(ii) is the one that separates the cases.
     \end{remark}
 
@@ -930,8 +968,8 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       projects to a \emph{half-turn} (rotation by $\pi$) in $\mathrm{SO}(3)$.
       The image $\bar\rho(G)$ is therefore generated by half-turns.
       A finite subgroup of $\mathrm{SO}(3)$ generated by half-turns whose axes all lie in
-      $w^\perp \cup \{w\}$ for some fixed $w \in S^2$ is dihedral; otherwise it is one of $A_4$,
-      $S_4$, $A_5$.
+      $w^\perp \cup \{w\}$ for some fixed $w \in S^2$ is dihedral; otherwise it is $S_4$ or $A_5$
+      ($A_4$ is excluded, its half-turns generating only $V_4$).
       For instance, $Q_8$ maps to $D_2 \subset \mathrm{SO}(3)$ with three mutually orthogonal
       half-turn axes $x$, $y$, $z$, which satisfy this condition with $w = z$.
     \end{remark}

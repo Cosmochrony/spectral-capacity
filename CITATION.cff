@@ -7,7 +7,7 @@ authors:
     given-names: "Jérôme"
 repository-code: "https://github.com/Cosmochrony/spectral-capacity"
 url: "https://cosmochrony.org/science/spectral/program/capacity/"
-version: "2.1"
+version: "3.0"
 doi: "10.5281/zenodo.18945273"
 license: "CC-BY-4.0"
 preferred-citation:
