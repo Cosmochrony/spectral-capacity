@@ -16,14 +16,17 @@
 \newtheorem{lemma}[definition]{Lemma}
 \newtheorem{conjecture}[definition]{Conjecture}
 \newtheorem{remark}[definition]{Remark}
-\newtheorem{namedtheorem}[definition]{Target Theorem}
+\newtheorem{namedtheorem}[definition]{Classification Statement}
 
 \DeclareMathOperator{\Tr}{Tr}
 \newcommand{\CC}{\mathcal{C}}
 \newcommand{\Ghat}{\widehat{G}}
 \newcommand{\diag}{\mathrm{diag}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}, pdfauthor={J\'er\^ome Beau}}
 
-\title{Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture}
+\title{Spectral Capacity of Finite Cayley Graphs:\\
+Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
 \author{Jérôme Beau}
 
 \begin{document}
@@ -33,34 +36,34 @@
     The bounded-flux admissibility constraint of the Cosmochrony framework assigns to each
     spectral sector $\rho$ of a finite Cayley graph a maximal effective amplitude
     $A^{\max}_{\rho} = c_{\mathrm{BI}}/\sqrt{\lambda_{\rho}}$.
-    Aggregated over all irreducible sectors with Peter\textendash Weyl multiplicities
-    $(\dim\rho)^{2}$, this local constraint defines a global functional
-    $C(G,S) = \sum_{\rho} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$ on finite group structures.
-    The central result of this paper is that \emph{the admissibility principle is not only
-    a local constraint on individual spectral sectors, but induces a global ordering on
-    admissible group structures}: binary polyhedral groups maximise $C$ among all finite
-    groups of comparable order and generating-set size, once interference-inflated sectors
-    are penalised consistently with the axiom of no premature selection (A3).
-    The penalised variant $C_{\alpha}(G,S)$ is not an ad hoc correction: it is the
-    global form of A3, filtering out sectors whose constructive alignment with the
-    generating set produces an artificially enhanced admissibility window.
-    We compute $C_{\alpha}$ for representative competitors at valences $d = 6$ and
-    $d = 24$, prove binary-polyhedral maximality for $d \in \{6, 12, 24\}$ by
-    explicit character-table computation, establish the general conjecture in a
-    precise and testable form, and identify the Ramanujan property as a spectral
-    consistency condition\textendash not a direct maximiser of $C$, but a structural
-    prerequisite ensuring that the spectral hierarchy is not distorted by pathological
-    eigenvalue accumulation.
-    The result completes the chain: local admissibility $\Rightarrow$ Heisenberg structure;
-    then, for a supplied $\mathrm{SU}(2)$ spinor carrier (whose neutral traceless sector is
-    three-dimensional by the conditional adjoint-dimension theorem of O23, the carrier
-    selection and threshold identification remaining open), global spectral dominance of
-    binary polyhedral groups.
+    Aggregated with Peter\textendash Weyl multiplicities $(\dim\rho)^{2}$, these windows define the
+    spectral capacity $C(G,S) = \sum_{\lambda_\rho > 0} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$, and an
+    interference-penalised variant $C_\alpha$ downweights sectors constructively aligned with the
+    generating set.
+    Earlier versions of this paper claimed that binary polyhedral groups maximise $C_\alpha$ at
+    fixed valence, proved it for $d \in \{6, 12, 24\}$, and extended it to all finite subgroups of
+    $\mathrm{SU}(2)$ with neutral generators.
+    Version~3.0 recomputes every value by brute-force diagonalisation of the Cayley Laplacian and
+    finds that these maximality claims are false.
+    At $d = 6$, $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum, and the binary dihedral
+    group $\mathrm{Dic}_3$ has larger capacity than $Q_8$ for every $\alpha$.
+    At fixed valence, $C_\alpha$ is unbounded over cyclic groups, and it grows with the order
+    over binary dihedral groups with neutral generators.
+    At $d = 24$, the normalised capacity of $A_5$ exceeds that of $2I$ for every $\alpha \geq 0.25$.
+    What survives is an exact statement about central lifts.
+    If $\widetilde G \to G$ is a central extension of degree two and $\widetilde S$ is a generating
+    set of $\widetilde G$, then $C_\alpha(\widetilde G, \widetilde S)$ equals the capacity of the
+    quotient with the image multiset, plus a strictly positive odd-sector surplus.
+    The surplus is $4\sqrt3$ for $2O$ over $S_4$ at $d = 12$, and
+    $24e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$ for $2I$ over $A_5$ at $d = 24$.
+    The paper also records the role of the Ramanujan bound as a two-sided window on non-trivial
+    eigenvalues, and keeps the classification of finite groups admitting traceless generators.
+    It establishes no selection of binary polyhedral groups by spectral capacity.
 
     \medskip
     \noindent\textbf{Keywords:}
     Spectral graph theory; Cayley graphs; Representation theory; $\mathrm{SU}(2)$ subgroups;
-    Dirac\textendash Born\textendash Infeld dynamics; Laplacian spectrum; Non-abelian mode selection
+    Central extensions; Laplacian spectrum; Counterexamples
   \end{abstract}
 
   \clearpage
@@ -68,7 +71,35 @@
 
   \clearpage
 
-  \section{From Local Constraint to Global Ordering}
+  \section*{Changes in version 3.0}
+    \addcontentsline{toc}{section}{Changes in version 3.0}
+
+    Version~3.0 is a correction.
+    All tabulated values are now produced by the script \nolinkurl{code/spectral_capacity.py}, which
+    builds each group explicitly and diagonalises the full Cayley Laplacian on $\ell^2(G)$;
+    no character value is typed by hand.
+    The script of versions~1.0--2.1 typed adjacency eigenvalues by hand and carried errors
+    (a dihedral sector entered with $\mu = +2$ instead of $-2$; the one-dimensional sectors of
+    $2T$ entered with $\mu = -3$ instead of $6$).
+    The following statements of version~2.1 are withdrawn:
+    \begin{itemize}[nosep]
+      \item part~(i) of the former Theorem ``Binary cover dominance for the verified valences''
+        ($Q_8$ maximal at $d = 6$), and the closing claim of that theorem that every admissible
+        competitor reduces to the $\mathrm{SO}(3)$-quotient case (Section~\ref{sec:withdrawn});
+      \item the Conjecture ``Global maximality'', which is refuted (Proposition~\ref{prop:unbounded});
+      \item the Proposition ``Binary-polyhedral maximality'' among finite subgroups of
+        $\mathrm{SU}(2)$ with neutral generators, which is false, and the Lemma ``Plancherel bound
+        for Cayley graphs'', whose identity and bound are false;
+      \item the former valence-$6$ and valence-$24$ tables, the Step~B survey table and its
+        placeholder figure, and the claim that $2I$ beats $A_5$ by $+37\%$;
+      \item the reading of the unnormalised functional as the physically selected one.
+    \end{itemize}
+    Parts~(ii) and~(iii) of the former theorem are kept, as instances of a general central-lift
+    decomposition (Proposition~\ref{prop:lift}); the printed formula of part~(ii) placed the
+    penalty inside the square root and is corrected.
+    The title no longer names a maximality result.
+
+  \section{From Local Constraint to a Global Functional}
     \label{sec:motivation}
 
     \subsection{The admissibility principle at the local level}
@@ -81,23 +112,23 @@
       \end{equation}
       where $\lambda_{\rho} = |S| - \mu_{\rho}$ is the Laplacian eigenvalue of $\rho$ and
       $c_{\mathrm{BI}}$ is the Born\textendash Infeld saturation constant~\cite{Beau2026c}.
-      The main result of the one-mode analysis is that the spin-$\frac{1}{2}$ sector achieves
+      The one-mode analysis finds that the spin-$\frac{1}{2}$ sector achieves
       the largest $A^{\max}_{\rho}$ on $Q_{8}$, $2I$, and every member of the LPS family:
       this is a local statement, sector by sector.
 
-      The natural and sharper question is whether this local advantage reflects a global
-      structural principle: does the admissibility constraint, aggregated over all spectral
-      sectors, induce a total ordering on finite group structures that singles out the
-      binary polyhedral family?
-      The present paper answers affirmatively.
+      A natural question is whether this local advantage reflects a global ordering: does the
+      admissibility constraint, aggregated over all spectral sectors, single out the binary
+      polyhedral family among finite group structures?
+      Versions~1.0--2.1 of this paper answered affirmatively.
+      The recomputation reported here shows that, for the functionals defined below, the answer
+      is negative (Sections~\ref{sec:competitors} and~\ref{sec:withdrawn}).
 
     \subsection{The global functional as Peter\textendash Weyl aggregation of local constraints}
 
-      The key observation is that the aggregation is not a choice.
       In $\ell^{2}(G)$, each irreducible representation $\rho$ appears with multiplicity
       $(\dim\rho)^{2}$ (Peter\textendash Weyl theorem).
-      The natural aggregate of per-sector admissibility windows, weighted by their
-      $\ell^{2}(G)$ multiplicities, is therefore
+      The aggregate of per-sector admissibility windows, weighted by their
+      $\ell^{2}(G)$ multiplicities, is
       \begin{equation}
         \label{eq:C-def}
         C(G, S)
@@ -106,80 +137,63 @@
         = \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
         \frac{(\dim\rho)^{2}}{\sqrt{\lambda_{\rho}}}.
       \end{equation}
-      This is not an artificially constructed score: it is the Peter\textendash Weyl weighted sum
-      of the objects already singled out by the local analysis.
       No new parameter is introduced.
+      Since $\sum_\rho (\dim\rho)^2 = |G|$, the functional is a sum of $|G| - 1$ positive terms
+      when the graph is connected, each at least $1/\sqrt{2d}$, so $C(G,S) \geq (|G|-1)/\sqrt{2d}$
+      grows with the order of the group at fixed valence.
+      Any comparison between groups of different orders therefore depends on a normalisation
+      (Section~\ref{sec:functional}).
 
-    \subsection{The interference problem and the global form of axiom A3}
+    \subsection{The interference problem and axiom A3}
 
-      The naive functional $C$ is susceptible to inflation when a sector $\rho$ has
-      $\mu_{\rho} > 0$ (constructive alignment between $\rho$ and the generating set $S$).
-      This lowers $\lambda_{\rho}$ and inflates $C$ by an amount that does not reflect
-      genuine admissibility: a mode that is constructively aligned is not more admissible
-      in the sense of A3, it is merely resonant with a particular generating-set choice.
+      The functional $C$ is inflated when a sector $\rho$ has $\mu_{\rho} > 0$ (constructive
+      alignment between $\rho$ and the generating set $S$), which lowers $\lambda_{\rho}$.
+      The penalised variant $C_{\alpha}(G, S)$ downweights such sectors.
+      The motivation offered is axiom A3 of the framework (no premature selection of a spectral
+      sector by the generating set): a sector that is constructively aligned is resonant with a
+      particular choice of $S$ rather than more admissible.
+      This is an interpretive motivation for the penalty, not a derivation of its form.
 
-      The penalised variant $C_{\alpha}(G, S)$ resolves this.
-      Its role is not to introduce a new criterion but to enforce axiom A3 globally:
-      \begin{center}
-        \emph{No premature selection of a spectral sector by the generating set.}
-      \end{center}
-      Sectors with $\mu_{\rho} > 0$ violate A3 in the aggregate sense\textendash they
-      favour themselves artificially\textendash and are downweighted by $C_{\alpha}$
-      accordingly.
-      The penalisation is therefore structurally motivated: it is the global counterpart
-      of the local admissibility filter already operative in the one-mode analysis.
+    \subsection{What this paper establishes}
 
-    \subsection{The result and its place in the programme}
-
-      The main finding is that $C_{\alpha}$ is strictly maximised by binary polyhedral groups
-      over all tested competitors at the same valence.
-      This completes the following chain, whose earlier links are of unequal type
-      (see~\cite{Beau2026HeisenbergStructure,Beau2026l,Beau2026a27}):
-      \begin{equation}
-        \text{admissibility}
-        \;\Rightarrow\; \mathrm{Heis}_{3}
-        \;\rightsquigarrow\; \mathrm{SU}(2)\ \text{carrier (supplied)}
-        \;\Rightarrow\; \mathfrak{su}(2)\ \text{of dimension }3
-        \;\Rightarrow\; \text{global spectral dominance.}
-      \end{equation}
-      The first arrow is established in~\cite{Beau2026HeisenbergStructure,Beau2026l}.
-      The $\mathrm{SU}(2)$ carrier is a supplied input: O23~\cite{Beau2026a27} proves that the
-      neutral traceless sector of a supplied spinor carrier is $\mathfrak{su}(2)$, of real
-      dimension exactly three (Theorem~3.1 there), while the carrier selection and the
-      identification of the threshold observable with that dimension remain open bridges.
-      The result is therefore not a comparison of groups: it is a proof that the admissibility
-      principle is self-consistent at the global level, selecting the same family of structures
-      that it selects locally.
-
-    \subsection{The Ramanujan property as a spectral consistency condition}
-
-      The Ramanujan property ($\mu_{\rho} = 0$ for all non-trivial $\rho$) does not directly
-      maximise $C$.
-      Its role is different: it ensures that no sector suffers from constructive alignment,
-      so that $C_{\alpha} = C$ and the penalisation has no effect.
-      A Ramanujan graph is one on which the global admissibility ordering is unambiguous:
-      $C_{\alpha}$ measures genuine aggregate admissibility without interference corrections.
-      Binary polyhedral groups are Ramanujan (or approach the Ramanujan bound in the LPS
-      limit), and this is the reason their $C_{\alpha}$-maximality is clean.
-      The Ramanujan property is therefore a \emph{spectral consistency condition}: it
-      certifies that the global ordering is not distorted by pathological eigenvalue
-      accumulation.
+      \begin{itemize}
+        \item The definitions of $C$, $C_0$ and $C_\alpha$, stated for an arbitrary symmetric
+          generating multiset through the Laplacian spectrum (Definition~\ref{def:capacity}).
+        \item Corrected values at valences $6$, $12$ and $24$, from explicit diagonalisation
+          (Tables~\ref{tab:d6} and~\ref{tab:d24}).
+        \item A central-lift decomposition: the capacity of a degree-two central extension is the
+          capacity of the quotient (with the image multiset) plus a strictly positive odd-sector
+          surplus (Proposition~\ref{prop:lift}); the $2O/S_4$ and $2I/A_5$ cases are computed in
+          closed form (Theorem~\ref{thm:lift-cases}).
+        \item Counterexamples to binary-polyhedral maximality at $d = 6$, at $d = 24$, among
+          neutral generating sets, and for every fixed valence (Section~\ref{sec:withdrawn}).
+      \end{itemize}
+      The chain ``admissibility $\Rightarrow \mathrm{Heis}_3 \rightsquigarrow \mathrm{SU}(2)$
+      carrier (supplied) $\Rightarrow \mathfrak{su}(2)$ of dimension three''
+      of~\cite{Beau2026HeisenbergStructure,Beau2026l,Beau2026a27} is not extended by this paper:
+      no global spectral dominance of binary polyhedral groups follows from spectral capacity.
 
   \section{The Spectral Capacity Functional}
     \label{sec:functional}
 
-    \subsection{Definition and Peter--Weyl motivation}
+    \subsection{Definition}
+
+      Let $G$ be a finite group and $S$ a symmetric multiset of elements of $G$
+      ($s \in S \Rightarrow s^{-1} \in S$ with the same multiplicity), $|S| = d$.
+      The Cayley adjacency operator acts on $\ell^2(G)$ by $(Af)(x) = \sum_{s \in S} f(xs)$,
+      and the Laplacian is $L = d - A$.
+      The spectrum of $L$ lies in $[0, 2d]$; the eigenvalue $0$ has multiplicity equal to the
+      number of connected components of $\Gamma(G, S)$.
 
       \begin{definition}[Spectral capacity]
         \label{def:capacity}
-        Let $G$ be a finite group with symmetric generating set $S = S^{-1}$,
-        $|S| = d$.
-        The \emph{spectral capacity} of the Cayley graph $\Gamma(G, S)$ is
+        The \emph{spectral capacity} of $\Gamma(G, S)$ is
         \begin{equation}
-          \CC(G, S) = \sum_{\substack{\rho \in \Ghat \\ \lambda_\rho > 0}}
-          \frac{(\dim \rho)^2}{\sqrt{\lambda_\rho}}.
+          \CC(G, S) = \sum_{\substack{\lambda \in \operatorname{spec}(L) \\ \lambda > 0}}
+          \frac{1}{\sqrt{\lambda}},
           \label{eq:C}
         \end{equation}
+        eigenvalues counted with multiplicity.
         The normalised variants are
         \begin{equation}
           \CC_{\mathrm{norm}}(G,S) = \frac{\CC(G,S)}{|G|},
@@ -187,332 +201,237 @@
           \CC_{\mathrm{sc}}(G,S) = \frac{\CC(G,S)}{|G|\,\sqrt{d}}.
           \label{eq:Cnorm}
         \end{equation}
-        The factor $\sqrt{d}$ arises naturally: for a neutral sector ($\mu_\rho = 0$),
-        one has $\lambda_\rho = d$ and hence a contribution $(\dim\rho)^2/\sqrt{d}$,
-        so $\CC_{\mathrm{sc}}$ is the Peter--Weyl aggregate normalised to be
-        $O(1)$ at a neutral reference spectrum.
       \end{definition}
 
-      The weight $(\dim\rho)^2$ is the Peter--Weyl multiplicity: in
-      $\ell^2(G)$ each irrep $\rho$ appears with multiplicity $(\dim\rho)^2$,
-      so $\CC(G,S)$ is precisely the sum of one-mode capacity contributions
-      $c_{\mathrm{BI}} / \sqrt{\lambda_\rho}$, each weighted by its $\ell^2(G)$
-      multiplicity.
-      Concretely,
-      \begin{equation}
-        \CC(G,S) = \frac{1}{c_{\mathrm{BI}}} \sum_{\rho \neq \mathbf{1}}
-        (\dim\rho)^2 \, A^{\max}_\rho,
-        \label{eq:C-Amax}
-      \end{equation}
-      which makes the aggregation transparent: $\CC$ is the Peter--Weyl
-      weighted sum of admissibility windows.
+      \begin{remark}[Sum over irreducible representations]
+        \label{rem:irrep-form}
+        If $S$ is a union of conjugacy classes (as a multiset), $A$ commutes with the left and
+        right regular actions and acts on the $\rho$-isotypic block of $\ell^2(G)$, of dimension
+        $(\dim\rho)^2$, by the scalar
+        $\mu_\rho = \frac{1}{\dim\rho}\sum_{s \in S}\chi_\rho(s)$.
+        Then $\lambda_\rho = d - \mu_\rho$ and
+        \begin{equation}
+          \CC(G, S) = \sum_{\substack{\rho \in \Ghat \\ \lambda_\rho > 0}}
+          \frac{(\dim \rho)^2}{\sqrt{\lambda_\rho}}
+          = \frac{1}{c_{\mathrm{BI}}} \sum_{\substack{\rho \in \Ghat \\ \lambda_\rho > 0}}
+          (\dim\rho)^2 \, A^{\max}_\rho,
+          \label{eq:C-Amax}
+        \end{equation}
+        which is the Peter--Weyl aggregate~\eqref{eq:C-def}.
+        For a general symmetric $S$, $A$ is not a scalar on isotypic blocks and the irreducible
+        form is not defined; Definition~\ref{def:capacity} is then the operative one.
+        Versions~1.0--2.1 used the irreducible form only, including for generating sets that are
+        not unions of conjugacy classes.
+      \end{remark}
+
+      The factor $\sqrt{d}$ in $\CC_{\mathrm{sc}}$ arises because a neutral eigenvalue
+      ($\lambda = d$) contributes $1/\sqrt{d}$.
+      Neither normalisation removes the dependence on $|G|$ completely, and the conclusions of
+      Section~\ref{sec:competitors} differ between $\CC$ and $\CC_{\mathrm{sc}}$.
 
     \subsection{The interference problem}
 
-      Equation~\eqref{eq:C} weights all non-trivial sectors equally,
-      regardless of the sign of their adjacency eigenvalue $\mu_\rho$.
-      When $\mu_\rho > 0$, the generating set $S$ is \emph{constructively
-  aligned} with $\rho$ in the sense that $\sum_{s \in S} \chi_\rho(s) > 0$.
-      This alignment \emph{lowers} $\lambda_\rho$ below $|S|$, which in
-      turn \emph{raises} $A^{\max}_\rho$ and inflates $\CC$.
-      The inflation is artificial from the admissibility perspective: a low
-      $\lambda_\rho$ arising from constructive alignment does not reflect
-      genuine structural preference for the sector $\rho$ under bounded flux,
-      but rather an accidental resonance between $S$ and $\rho$.
-
-      Table~\ref{tab:C-naive} illustrates the problem at valence $d=6$.
-
-      \begin{table}[h]
-        \centering
-        \renewcommand{\arraystretch}{1.25}
-        \begin{tabular}{lcccc}
-          \toprule
-          Group          & $|G|$ & $d$ & $\CC_{\mathrm{sc}}(G,S)$ & Remark              \\
-          \midrule
-          $2T$           & 24    & 6   & 0.1488                   & binary tetrahedral  \\
-          $D_4$          & 8     & 6   & 0.1449                   & dihedral of order 8 \\
-          $Q_8$          & 8     & 6   & 0.1375                   &                     \\
-          $\mathbb{Z}_8$ & 8     & 6   & 0.1375                   & cyclic              \\
-          \bottomrule
-        \end{tabular}
-        \caption{Naive spectral capacity $\CC_{\mathrm{sc}}$ at valence $d=6$.
-        The binary tetrahedral group $2T$ appears to outperform $Q_8$, but this
-        is an artefact of constructive alignment in the non-spin sectors of
-          $2T$ (see text).}
-        \label{tab:C-naive}
-      \end{table}
-
-      The inversion $\CC_{\mathrm{sc}}(2T) > \CC_{\mathrm{sc}}(Q_8)$ is
-      exactly the artefact: several non-spin sectors of $2T$ have
-      $\mu_\rho > 0$ with respect to the natural generating set, lowering
-      their $\lambda_\rho$ and inflating $\CC$.
+      An eigenvalue $\lambda < d$ corresponds to an adjacency eigenvalue $\mu = d - \lambda > 0$:
+      the generating set is constructively aligned with the corresponding eigenfunctions.
+      Such eigenvalues raise $1/\sqrt{\lambda}$ above $1/\sqrt{d}$ and inflate $\CC$.
+      At $d = 24$, the two three-dimensional sectors of $A_5$ have $\mu = 4$
+      (Section~\ref{sec:lift}), and the penalised variants below remove this contribution.
 
   \section{Interference-Penalised Variants}
     \label{sec:penalised}
 
     \subsection{Hard-threshold variant $\CC_0$}
 
-      The simplest correction removes sectors with positive alignment:
-
       \begin{definition}[Hard-threshold capacity]
         \label{def:C0}
         \begin{equation}
-          \CC_0(G,S) = \sum_{\substack{\rho \in \Ghat \\ \lambda_\rho > 0}}
-          \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \;\mathbf{1}[\mu_\rho \leq 0].
+          \CC_0(G,S) = \sum_{\substack{\lambda \in \operatorname{spec}(L) \\ \lambda \geq d}}
+          \frac{1}{\sqrt{\lambda}},
           \label{eq:C0}
         \end{equation}
+        that is, only eigenvalues with $\mu = d - \lambda \leq 0$ are kept.
       \end{definition}
 
       \noindent
-      $\CC_0$ retains only sectors that are \emph{neutral or negatively aligned}
-      with $S$: sectors where the generating set does not constructively excite
-      the mode.
-      In these sectors, $\lambda_\rho \geq |S|$, so the admissibility window
-      is at most $c_{\mathrm{BI}} / \sqrt{|S|}$ — genuinely controlled.
-      Sectors with $\mu_\rho = 0$ exactly (such as the quaternionic sector of
-      $Q_8$) satisfy the condition and contribute maximally within their
-      dimension class.
+      For $S$ a union of conjugacy classes this is
+      $\sum_{\rho} (\dim\rho)^2 \lambda_\rho^{-1/2}\,\mathbf{1}[\mu_\rho \leq 0]$.
+      Retained sectors have $\lambda \geq d$, so each admissibility window is at most
+      $c_{\mathrm{BI}}/\sqrt{d}$.
 
-      Table~\ref{tab:C0} shows that $\CC_0$ restores the quaternionic
-      advantage.
-
-      \begin{table}[h]
-        \centering
-        \renewcommand{\arraystretch}{1.25}
-        \begin{tabular}{lcccc}
-          \toprule
-          Group          & $|G|$ & $d$ & $\CC_{0,\mathrm{sc}}$ & vs.\ $Q_8$ \\
-          \midrule
-          $Q_8$          & 8     & 6   & 0.1375                & reference  \\
-          $2T$           & 24    & 6   & 0.0608                & $-56\%$    \\
-          $D_4$          & 8     & 6   & 0.0481                & $-65\%$    \\
-          $\mathbb{Z}_8$ & 8     & 6   & 0                     & $-100\%$   \\
-          \bottomrule
-        \end{tabular}
-        \caption{Hard-threshold capacity $\CC_{0,\mathrm{sc}}$ at valence $d=6$.
-        The quaternionic advantage is restored.
-        Cyclic groups score exactly zero because all non-trivial characters
-        satisfy $\chi_\rho(s) = e^{i\theta} \neq 0$, hence $\mu_\rho \neq 0$
-          for generic generators.}
-        \label{tab:C0}
-      \end{table}
-
-    \subsection{Soft variant $\CC_\alpha$ (recommended)}
-
-      The hard threshold~\eqref{eq:C0} introduces a non-differentiable
-      coupure at $\mu_\rho = 0$.
-      A cleaner formulation penalises constructive alignment smoothly:
+    \subsection{Soft variant $\CC_\alpha$}
 
       \begin{definition}[Soft interference-penalised capacity]
         \label{def:Calpha}
         For $\alpha \geq 0$,
         \begin{equation}
-          \CC_\alpha(G,S) = \sum_{\substack{\rho \in \Ghat \\ \lambda_\rho > 0}}
-          \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \;
-          e^{-\alpha \max(\mu_\rho,\, 0)}.
+          \CC_\alpha(G,S) = \sum_{\substack{\lambda \in \operatorname{spec}(L) \\ \lambda > 0}}
+          \frac{1}{\sqrt{\lambda}} \;
+          e^{-\alpha \max(d - \lambda,\, 0)}.
           \label{eq:Calpha}
         \end{equation}
       \end{definition}
 
       \noindent
-      This satisfies: $\CC_0(G,S) = \lim_{\alpha \to \infty} \CC_\alpha(G,S)$
-      and $\CC(G,S) = \CC_\alpha(G,S)|_{\alpha=0}$.
-      For any finite $\alpha > 0$, constructively aligned sectors
-      ($\mu_\rho > 0$) are penalised with weight $e^{-\alpha \mu_\rho} < 1$,
-      while neutral sectors ($\mu_\rho = 0$) contribute at full weight $1$
-      and negatively aligned sectors ($\mu_\rho < 0$) contribute at full
-      weight $1$ as well.
+      For $S$ a union of conjugacy classes the weight of sector $\rho$ is
+      $e^{-\alpha\max(\mu_\rho, 0)}$.
+      One has $\CC_\alpha|_{\alpha = 0} = \CC$ and $\CC_\alpha \to \CC_0$ as
+      $\alpha \to \infty$, since every eigenvalue with $0 < \lambda < d$ is damped to zero.
+      For $\alpha > 0$, constructively aligned eigenvalues are weighted by
+      $e^{-\alpha(d-\lambda)} < 1$, and all others by $1$.
+      The map $\alpha \mapsto \CC_\alpha$ is non-increasing.
 
-      \begin{remark}
-        The parameter $\alpha$ interpolates between the naive functional
-        ($\alpha = 0$) and the hard threshold ($\alpha \to \infty$).
-        Numerical results are robust for $\alpha \in [0.5, 5]$; the qualitative
-        ordering is stable across this range.
+      \begin{remark}[Choice of $\alpha$]
+        The parameter $\alpha$ interpolates between the naive functional ($\alpha = 0$) and the
+        hard threshold ($\alpha \to \infty$).
+        For the class unions of Section~\ref{sec:lift}, every penalised eigenvalue has
+        $d - \lambda \geq 4$, and $\CC_5$ agrees with $\CC_0$ to four decimals.
+        No value of $\alpha$ is selected by the framework.
       \end{remark}
 
-  \section{The Ramanujan Property as a Spectral Consistency Condition}
+  \section{The Ramanujan Property as a Spectral Window}
     \label{sec:ramanujan}
 
-
     A natural question is whether the Ramanujan property of the LPS
-    graphs directly maximises $\CC$ or $\CC_\alpha$.
-    The answer is negative, but the Ramanujan property plays a precise
-    and essential indirect role.
+    graphs maximises $\CC$ or $\CC_\alpha$.
+    The answer is negative; the property constrains the range of the eigenvalues instead.
 
-    \begin{proposition}[Ramanujan regularization of spectral capacity]
+    \begin{proposition}[Ramanujan window]
       \label{prop:ramanujan-regularization}
-      Let $\Gamma(G,S)$ be a $d$-regular Cayley graph and let
-      \[
-        \CC(G,S)
-        = \sum_{\substack{\rho\in\Ghat\\ \lambda_\rho>0}}
-        \frac{(\dim \rho)^2}{\sqrt{\lambda_\rho}}
-      \]
-      be the spectral capacity functional.
-      The Ramanujan property does not in general maximize $\CC(G,S)$.
-      Instead, it regularizes the admissible range of the non-trivial
-      Laplacian eigenvalues, preventing both an artificial blow-up of
-      $\CC(G,S)$ from anomalously soft sectors and the destruction of the
-      spinorial advantage by an excessively raised spectrum.
-      Quantitatively, the two-sided bound
+      Let $\Gamma(G,S)$ be a connected $d$-regular Ramanujan Cayley graph.
+      Every non-trivial Laplacian eigenvalue $\lambda$ with $|d - \lambda| \neq d$ satisfies
       \begin{equation}
-        (\sqrt{d-1}-1)^2 \;\leq\; \lambda_\rho \;\leq\; (\sqrt{d-1}+1)^2
+        (\sqrt{d-1}-1)^2 \;\leq\; \lambda \;\leq\; (\sqrt{d-1}+1)^2 .
         \label{eq:ram-window}
       \end{equation}
-      holds for every non-trivial sector $\rho$ of a Ramanujan graph.
-      In this sense, Ramanujan-type bounds act as a \emph{spectral
-      consistency condition} for capacity-based selection, rather than as
-      a direct variational maximizer of $\CC$.
+      In particular, the Ramanujan property excludes eigenvalues close to $0$, which are the ones
+      that contribute most to $\CC$: it constrains the spectrum and is not a maximiser of
+      $\CC(G,S)$.
     \end{proposition}
 
     \begin{proof}
-      That the Ramanujan property does not maximise $\CC$ directly follows
-      from the observation that $\CC$ is maximised by making eigenvalues
-      small, whereas the Ramanujan property imposes a lower bound
-      $\lambda_\rho \geq (\sqrt{d-1}-1)^2 > 0$ on all non-trivial sectors.
-      The upper bound in~\eqref{eq:ram-window} follows from the definition
-      of the Ramanujan property; the lower bound is the Alon--Boppana
-      theorem~\cite{LPS1988}.
+      The Ramanujan property states $|\mu| \leq 2\sqrt{d-1}$ for every adjacency eigenvalue
+      $\mu \neq \pm d$.
+      With $\lambda = d - \mu$ this is $d - 2\sqrt{d-1} \leq \lambda \leq d + 2\sqrt{d-1}$, which
+      is~\eqref{eq:ram-window}.
+      Since $\CC$ is a sum of decreasing functions of the eigenvalues, the lower bound caps each
+      term at $(\sqrt{d-1}-1)^{-1}$.
     \end{proof}
 
-    The practical consequence is that for any Ramanujan family (such as
-    the LPS graphs), the admissibility ratio $R_p = \sqrt{\lambda_{\max}
-    / \lambda_{1/2}}$ satisfies $1 < R_p \leq (\sqrt{p}+1)/(\sqrt{p}-1)$,
-    guaranteeing that the spin-$\tfrac{1}{2}$ advantage is real and
-    bounded, not an artefact of spectral pathology.
+    For a Ramanujan family (such as the LPS graphs), the admissibility ratio
+    $R_p = \sqrt{\lambda_{\max} / \lambda_{1/2}}$ therefore satisfies
+    $1 \leq R_p \leq (\sqrt{p}+1)/(\sqrt{p}-1)$: the spin-$\tfrac{1}{2}$ advantage of the
+    one-mode analysis is bounded.
+    By contrast, the cyclic graphs of Section~\ref{sec:withdrawn} are far from Ramanujan, and
+    their small eigenvalues are what makes their capacity grow without bound.
 
   \section{Competitor Survey at Fixed Valence}
     \label{sec:competitors}
 
     \subsection{Protocol}
 
-      For each group $G$ and generating set $S$, we compute:
-      \begin{itemize}
-        \item the full character table of $G$,
-        \item the adjacency eigenvalues $\mu_\rho$ via Schur's lemma,
-        \item $\CC$, $\CC_0$, and $\CC_{\alpha=1}$ in normalised form
-        $\CC_{\mathrm{sc}}$.
-      \end{itemize}
-      Groups are compared at the \emph{same valence} $d = |S|$.
-      For groups of different order, we use the scale-corrected
-      $\CC_{\mathrm{sc}} = \CC / (|G| \cdot \sqrt{d})$.
+      For each group $G$ and symmetric generating set $S$, the script
+      \nolinkurl{code/spectral_capacity.py} builds the multiplication table of $G$ (from unit
+      quaternions for $Q_8$, $2T$, $2O$, $2I$ and $\mathrm{Dic}_n$, all inside $\mathrm{SU}(2)$;
+      from permutations for $D_4$, $S_4$ and $A_5$; from residues for $\mathbb{Z}_n$), assembles
+      the adjacency matrix on $\ell^2(G)$, diagonalises it, and evaluates
+      $\CC_\alpha$ and $\CC_0$ from Definitions~\ref{def:capacity}--\ref{def:Calpha}.
+      Its full output is stored in \nolinkurl{code/spectral_capacity_output.txt}.
 
-    \subsection{Valence $d = 6$: $Q_8$ and competitors}
-
-      The natural generating set for $Q_8$ is $S = \{\pm i, \pm j, \pm k\}$
-      ($d = 6$).
-      Competitors at $d = 6$ include the dihedral group $D_4$ (order 8),
-      the cyclic group $\mathbb{Z}_8$, and the binary tetrahedral group $2T$
-      (order 24) with a suitable $d=6$ generating set.
+    \subsection{Valence $d = 6$}
 
       \begin{table}[h]
         \centering
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{lrr ccc c}
+        \renewcommand{\arraystretch}{1.25}
+        \small
+        \begin{tabular}{lrcccc}
           \toprule
-          Group & $|G|$ & $|\hat{G}|$ & $\CC_{\mathrm{sc}}$ &
-          $\CC_{0,\mathrm{sc}}$ & $\CC_{1,\mathrm{sc}}$ &
-          $\mu_{\rho_{1/2}} = 0$? \\
+          $(G, S)$ & $|G|$ & $\operatorname{spec}(L)$ &
+          $\CC$ & $\CC_{0}$ & $\CC_{\mathrm{sc}}$ ($\alpha = 0$) \\
           \midrule
-          $Q_8$          & 8  & 5 & 0.1375 & 0.1375 & 0.1375 & Yes     \\
-          $2T$           & 24 & 7 & 0.1488 & 0.0608 & 0.0921 & Partial \\
-          $D_4$          & 8  & 5 & 0.1449 & 0.0481 & 0.0872 & No      \\
-          $\mathbb{Z}_8$ & 8  & 8 & 0.1375 & 0.0000 & 0.0312 & No      \\
+          $Q_8$, $\{\pm i, \pm j, \pm k\}$ & 8 & $0,\,6^4,\,8^3$ & 2.6937 & 2.6937 & 0.1375 \\
+          $D_4$, any symmetric $6$-subset & 8 & $0,\,6^4,\,8^3$ & 2.6937 & 2.6937 & 0.1375 \\
+          $\mathbb{Z}_8$, $\{\pm1,\pm2,\pm3\}$ & 8 & $0,\,6^4,\,8^3$ & 2.6937 & 2.6937 & 0.1375 \\
+          $\mathrm{Dic}_3$, order-$4$ elements & 12 & $0,\,6^{10},\,12$ & 4.3712 & 4.3712 & 0.1487 \\
+          $\mathbb{Z}_{12}$, $\{\pm1,\pm2,\pm3\}$ & 12 & & 4.4614 & 3.3551 & 0.1518 \\
+          $\mathbb{Z}_{30}$, $\{\pm1,\pm2,\pm3\}$ & 30 & & 13.5061 & 7.8010 & 0.1838 \\
+          $\mathbb{Z}_{100}$, $\{\pm1,\pm2,\pm3\}$ & 100 & & 55.2711 & 24.7784 & 0.2256 \\
           \bottomrule
         \end{tabular}
-        \caption{Spectral capacity comparison at valence $d=6$.
-          $Q_8$ is the unique group for which $\CC = \CC_0 = \CC_\alpha$,
-          because its generating sectors are exactly neutral ($\mu_{\rho_4}=0$)
-          and the remaining non-trivial sectors are negatively aligned
-          ($\mu < 0$).
-          All competitors have at least one sector with $\mu_\rho > 0$, which
-          inflates $\CC$ but is penalised by $\CC_0$ and $\CC_\alpha$.
-          The label ``Partial'' for $2T$ indicates that the spin-type sectors
-          are neutral while the non-spin sectors have mixed alignment.}
+        \caption{Spectral capacity at valence $d = 6$, computed by explicit diagonalisation.
+          $Q_8$, $D_4$ (each of its five symmetric $6$-subsets) and $\mathbb{Z}_8$ have the same
+          Laplacian spectrum, hence the same value of every capacity functional, for every
+          $\alpha$.
+          For the first four rows all non-trivial eigenvalues satisfy $\lambda \geq d$, so
+          $\CC = \CC_\alpha = \CC_0$ for every $\alpha$.
+          The binary dihedral group $\mathrm{Dic}_3 \subset \mathrm{SU}(2)$ exceeds $Q_8$ in both
+          $\CC_\alpha$ and $\CC_{\alpha,\mathrm{sc}}$ for every $\alpha$.
+          For $\mathbb{Z}_n$, $\CC_\alpha$ at $\alpha = 0.25, 0.5, 1, 5$ is listed in the script
+          output; it grows with $n$ for every $\alpha$ (Proposition~\ref{prop:unbounded}).}
         \label{tab:d6}
       \end{table}
 
-    \subsection{Valence $d = 24$: $2I$ versus $A_5$}
+      The values of versions~1.0--2.1 for $D_4$ ($\CC_{\mathrm{sc}} = 0.1449$, $\CC_{0,\mathrm{sc}}
+      = 0.0481$), $\mathbb{Z}_8$ ($\CC_{0,\mathrm{sc}} = 0$) and $2T$ ($0.1488$, $0.0608$) are not
+      reproduced.
+      The set used for $2T$ in those versions, the six elements of order~$4$, generates only the
+      subgroup $Q_8$; its Cayley graph on $2T$ has three components, each a copy of the $Q_8$ graph,
+      and $\CC_{\mathrm{sc}} = 0.1375$.
+      The former claim that ``$Q_8$ is the unique group for which $\CC = \CC_0 = \CC_\alpha$'' is
+      false ($D_4$, $\mathbb{Z}_8$ and $\mathrm{Dic}_3$ share the property), as is the claim that
+      cyclic groups score zero under $\CC_0$.
 
-      The generating set $S = C_3 \cup C_4$ of $2I$ has size $|S| = 24$.
-      The unique group of rotational type admitting a natural closed generating
-      set of the same size is $A_5 \cong \mathrm{PSL}(2,\mathbb{F}_5)$
-      (order 60), whose $d=24$ generating set consists of all 5-cycles
-      (two conjugacy classes $C_4, C_5$ of size 12 each, closed under inversion).
+    \subsection{Valence $d = 24$}
 
-      Table~\ref{tab:d24} collects the computed capacity values for
-      $\alpha \in \{0, 0.25, 0.5, 1, 5\}$.
+      The order-$10$ elements of $2I$ form two conjugacy classes of size~$12$; so do the
+      order-$5$ elements.
+      The $24$ five-cycles of $A_5 \cong \mathrm{PSL}(2, \mathbb{F}_5)$ form two classes of
+      size~$12$.
 
       \begin{table}[ht]
         \centering
         \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{lrr ccccc}
+        \begin{tabular}{lr ccccc}
           \toprule
-          Group & $|G|$ & $d$ &
-          $\CC_{\mathrm{sc}}$ &
-          $\CC_{0.25,\mathrm{sc}}$ &
-          $\CC_{0.5,\mathrm{sc}}$ &
-          $\CC_{1,\mathrm{sc}}$ &
-          $\CC_{5,\mathrm{sc}}$ \\
+          $(G, S)$ & $|G|$ &
+          $\alpha = 0$ & $0.25$ & $0.5$ & $1$ & $5$ \\
           \midrule
-          $2I$ & 120 & 24
-          & 0.0407 & 0.0382 & 0.0377 & 0.0375 & 0.0375 \\
-          $A_5$ & 60 & 24
-          & 0.0410 & 0.0323 & 0.0292 & 0.0276 & 0.0273 \\
-          \midrule
-          winner & & & $A_5$ & \boldmath$2I$ & \boldmath$2I$ & \boldmath$2I$ & \boldmath$2I$ \\
+          $2I$, order-$10$ elements & 120 & 0.0417 & 0.0299 & 0.0266 & 0.0254 & 0.0252 \\
+          $2I$, order-$5$ elements & 120 & 0.0416 & 0.0287 & 0.0239 & 0.0215 & 0.0211 \\
+          $A_5$, five-cycles & 60 & 0.0410 & 0.0323 & 0.0292 & 0.0275 & 0.0273 \\
+          $\mathbb{Z}_{120}$, $\{\pm1, \ldots, \pm12\}$ & 120 & 0.0433 & 0.0369 & 0.0358 & 0.0347 & 0.0326 \\
           \bottomrule
         \end{tabular}
-        \caption{Penalised capacity $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$
+        \caption{Normalised penalised capacity $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$
           at valence $d = 24$.
-          At $\alpha = 0$ (naive functional), $A_5$ leads by $0.7\%$ due to
-          constructive alignment of its two dim-$3$ sectors ($\mu_\rho = +4$).
-          For all $\alpha > 0$, $2I$ dominates: $+18\%$ at $\alpha = 0.25$,
-          and $+37\%$ as $\alpha \to \infty$.
-          This is the ideal predicted signature: the penalisation of constructive
-          alignment removes the artefact and reveals the structural advantage of
-          the binary icosahedral group.}
+          $2I$ leads $A_5$ only at $\alpha = 0$; for every $\alpha \geq 0.25$, $A_5$ leads
+          (by about $8\%$ at $\alpha = 5$ against the order-$10$ set).
+          The cyclic group $\mathbb{Z}_{120}$, of the same order as $2I$, exceeds both in
+          $\CC_{\alpha,\mathrm{sc}}$, and hence also in $\CC_\alpha$ against $2I$, for every
+          $\alpha$.}
         \label{tab:d24}
       \end{table}
 
-      \begin{remark}[$S_5$ lies outside the rotational scope]
-The symmetric group $S_5$ (order 120) also admits closed generating
-sets, the most natural being the 10 transpositions ($d=10$) or the
-20 elements of cycle type $(3)(2)$ ($d=20$).
-Under the normalisation $\CC_{\alpha,\mathrm{sc}} = \CC_\alpha/(|G|\sqrt{d})$,
-$S_5$ outperforms $2I$ for all $\alpha$ and all generating sets.
-This does not contradict the conjecture: $S_5$ contains a one-dimensional
-sign representation (reflection sector) with $\mu_{\mathrm{sign}} = -d$,
-which contributes $1/\sqrt{2d}$ to $\CC_\alpha$ without any penalty
-($\mu < 0$).
-No such sector exists in $2I$ or any subgroup of $\mathrm{SU}(2)$.
-The comparison $S_5$ vs.\ $2I$ therefore mixes rotational and
-reflectional degrees of freedom.
-The conjecture is stated for finite subgroups of $\mathrm{SU}(2)$ and
-$\mathrm{SO}(3)$; $S_5$ is not of this type.
-      \end{remark}
+      The $2I$ row of versions~1.0--2.1 ($0.0407$, $0.0382$, $0.0377$, $0.0375$, $0.0375$) is
+      reproduced by neither of the two $24$-element class unions of $2I$; the $A_5$ row is
+      reproduced.
+      The winner row and the advantages ``$+18\%$'' and ``$+37\%$'' for $2I$ printed in those
+      versions are inverted.
+      For the unnormalised capacity, $\CC_\alpha(2I) > \CC_\alpha(A_5)$ for every $\alpha$ with
+      either class union (Section~\ref{sec:lift}).
 
-  \section{The Binary-Polyhedral Maximality Conjecture}
+  \section{The Binary-Polyhedral Maximality Conjecture and Its Status}
     \label{sec:conjecture}
 
+    Versions~1.0--2.1 stated the following conjecture.
+    It is recorded here with its status.
 
-    The numerical evidence at $d=6$ (Table~\ref{tab:d6}) and $d=24$
-    (Table~\ref{tab:d24}), combined with the analytical results of Steps~1--5,
-    motivate the following conjecture.
-
-    \begin{conjecture}[Binary-polyhedral maximality at fixed valence]
+    \begin{conjecture}[Binary-polyhedral maximality at fixed valence; versions 1.0--2.1]
       \label{conj:binary-polyhedral-maximality}
       Fix an integer $d \geq 3$.
       Among finite subgroups $G$ of $\mathrm{SU}(2)$ or $\mathrm{SO}(3)$
       admitting a symmetric generating set $S = S^{-1}$ of size $|S| = d$,
-      the interference-penalized spectral capacity
-      \begin{equation}
-        \CC_\alpha(G,S)
-        := \sum_{\substack{\rho\in\Ghat\\ \lambda_\rho>0}}
-        \frac{(\dim \rho)^2}{\sqrt{\lambda_\rho}}
-        \,e^{-\alpha \max(\mu_\rho,\,0)}
-        \label{eq:Calpha-conj}
-      \end{equation}
-      is maximized, for all $\alpha > 0$, by binary polyhedral groups
+      the interference-penalised spectral capacity $\CC_\alpha(G,S)$
+      is maximised, for all $\alpha > 0$, by binary polyhedral groups
       in the $\mathrm{SU}(2)$ chain
       \begin{equation}
         Q_8 \;\subset\; 2T \;\subset\; 2O \;\subset\; 2I
@@ -528,8 +447,6 @@ $\mathrm{SO}(3)$; $S_5$ is not of this type.
         \item At $d = 24$: $2I$ maximises $\CC_\alpha / |G|$ among finite
         subgroups of $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ admitting
         a $24$-element symmetric generating set.
-        In particular, $\CC_\alpha(2I)/|2I| > \CC_\alpha(A_5)/|A_5|$
-        for all $\alpha > 0$ (Table~\ref{tab:d24}).
         \item Along the LPS chain: for each prime $p \equiv 1 \pmod{4}$,
         $\CC_{\alpha}/|G|$ for $(\mathrm{PSL}(2,\mathbb{F}_q), S_p)$
         converges to the $\mathrm{SU}(2)$ continuum value as
@@ -537,66 +454,73 @@ $\mathrm{SO}(3)$; $S_5$ is not of this type.
       \end{enumerate}
     \end{conjecture}
 
-    \begin{remark}[Continuous limit and dilution]
-In the $\mathrm{SU}(2)$ continuum, the scalar Laplacian eigenvalues
-are $\lambda_k = k(k+2)$ with multiplicity $(k+1)^2$, and every spin
-sector $j = k/2$ is present.
-The ratio $R_p = \sqrt{\lambda_{\max}/\lambda_{1/2}} \to 1$ as
-$p \to \infty$ means that the discrete spinorial hierarchy does not
-vanish ontologically: it \emph{dilutes} into the continuum as the
-resolution increases and the sectors become spectrally
-indistinguishable.
-The capacity $\CC_\alpha$ converges to a single integral over
-$\mathrm{SU}(2)$, recovering full rotational symmetry.
-In particular, the selection of the spin-$\tfrac{1}{2}$ sector is a
-finite-resolution effect, not a property of the continuum limit.
+    \begin{remark}[Status]
+      \label{rem:conj-status}
+      \begin{enumerate}
+        \item Item~1 holds only with a tie.
+          The subgroups of order~$8$ of $\mathrm{SU}(2)$ are $Q_8$ and $\mathbb{Z}_8$; each has
+          exactly one symmetric $6$-element generating set, and the two Cayley graphs have the
+          same spectrum (Table~\ref{tab:d6}).
+          $Q_8$ is therefore not the unique maximiser.
+          Without the restriction to order~$8$, $\mathrm{Dic}_3$ exceeds $Q_8$ in
+          $\CC_{\alpha,\mathrm{sc}}$.
+        \item Item~2 is false.
+          $\CC_{\alpha}(A_5)/|A_5| > \CC_\alpha(2I)/|2I|$ for every $\alpha \geq 0.25$, and the
+          cyclic subgroup $\mathbb{Z}_{120} \subset \mathrm{SU}(2)$ exceeds $2I$ for every
+          $\alpha$ (Table~\ref{tab:d24}).
+        \item Item~3 has not been tested.
+      \end{enumerate}
     \end{remark}
 
-    \begin{remark}[Why the conjecture is plausible]
-The key structural fact behind the conjecture is the
-\emph{multi-generator neutrality} property: the binary polyhedral
-groups are the unique finite subgroups of $\mathrm{SU}(2)$ whose
-natural generating sets satisfy $\chi_\rho(s) = 0$ for all
-generators $s$ and for the irreducible representation $\rho$
-corresponding to the standard $2$-dimensional embedding.
-This follows from the Pauli tracelessness identity
-$\Tr(\sigma_a) = 0$ ($a = x, y, z$), which forces $\mu_{\rho_{1/2}} = 0$
-exactly.
-Three independent traceless generators are possible in dimension $2$
-because the traceless anti-Hermitian sector is
-$\mathfrak{su}(2) \cong \mathrm{Im}\,\mathbb{H}$, of real dimension $3$;
-the quaternion algebra $\mathbb{H}$ is the unique associative normed
-division algebra in dimension $4$ (Hurwitz theorem).
-Their existence in a given group is a property of that group, not a
-consequence of neutrality: $Q_8$ generated by $\{\pm i, \pm j\}$ has
-neutral generators spanning only two axes.
+    \begin{remark}[Continuous limit and dilution]
+      In the $\mathrm{SU}(2)$ continuum, the scalar Laplacian eigenvalues
+      are $\lambda_k = k(k+2)$ with multiplicity $(k+1)^2$, and every spin
+      sector $j = k/2$ is present.
+      The ratio $R_p = \sqrt{\lambda_{\max}/\lambda_{1/2}} \to 1$ as
+      $p \to \infty$ means that the discrete spinorial hierarchy of the one-mode analysis
+      dilutes into the continuum as the resolution increases.
+      In particular, the selection of the spin-$\tfrac{1}{2}$ sector by the one-mode window is a
+      finite-resolution effect, not a property of the continuum limit.
+    \end{remark}
+
+    \begin{remark}[Neutral generators do not single out binary polyhedral groups]
+      \label{rem:neutral}
+      A generator $s$ is \emph{neutral} for the two-dimensional representation $\rho$ when
+      $\chi_\rho(s) = 0$.
+      In $\mathrm{SU}(2)$ these are exactly the elements of order~$4$, by the Pauli
+      tracelessness identity $\Tr(\sigma_a) = 0$.
+      Binary polyhedral groups have neutral generating sets, but so do the binary dihedral groups
+      $\mathrm{Dic}_n$ (for instance $\{\pm j, \pm ja, \pm ja^2\}$, with $a$ of order $2n$).
+      Neutrality therefore does not distinguish the binary polyhedral family, and the capacity
+      of neutral generating sets is unbounded over $\mathrm{Dic}_n$
+      (Section~\ref{sec:withdrawn}).
+      Three independent traceless directions are possible in dimension~$2$
+      because the traceless anti-Hermitian sector is
+      $\mathfrak{su}(2) \cong \mathrm{Im}\,\mathbb{H}$, of real dimension $3$;
+      the quaternion algebra $\mathbb{H}$, of real dimension $4$, is the unique associative
+      non-commutative real normed division algebra (Hurwitz theorem).
+      Their existence in a given group is a property of that group: $Q_8$ generated by
+      $\{\pm i, \pm j\}$ has neutral generators spanning only two axes.
     \end{remark}
 
   \section{Relationship to the Hurwitz Theorem}
     \label{sec:hurwitz}
 
-
-    The deepest justification for the conjecture rests on the following
-    chain of structural necessities.
-
-    \begin{lemma}[Minimal dimension for three neutral generators]
+    \begin{lemma}[Minimal dimension for neutral generators]
       \label{lem:minimal-dim}
       Let $G$ be a finite group with symmetric generating set
-      $S = \{s_1, \ldots, s_k\} \cup \{s_1^{-1}, \ldots, s_k^{-1}\}$
-      ($k$ independent generators and their inverses).
+      $S = \{s_1, \ldots, s_k\} \cup \{s_1^{-1}, \ldots, s_k^{-1}\}$.
       If an irreducible representation $\rho$ satisfies
       $\chi_\rho(s_i) = 0$ for all $i = 1, \ldots, k$, then
-      $\dim \rho \geq 2$ for $k \geq 1$, and $\dim \rho = 2$ is achievable
-      only in characteristic zero.
+      $\dim \rho \geq 2$, and $\dim\rho = 2$ is achieved.
     \end{lemma}
 
     \begin{proof}
       For a one-dimensional representation, $\chi_\rho(s) = \rho(s) \in S^1$,
       and $|\rho(s)| = 1$ implies $\chi_\rho(s) \neq 0$.
       Hence $\dim \rho = 1$ is impossible.
-      The representation $\rho_4$ of $Q_8$ in dimension $2$ achieves
-      $\chi_{\rho_4}(s) = 0$ for all $s \in S$ by the Pauli tracelessness
-      argument, establishing that $\dim \rho = 2$ is achievable.
+      The two-dimensional representation of $Q_8$ satisfies
+      $\chi(s) = 0$ for all $s \in \{\pm i, \pm j, \pm k\}$ by Pauli tracelessness.
     \end{proof}
 
     \begin{proposition}[Hurwitz–to–$\mathfrak{su}(2)$ bridge]
@@ -608,14 +532,13 @@ neutral generators spanning only two axes.
       and linearly independent images (assumptions supplied, not derived:
       neither existence nor independence follows from neutrality alone).
       Then the matrices $\rho(s_i)$ are traceless elements of
-      $\mathrm{SL}(2, \mathbb{C})$, and their real span is the Lie algebra
+      $\mathrm{SU}(2)$, and their real span is the Lie algebra
       $\mathfrak{su}(2)$.
     \end{proposition}
 
     \begin{proof}
-      Each $\rho(s_i) \in \mathrm{SL}(2,\mathbb{C})$ is unitary with
-      $\Tr(\rho(s_i)) = 0$ and determinant $1$, hence has eigenvalues
-      $\pm i$ and is of the form $iH_i$ with $H_i$ Hermitian traceless.
+      Each $\rho(s_i)$ is unitary with $\Tr(\rho(s_i)) = 0$ and determinant $1$, hence has
+      eigenvalues $\pm i$ and is of the form $iH_i$ with $H_i$ Hermitian traceless.
       The traceless anti-Hermitian $2 \times 2$ matrices form the
       three-dimensional real Lie algebra $\mathfrak{su}(2) \cong \mathfrak{sp}(1)$;
       three linearly independent elements span it.
@@ -630,167 +553,112 @@ neutral generators spanning only two axes.
       last case ($\mathbb{O}$) is non-associative.
     \end{proof}
 
-    The chain is therefore, with the first link supplied rather than derived:
-    \[
-      \text{three independent neutral generators (supplied)}
-      \;\Rightarrow\;
-      \mathfrak{su}(2)\ \text{spanned}
-      \;\Rightarrow\;
-      \text{binary polyhedral group}.
-    \]
-    The existence of three linearly independent neutral generators is a
-    hypothesis: neutrality forces only $\dim \rho \geq 2$
-    (Lemma~\ref{lem:minimal-dim}), and $Q_8$ with neutral generating set
-    $\{\pm i, \pm j\}$ spans only two axes, so generator counting alone cannot
-    produce three.
-    Under that hypothesis, the binary polyhedral groups are the structural
-    consequence of the neutral-generator constraint in dimension $2$.
+    Spanning $\mathfrak{su}(2)$ does not determine the group: the binary dihedral groups also
+    contain three linearly independent neutral elements (Remark~\ref{rem:spanning-insufficient}).
+    The classification of the groups generated by neutral elements is recalled in
+    Section~\ref{sec:neutral-classification}.
 
-  \section{Proof of the Maximality Conjecture}
-    \label{sec:open}
+  \section{Central Lifts}
+    \label{sec:lift}
 
-    The proof proceeds in three steps: two computational (Steps~A and~B)
-    and one analytical (Step~C).
+    \subsection{The lift decomposition}
 
-    \paragraph{Step A.}
-      Table~\ref{tab:d24} gives $\CC_{\alpha,\mathrm{sc}}$ for $2I$ and $A_5$ at
-      $d = 24$, for $\alpha \in \{0, 0.25, 0.5, 1, 5\}$.
-      The key result is $\CC_{\alpha,\mathrm{sc}}(2I) > \CC_{\alpha,\mathrm{sc}}(A_5)$
-      for all $\alpha > 0$, with $A_5$ leading by $0.7\%$ at $\alpha = 0$ due
-      to constructive alignment of its dim-$3$ sectors.
-      The comparison with $S_5$ is discussed in the remark following
-      Table~\ref{tab:d24}: $S_5$ lies outside the rotational scope of the
-      conjecture.
-
-    \paragraph{Step B.}
-      A survey over the full binary-polyhedral chain and its $\mathrm{SO}(3)$
-      counterparts confirms a uniform pattern across all four non-trivial
-      exceptional group pairs:
-      \begin{center}
-        \renewcommand{\arraystretch}{1.25}
-        \begin{tabular}{llll r}
-          \toprule
-          $\mathrm{SU}(2)$ & $\mathrm{SO}(3)$    & order & $d$     & verdict ($\alpha > 0$)             \\
-          \midrule
-          $Q_8$            & $D_4$               & 8     & 6 / 4   & $Q_8$ stable, $D_4$ penalised      \\
-          $2T$             & $S_4 \simeq O$      & 24    & 6       & $2T$ wins by $+50\%$ at $\alpha=5$ \\
-          $2O$             & $\mathrm{Dic}_{12}$ & 48    & 12 / 24 & $2O$ wins at all $\alpha$          \\
-          $2I$             & $A_5 \simeq I$      & 120   & 24      & $2I$ wins by $+37\%$ at $\alpha=5$ \\
-          \bottomrule
-        \end{tabular}
-      \end{center}
-      In each case, the naive capacity $\CC$ ($\alpha=0$) may be inflated on
-      the $\mathrm{SO}(3)$ side by constructively aligned non-spinorial sectors
-      ($\mu_\rho > 0$); the penalised capacity $\CC_\alpha$ consistently
-      favours the $\mathrm{SU}(2)$ binary cover for every $\alpha > 0$.
-      The transition is illustrated in Figure~\ref{fig:stepB}.
-
-      \begin{figure}[ht]
-        \centering
-        \fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}
-        [Figure: $\CC_{\alpha,\mathrm{sc}}$ as a function of $\alpha$ for the
-        binary-polyhedral chain and $\mathrm{SO}(3)$ counterparts \textendash{}
-        to be generated from numerical data]\vspace{2cm}}}
-        \caption{Left: $\CC_{\alpha,\mathrm{sc}}$ as a function of $\alpha$ for
-        the binary-polyhedral chain (solid) and their $\mathrm{SO}(3)$ counterparts
-          (dashed).
-          Right: capacity ratio $\CC_{\alpha,\mathrm{sc}}[\mathrm{SU}(2)] \;/\;
-          \CC_{\alpha,\mathrm{sc}}[\mathrm{SO}(3)]$ for each matched pair; the
-          $\mathrm{SU}(2)$ advantage activates immediately at $\alpha > 0$ and
-          stabilises for $\alpha \gtrsim 1$.}
-        \label{fig:stepB}
-      \end{figure}
-
-    \paragraph{Step~C (character-table proof for $d \in \{6, 12, 24\}$).}
-
-      The numerical survey of Steps~A and~B is complemented by an exact algebraic proof
-      for the three valences of the programme.
-
-      \begin{theorem}[Binary cover dominance for the verified valences]
-        \label{thm:bp-maximality}
-        Let $d \in \{6, 12, 24\}$, and let $G_{\mathrm{bp}}(d)$ denote the corresponding
-        binary polyhedral group with its canonical generating set $S_{\mathrm{bp}}$.
-        For the canonical SO(3)-quotient competitor listed below, the unnormalised
-        capacity comparison is given by the following three statements.
+      \begin{proposition}[Central-lift decomposition]
+        \label{prop:lift}
+        Let $\pi\colon \widetilde G \to G$ be a surjective homomorphism with kernel
+        $\{1, z\}$ central of order~$2$.
+        Let $\widetilde S$ be a symmetric multiset in $\widetilde G$ that generates $\widetilde G$,
+        and let $S = \pi(\widetilde S)$, counted as a multiset ($|S| = |\widetilde S| = d$).
+        Write $\ell^2(\widetilde G) = \ell^2_+ \oplus \ell^2_-$ for the decomposition into functions
+        even and odd under $f \mapsto f(\cdot\, z)$.
+        Then:
         \begin{enumerate}
-          \item[\textup{(i)}] \emph{Case $d = 6$, $G_{\mathrm{bp}} = \mathrm{Q}_8$.}
-          $\mathrm{Q}_8$ is the unique group whose Cayley graph at valence~$6$
-          admits an orthogonal Gram pattern.
-          In particular, $C_\alpha(\mathrm{Q}_8, S_{\mathrm{bp}}) \geq C_\alpha(G, S)$
-          for all $\alpha \geq 0$ and all competitors $(G, S)$ at valence~$6$,
-          with equality only if $(G, S) \cong (\mathrm{Q}_8, S_{\mathrm{bp}})$.
-          \item[\textup{(ii)}] \emph{Case $d = 24$.}
-          The binary icosahedral group $2I$ dominates its SO(3)-quotient competitor~$\mathrm{A}_5$.
-          Its bosonic spectral capacity equals the full capacity of $\mathrm{A}_5$:
-          \begin{equation}
-            \label{eq:bosonic-identity}
-            C_\alpha(2I,\,\mathrm{bosonic}) = C_\alpha(\mathrm{A}_5)
-            \qquad \forall\, \alpha \geq 0.
-          \end{equation}
-          The fermionic irreps of $2I$ contribute a strictly positive surplus
-          \begin{equation}
-            \label{eq:fermionic-surplus}
-            C_\alpha^{\mathrm{ferm}}(2I)
-            = \frac{24}{\sqrt{18 + 6\alpha}} + \frac{36}{\sqrt{28}}
-            > 0
-            \qquad \forall\, \alpha \geq 0.
-          \end{equation}
-          Hence $C_\alpha(2I) > C_\alpha(\mathrm{A}_5)$ for all $\alpha \geq 0$.
-          \item[\textup{(iii)}] \emph{Case $d = 12$.}
-          The binary octahedral group $2O$ dominates its SO(3)-quotient competitor~$\mathrm{S}_4$.
-          The bosonic identity
-          $C_\alpha(2O,\,\mathrm{bosonic}) = C_\alpha(\mathrm{S}_4)$ holds exactly,
-          and the fermionic surplus
-          \begin{equation}
-            \label{eq:fermionic-surplus-2O}
-            C_\alpha^{\mathrm{ferm}}(2O) = 4\sqrt{3} > 0
-          \end{equation}
-          is a positive constant, independent of $\alpha$.
-          Hence $C_\alpha(2O) > C_\alpha(\mathrm{S}_4)$ for all $\alpha \geq 0$.
+          \item[\textup{(a)}] the Laplacian $\widetilde L$ of $\Gamma(\widetilde G, \widetilde S)$
+            preserves $\ell^2_\pm$, and its restriction to $\ell^2_+$ is unitarily equivalent to
+            the Laplacian $L$ of $\Gamma(G, S)$;
+          \item[\textup{(b)}] every eigenvalue of $\widetilde L$ on $\ell^2_-$ is strictly positive;
+          \item[\textup{(c)}] for every $\alpha \geq 0$, and for $\CC_0$,
+            \begin{equation}
+              \label{eq:lift}
+              \CC_\alpha(\widetilde G, \widetilde S)
+              = \CC_\alpha(G, S) + \CC_\alpha^{-}(\widetilde G, \widetilde S),
+            \end{equation}
+            where
+            \begin{equation*}
+              \CC_\alpha^{-} = \sum_{\lambda \in \operatorname{spec}(\widetilde L|_{\ell^2_-})}
+              \frac{e^{-\alpha\max(d-\lambda,0)}}{\sqrt{\lambda}} > 0 ,
+            \end{equation*}
+            and likewise $\CC_0(\widetilde G,\widetilde S) = \CC_0(G,S) + \CC_0^-$ with
+            $\CC_0^- \geq 0$.
         \end{enumerate}
-        For $d \in \{6, 12, 24\}$, every admissible competitor reduces, after
-        elimination of constructive-alignment artefacts and non-rotational sectors,
-        to the canonical SO(3)-quotient case considered above.
-        The exclusion of binary dihedral groups $\mathrm{Dic}_n$ for all $d$ is
-        handled separately in Step~D (Proposition~\ref{prop:bp-maximality}).
-      \end{theorem}
+      \end{proposition}
 
-      \begin{remark}[Structural vs.\ normalised comparison]
-        \label{rem:normalisation}
-        Statement~(ii) holds unconditionally for the unnormalised capacity $C_\alpha$.
-        In the normalised variant $C_{\alpha,\mathrm{sc}} = C_\alpha/(|G|\sqrt{d})$,
-        the comparison involves a non-structural scaling factor proportional to the
-        group order.
-        As $|2I| = 2\,|\mathrm{A}_5|$, the fermionic surplus must compensate a factor
-        of two, leading to a crossover at a finite value $\alpha_c$.
-        This crossover is therefore not a structural effect but a consequence of the
-        chosen normalisation, and does not affect the intrinsic maximality of $2I$
-        at the level of $C_\alpha$.
-
-        More precisely, the present result implies that spectral selection acts on the
-        unnormalised capacity $C_\alpha$: it is $C_\alpha$, not its normalised
-        counterpart, that is the physically meaningful object controlling admissibility
-        window dominance.
-      \end{remark}
-
-      \begin{proof}[Proof of \textup{(i)}]
-        In contrast with the higher-valence cases~(ii) and~(iii), the $d=6$ result
-        follows from a rigidity property of the Gram structure rather than from a
-        bosonic/fermionic decomposition.
-        Specifically, it is established in full generality by the Gram-rigidity theorem
-        of~\cite{Beau2026a3}: the orthogonal Gram condition
-        $\langle g_i, g_j\rangle = 0$ for $i \neq j$ forces $G \cong \mathrm{Q}_8$
-        independently of $\alpha$.
+      \begin{proof}
+        (a) Since $z$ is central, $(\widetilde A f)(xz) = \sum_s f(xzs) = \sum_s f(xsz)$, so the
+        adjacency operator commutes with $f \mapsto f(\cdot\,z)$ and preserves both eigenspaces.
+        The map $\ell^2(G) \to \ell^2_+$, $f \mapsto \frac{1}{\sqrt2} f\circ\pi$, is unitary, and
+        $(\widetilde A (f\circ\pi))(x) = \sum_{\tilde s \in \widetilde S} f(\pi(x)\pi(\tilde s))
+        = (A f)(\pi(x))$ with $S$ counted as a multiset.
+        (b) If $\widetilde L f = 0$, then $\langle f, \widetilde L f\rangle
+        = \frac12\sum_x\sum_{s} |f(xs) - f(x)|^2 = 0$, so $f$ is constant on the connected
+        components of $\Gamma(\widetilde G, \widetilde S)$.
+        Since $\widetilde S$ generates $\widetilde G$, $f$ is constant, hence even; an odd $f$ with
+        $\widetilde L f = 0$ is therefore zero.
+        (c) The spectrum of $\widetilde L$ is the union, with multiplicity, of the spectra on
+        $\ell^2_+$ and $\ell^2_-$.
+        By (a) the first part gives $\CC_\alpha(G,S)$.
+        By (b) all $|G|$ odd eigenvalues are positive and enter the sum with positive weight.
       \end{proof}
 
+      \noindent
+      The proposition compares a binary group only with its own quotient carrying the image
+      multiset.
+      It says nothing about other groups of the same valence, and it holds for any degree-two
+      central extension, not only for $\mathrm{SU}(2) \to \mathrm{SO}(3)$.
+      Its content is that, at fixed generating multiset size, the unnormalised capacity of a
+      double cover exceeds that of its quotient by the odd-sector contribution.
+      When $\widetilde S$ is a union of conjugacy classes, the odd sector is the sum of the
+      isotypic blocks of the irreducible representations with $\rho(z) = -1$ (the spinorial,
+      or fermionic, irreducible representations in the $\mathrm{SU}(2)$ case).
+
+    \subsection{The cases $2O \to S_4$ and $2I \to A_5$}
+
+      \begin{theorem}[Lift surplus at valences $12$ and $24$]
+        \label{thm:lift-cases}
+        \begin{enumerate}
+          \item[\textup{(i)}] \emph{Case $d = 12$.}
+            Let $S_{2O}$ be the twelve elements of order~$8$ of the binary octahedral group $2O$.
+            Its image in $S_4$ is the multiset in which each of the six four-cycles occurs twice.
+            For every $\alpha \geq 0$,
+            \begin{equation}
+              \label{eq:fermionic-surplus-2O}
+              \CC_\alpha(2O, S_{2O}) = \CC_\alpha(S_4, \pi(S_{2O})) + 4\sqrt{3}.
+            \end{equation}
+          \item[\textup{(ii)}] \emph{Case $d = 24$.}
+            Let $S_{2I}$ be the twenty-four elements of order~$10$ of the binary icosahedral group
+            $2I$.
+            Its image in $A_5$ is the set of the twenty-four five-cycles, each once.
+            For every $\alpha \geq 0$,
+            \begin{equation}
+              \label{eq:fermionic-surplus}
+              \CC_\alpha(2I, S_{2I}) = \CC_\alpha(A_5, \pi(S_{2I}))
+              + \frac{24\, e^{-6\alpha}}{\sqrt{18}} + \frac{36}{\sqrt{28}},
+            \end{equation}
+            with
+            \begin{equation*}
+              \CC_\alpha(A_5, \pi(S_{2I})) = \frac{18\, e^{-4\alpha}}{\sqrt{20}}
+              + \frac{16}{\sqrt{30}} + \frac{25}{\sqrt{24}} .
+            \end{equation*}
+        \end{enumerate}
+        In both cases the surplus is strictly positive, so the binary group has the larger
+        unnormalised capacity than its quotient with the image multiset, for every $\alpha$.
+      \end{theorem}
+
       \begin{proof}[Proof of \textup{(ii)}]
-        Write $d = 24$, $|S| = |C_{10A}| + |C_{10B}| = 12 + 12$,
-        and let $\varphi = (1+\sqrt5)/2$.
-        The Laplacian alignment
-        $\mu_\rho = (|C_{10A}|\,\chi_\rho(10A) + |C_{10B}|\,\chi_\rho(10B))/\dim\rho$
-        and eigenvalue $\lambda_\rho = d - \mu_\rho$ for each irrep of
-        $2I = \mathrm{SL}(2,\mathbb{F}_5)$ are recorded in
-        Table~\ref{tab:char-2I}.
+        Write $d = 24$, $S_{2I} = C_{10A} \cup C_{10B}$ with $|C_{10A}| = |C_{10B}| = 12$,
+        and $\varphi = (1+\sqrt5)/2$.
+        The set is a union of conjugacy classes, so Remark~\ref{rem:irrep-form} applies with
+        $\mu_\rho = 12(\chi_\rho(10A) + \chi_\rho(10B))/\dim\rho$.
 
         \begin{table}[ht]
           \centering
@@ -813,80 +681,35 @@ neutral generators spanning only two axes.
           \end{tabular}
           \caption{Character values of $2I = \mathrm{SL}(2,\mathbb{F}_5)$ on the two
           order-10 conjugacy classes.
-          The sign of $\mu$ determines whether the sector is penalised in $C_\alpha$:
-          sectors with $\mu > 0$ (constructive alignment, $\lambda < d$) enter the
-          denominator with an $\alpha$-dependent penalty, while $\mu \leq 0$ sectors
-          are not penalised.
-          The bosonic irreps ($3a$, $3b$, $4b$, $5$) descend to $\mathrm{A}_5$;
-          the fermionic irreps ($2a$, $2b$, $4a$, $6$) are spinorial.}
+          The irreps $3a$, $3b$, $4b$, $5$ descend to $A_5$ (even sector);
+          $2a$, $2b$, $4a$, $6$ are spinorial (odd sector).
+          The resulting spectrum $0, 18^{24}, 20^{18}, 24^{25}, 28^{36}, 30^{16}$ is the one found by
+          direct diagonalisation.}
           \label{tab:char-2I}
         \end{table}
 
-        For bosonic irreps, $\chi_{2I}(10A) = \chi_{\mathrm{A}_5}(5A)$ by the covering
-        map $2I \to \mathrm{A}_5 = 2I/\{\pm 1\}$.
-        For spinorial irreps, the values follow from the $\mathrm{SU}(2)$ Weyl
-        character formula: for an order-10 element of $2I$ at angle $\theta_k = 2\pi k/10$,
-        \[
-          \chi_j(g) = \frac{\sin\!\bigl((2j+1)\pi k/5\bigr)}{\sin(\pi k/5)},
-        \]
-        giving $\chi_{1/2} = \varphi$ for $k=1$ and $-1/\varphi$ for $k=3$,
-        then $\chi_{3/2} = 1$ and $\chi_{5/2} = -1$ for both classes.
-        All values are independently confirmed by the eigenvalue spectrum of the
-        class-sum operators acting on the regular representation of $\mathrm{SL}(2,\mathbb{F}_5)$.
-
-        The $\mathrm{A}_5$ character table on $S_{\mathrm{A}_5} = C_{5A} \cup C_{5B}$
-        gives alignment $\mu = 4$ for the two dim-3 irreps, $\mu = -6$ for dim-4,
-        and $\mu = 0$ for dim-5, so
-        \[
-          C_\alpha(\mathrm{A}_5)
-          = \frac{18}{\sqrt{20 + 4\alpha}}
-          + \frac{16}{\sqrt{30}}
-          + \frac{25}{\sqrt{24}}.
-        \]
-        The bosonic irreps of $2I$ are exactly the lifts of $\mathrm{A}_5$'s irreps and
-        carry the same character values on the corresponding classes, giving
-        \[
-          C_\alpha(2I,\,\mathrm{bosonic})
-          = \frac{9}{\sqrt{20+4\alpha}} + \frac{9}{\sqrt{20+4\alpha}}
-          + \frac{16}{\sqrt{30}} + \frac{25}{\sqrt{24}}
-          = C_\alpha(\mathrm{A}_5),
-        \]
-        which proves~\eqref{eq:bosonic-identity}.
-        Equation~\eqref{eq:bosonic-identity} expresses a general principle:
-        the passage $\mathrm{SU}(2) \to \mathrm{SO}(3)$ preserves the bosonic
-        spectral capacity exactly, and all structural differentiation between a
-        binary group and its SO(3)-quotient is carried entirely by the fermionic
-        surplus.
-
-        The fermionic irreps ($2a$, $2b$, $4a$ with $\lambda = 18$;
-        $6$ with $\lambda = 28$) contribute
-        \[
-          C_\alpha^{\mathrm{ferm}}(2I)
-          = \frac{4}{\sqrt{18+6\alpha}}
-          + \frac{4}{\sqrt{18+6\alpha}}
-          + \frac{16}{\sqrt{18+6\alpha}}
-          + \frac{36}{\sqrt{28}}
-          = \frac{24}{\sqrt{18+6\alpha}} + \frac{36}{\sqrt{28}},
-        \]
-        which is strictly positive for all $\alpha \geq 0$.
-        Since $C_\alpha(2I) = C_\alpha(\mathrm{A}_5) + C_\alpha^{\mathrm{ferm}}(2I)$,
-        the unnormalised inequality follows.
+        For the irreps that descend to $A_5$, the character on an order-$10$ element $g = -h$ equals
+        that of $A_5$ on the five-cycle $\pi(g) = \pi(h)$.
+        For the spinorial irreps, the values follow from the $\mathrm{SU}(2)$ character formula
+        $\chi_j(\theta) = \sin((2j+1)\theta)/\sin\theta$ at the half-angles of the two classes,
+        giving $\chi_{1/2} \in \{\varphi, -1/\varphi\}$, $\chi_{3/2} = 1$ and $\chi_{5/2} = -1$.
+        The even sector reproduces $\CC_\alpha(A_5, \pi(S_{2I}))$: the two three-dimensional
+        irreps have $\mu = 4$ and weight $e^{-4\alpha}$, giving $18e^{-4\alpha}/\sqrt{20}$; the
+        four- and five-dimensional ones contribute $16/\sqrt{30}$ and $25/\sqrt{24}$.
+        The odd sector gives $(4 + 4 + 16)\,e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$.
+        Proposition~\ref{prop:lift} completes the proof.
+        At $\alpha = 0$ the surplus is $12.4602$, and it decreases to $36/\sqrt{28} = 6.8034$ as
+        $\alpha \to \infty$, in agreement with the script output.
       \end{proof}
 
-      \begin{proof}[Proof of \textup{(iii)}]
+      \begin{proof}[Proof of \textup{(i)}]
         Write $d = 12$.
-        The group $2O \simeq 2.\mathrm{S}_4$ (equivalently $\mathrm{GL}(2,\mathbb{F}_3)$
-        in the standard faithful model) has order~48 and is the double cover
-        of $\mathrm{S}_4$ under $\pi\colon 2O \to \mathrm{S}_4$.
-        The relevant conjugacy-class data include
-        $1A$, $2A$, $4A$, $4B$, $6A$, $8A$, and $8B$,
-        with $|8A| = |8B| = 6$.
-        We take
-        \[
-          S = C_{8A} \cup C_{8B}, \qquad |S| = 12.
-        \]
-        The Laplacian alignment is $\mu_\rho = (6\,\chi_\rho(8A) + 6\,\chi_\rho(8B))/\dim\rho$
-        and $\lambda_\rho = d - \mu_\rho$.
+        The group $2O$ has order~$48$ and is the double cover of $S_4$ under
+        $\pi\colon 2O \to S_4$.
+        Its elements of order~$8$ form two conjugacy classes $C_{8A}$, $C_{8B}$ of size~$6$, which
+        correspond to rotation half-angles $\theta_A = \pi/4$ and $\theta_B = 3\pi/4$ in
+        $\mathrm{SU}(2)$; both project onto the class of four-cycles of $S_4$, two-to-one.
+        With $S = C_{8A} \cup C_{8B}$, $\mu_\rho = 6(\chi_\rho(8A) + \chi_\rho(8B))/\dim\rho$.
 
         \begin{table}[ht]
           \centering
@@ -905,368 +728,284 @@ neutral generators spanning only two axes.
             $F_{3/2}$  & 4      & 0           & 0           & 0     & 12        & no             \\
             \bottomrule
           \end{tabular}
-          \caption{Character values of $2O \simeq 2.\mathrm{S}_4$ on the two order-8
-          conjugacy classes $C_{8A}$ and $C_{8B}$.
-          The bosonic irreps (first five rows) descend to $\mathrm{S}_4$;
-          the fermionic irreps ($E_{1/2}$, $E_{1/2}'$, $F_{3/2}$) are spinorial.
-          All three fermionic irreps satisfy $\mu = 0$, so the fermionic
-          surplus~\eqref{eq:fermionic-surplus-2O} is independent of~$\alpha$.}
+          \caption{Character values of $2O$ on the two order-8 conjugacy classes.
+          The first five irreps descend to $S_4$ (even sector);
+          $E_{1/2}$, $E_{1/2}'$, $F_{3/2}$ are spinorial (odd sector), all with $\mu = 0$.
+          The resulting spectrum $0, 8^9, 12^{28}, 16^9, 24$ is the one found by direct
+          diagonalisation.}
           \label{tab:char-2O}
         \end{table}
 
-        The bosonic character values on $C_{8A}$ and $C_{8B}$ are read from
-        the $\mathrm{S}_4$ character table: since $C_{8A}$ and $C_{8B}$ both project
-        under $\pi$ to the unique class of 4-cycles in $\mathrm{S}_4$, and bosonic
-        irreps factor through $\pi$, one has
-        $\chi_\rho(8A) = \chi_\rho(8B) = \chi_\rho^{\mathrm{S}_4}(4A)$
-        for all bosonic~$\rho$.
-        The 4-cycles in $\mathrm{S}_4$ are odd permutations, so $\chi_{\mathrm{sign}}(4A) = -1$,
-        $\chi_{E}(4A) = 0$, $\chi_{T_1}(4A) = -1$, and $\chi_{T_2}(4A) = 1$.
-
-        For the spinorial irreps, the character values follow from the $\mathrm{SU}(2)$
-        Weyl formula.
-        The classes $C_{8A}$ and $C_{8B}$ correspond to rotation angles
-        $\theta_A = \pi/4$ and $\theta_B = 3\pi/4$ in $\mathrm{SU}(2)$, giving
+        For the irreps that descend to $S_4$,
+        $\chi_\rho(8A) = \chi_\rho(8B) = \chi_\rho^{S_4}(4A)$;
+        four-cycles are odd permutations, so $\chi_{\mathrm{sign}}(4A) = -1$, $\chi_E(4A) = 0$,
+        $\chi_{T_1}(4A) = -1$ and $\chi_{T_2}(4A) = 1$.
+        For the spinorial irreps, $\chi_{1/2}(\theta) = 2\cos\theta$ and
+        $\chi_{3/2}(\theta) = \sin(4\theta)/\sin\theta$ give $\chi_{1/2}(8A) = \sqrt2$,
+        $\chi_{1/2}(8B) = -\sqrt2$ and $\chi_{3/2}(8A) = \chi_{3/2}(8B) = 0$;
+        $E_{1/2}' = E_{1/2} \otimes \mathrm{sign}$.
+        All three spinorial irreps have $\mu = 0$ and $\lambda = 12$, so the odd sector contributes
+        $(4 + 4 + 16)/\sqrt{12} = 4\sqrt3$, independently of $\alpha$.
+        Proposition~\ref{prop:lift} completes the proof.
+        The quotient capacity
         \[
-          \chi_{1/2}(\theta) = 2\cos\theta, \qquad
-          \chi_{3/2}(\theta) = \frac{\sin(4\theta)}{\sin\theta}.
+          \CC_\alpha(S_4, \pi(S_{2O})) = \frac{1}{\sqrt{24}} + \frac{4}{\sqrt{12}} + \frac{9}{\sqrt{16}}
+          + \frac{9e^{-4\alpha}}{\sqrt{8}}
         \]
-        Hence $\chi_{1/2}(8A) = \sqrt{2}$, $\chi_{1/2}(8B) = -\sqrt{2}$,
-        and $\chi_{3/2}(8A) = \chi_{3/2}(8B) = 0$.
-        The irrep $E_{1/2}'$ is the tensor product of $E_{1/2}$ with the sign character:
-        $\chi_{E_{1/2}'}(8A) = \sqrt{2}\cdot(-1) = -\sqrt{2}$
-        and $\chi_{E_{1/2}'}(8B) = \sqrt{2}$.
-
-        Since $\chi(8A) = -\chi(8B)$ for $E_{1/2}$ and $E_{1/2}'$, and
-        $\chi(8A) = \chi(8B) = 0$ for $F_{3/2}$, all three fermionic irreps satisfy
-        $\mu = 0$ and $\lambda = 12$.
-        The fermionic surplus is therefore constant:
-        \[
-          C_\alpha^{\mathrm{ferm}}(2O)
-          = \frac{4}{\sqrt{12}} + \frac{4}{\sqrt{12}} + \frac{16}{\sqrt{12}}
-          = \frac{24}{\sqrt{12}}
-          = 4\sqrt{3},
-        \]
-        which is strictly positive and independent of $\alpha$.
-
-        The bosonic identity $C_\alpha(2O,\,\mathrm{bosonic}) = C_\alpha(\mathrm{S}_4)$
-        follows from the same argument as in~(ii): the bosonic irreps of $2O$ are exactly
-        the lifts of $\mathrm{S}_4$'s irreps and carry the same character values.
-        Since $C_\alpha(2O) = C_\alpha(\mathrm{S}_4) + 4\sqrt{3}$, the claim follows.
+        is that of the multiset in which each four-cycle occurs twice, not of a generating set of
+        $S_4$ of size~$12$.
       \end{proof}
 
-      \begin{conjecture}[Global maximality]
+      \begin{remark}[Unnormalised versus normalised comparison]
+        \label{rem:normalisation}
+        Theorem~\ref{thm:lift-cases} is a statement about the unnormalised capacity.
+        Because $|\widetilde G| = 2|G|$, it does not transfer to $\CC_{\alpha,\mathrm{sc}}$: at
+        $d = 24$, $A_5$ has the larger normalised capacity for every $\alpha \geq 0.25$
+        (Table~\ref{tab:d24}).
+        Versions~1.0--2.1 attributed this to ``a non-structural scaling factor'' and concluded that
+        the unnormalised capacity is the physically meaningful one.
+        That conclusion is not supported: the unnormalised capacity grows with the order of the
+        group at fixed valence (Proposition~\ref{prop:unbounded}), so no normalisation examined
+        here selects binary polyhedral groups.
+        Which normalisation, if any, carries physical meaning is left open.
+      \end{remark}
+
+  \section{Withdrawn Statements and Counterexamples}
+    \label{sec:withdrawn}
+
+    \subsection{Fixed valence: capacity is unbounded}
+
+      \begin{proposition}[Unboundedness at fixed valence]
+        \label{prop:unbounded}
+        Fix $m \geq 1$, $d = 2m$, $S_n = \{\pm1, \ldots, \pm m\} \subset \mathbb{Z}_n$ for
+        $n > 2m$, and $\alpha \geq 0$.
+        Then $\CC_\alpha(\mathbb{Z}_n, S_n) \to \infty$ as $n \to \infty$.
+      \end{proposition}
+
+      \begin{proof}
+        The Laplacian eigenvalues of $\Gamma(\mathbb{Z}_n, S_n)$ are
+        \[
+          \lambda_k = 2\sum_{j=1}^m \bigl(1 - \cos(2\pi jk/n)\bigr), \qquad k = 0, \ldots, n-1 .
+        \]
+        Using $1 - \cos x \leq x^2/2$,
+        $0 < \lambda_1 = \lambda_{n-1} \leq c_m/n^2$ with $c_m = 4\pi^2\sum_{j=1}^m j^2$.
+        Every weight in~\eqref{eq:Calpha} is at least $e^{-\alpha d}$, so
+        \[
+          \CC_\alpha(\mathbb{Z}_n, S_n) \geq \frac{2e^{-\alpha d}}{\sqrt{\lambda_1}}
+          \geq \frac{2e^{-\alpha d}\, n}{\sqrt{c_m}} \longrightarrow \infty .
+        \]
+      \end{proof}
+
+      \noindent
+      Numerically, the hard-threshold capacity also grows:
+      $\CC_0(\mathbb{Z}_n, \{\pm1,\pm2,\pm3\}) = 3.36,\ 7.80,\ 24.78$ for $n = 12, 30, 100$, and the
+      normalised $\CC_{\alpha,\mathrm{sc}}$ of $\mathbb{Z}_{120}$ exceeds that of $2I$ at $d = 24$
+      for every $\alpha$ (Table~\ref{tab:d24}).
+      Binary dihedral groups with neutral generators show the same growth
+      (Section~\ref{subsec:neutral-counterexample}).
+
+      \begin{conjecture}[Global maximality; versions 1.0--2.1, refuted]
         \label{conj:global}
         For every valence $d$ admissible in the programme,
         the binary polyhedral group $G_{\mathrm{bp}}(d)$ uniquely maximises $C_\alpha(G, S)$
         among all groups $G$ with a generating set of size~$d$, for all $\alpha \geq 0$.
       \end{conjecture}
 
-      \begin{remark}[Status of Conjecture~\ref{conj:global}]
-        \label{rem:target-status}
-        The conjecture would follow from Target Theorem~\ref{thm:neutral-rigidity},
-        whose missing ingredient is a universal classification of groups admitting a
-        neutral generating set of a given size.
-        For $d \in \{6, 12, 24\}$ this classification is not needed:
-        the identity~\eqref{eq:bosonic-identity} and the positivity of the fermionic
-        surpluses~\eqref{eq:fermionic-surplus} and~\eqref{eq:fermionic-surplus-2O}
-        close the argument by a finite algebraic computation using only classical
-        character tables.
-        For these verified valences, the binary-cover dominance result is therefore
-        not asymptotic or numerical but strictly algebraic.
-      \end{remark}
-
-    \paragraph{Step~D (dicyclic exclusion and global structure).}
-      The computational foundation of the conjecture is now in place.
-      The following three lemmas provide the structural rigidity argument
-      that closes the conjecture analytically.
-
-      \begin{namedtheorem}[Neutral-generator rigidity (target)]
-        \label{thm:neutral-rigidity}
-        Let $G$ be a finite group with symmetric generating set $S$, $|S| = d$,
-        and let $\rho$ be an irreducible faithful representation of dimension $2$.
-        \begin{enumerate}[label=(\roman*)]
-  \item \emph{(SU(2) conclusion.)}
-  If $\chi_\rho(s) = 0$ for every $s \in S$ and $\det\circ\rho \equiv 1$,
-  then $\rho(G)$ is conjugate to a subgroup of $\mathrm{SU}(2)$.
-  \item \emph{(Binary-polyhedral conclusion, requires additional hypothesis.)}
-  Let $\bar\rho : G \to \mathrm{SO}(3)$ denote the projective image of $\rho$
-  under the double cover $\mathrm{SU}(2) \twoheadrightarrow \mathrm{SO}(3)$.
-  If moreover $\bar\rho(G)$ is not cyclic and not dihedral, then
-  $\rho(G) \in \{2T, 2O, 2I\}$.
-  If $\bar\rho(G) \cong D_2$ (the minimal dihedral case), then
-  $\rho(G) \cong Q_8$.
-        \end{enumerate}
-      \end{namedtheorem}
-
       \noindent
-      The proof of part~(i) follows three steps.
-      First, $\chi_\rho(s) = 0$ means $\mathrm{Tr}(\rho(s)) = 0$, so $\rho(s)$
-      has eigenvalues $\{\lambda, -\lambda\}$ for some $\lambda \in \mathbb{C}^*$.
-      Second, since $G$ is finite, $\rho(s)$ has finite order, so $\lambda$ is
-      a root of unity and $|\lambda| = 1$.
-      Third, by Maschke's theorem, $\rho$ is unitarisable, so $\rho(G) \subset
-  \mathrm{U}(2)$; combined with $\det\circ\rho \equiv 1$, this gives
-      $\rho(G) \subset \mathrm{SU}(2)$.
+      Proposition~\ref{prop:unbounded} refutes Conjecture~\ref{conj:global}: at every even
+      valence, $\CC_\alpha$ is unbounded over cyclic groups, which are finite subgroups of
+      $\mathrm{SU}(2)$.
 
-      \begin{remark}[When $\det\circ\rho = 1$ is automatic]
-The determinant condition holds automatically when $G$ is a perfect group
-($G = [G, G]$), since then every homomorphism $G \to \mathbb{C}^*$ is
-trivial.
-The groups $2T$, $2O$, $2I$ are perfect; $Q_8$ is not perfect
-($Q_8 / [Q_8, Q_8] \cong \mathbb{Z}_2 \times \mathbb{Z}_2$), but its
-unique irreducible $2$-dimensional representation does satisfy
-$\det\circ\rho \equiv 1$, which may be verified directly.
-      \end{remark}
+    \subsection{Valence $6$}
 
-      \noindent
-      Part~(ii) applies the Klein classification of finite subgroups of
-      $\mathrm{SL}(2,\mathbb{C})$ (Klein 1876, Blichfeldt 1905): every such subgroup is
-      conjugate to exactly one of the cyclic groups $\mathbb{Z}_n$, the binary dihedral
-      (dicyclic) groups $\mathrm{Dic}_n$, or the exceptional groups $2T$, $2O$, $2I$.
-      Part~(i) already places $\rho(G)$ in $\mathrm{SU}(2) \subset \mathrm{SL}(2,\mathbb{C})$,
-      so this list is exhaustive.
-      The projective image $\bar\rho(G) \subset \mathrm{SO}(3)$ is classified by
-      the companion theorem for finite subgroups of $\mathrm{SO}(3)$: it is one of
-      $\mathbb{Z}_n$, the dihedral groups $D_n$, $A_4$, $S_4$, or $A_5$.
-      If $\bar\rho(G) \in \{A_4, S_4, A_5\}$, lifting through the double cover gives
-      $\rho(G) \in \{2T, 2O, 2I\}$.
-      The boundary case $\bar\rho(G) \cong D_2$ lifts to $\rho(G) \cong Q_8$, which
-      is the minimal non-abelian binary group and the base case of the chain.
-      The complete picture is therefore:
-      \[
-        \bar\rho(G) \in \{D_2, A_4, S_4, A_5\}
-        \;\Longrightarrow\;
-        \rho(G) \in \{Q_8,\, 2T,\, 2O,\, 2I\}.
-      \]
+      Part~(i) of the former Theorem ``Binary cover dominance for the verified valences'' stated
+      that $C_\alpha(Q_8, \{\pm i, \pm j, \pm k\}) \geq C_\alpha(G, S)$ for every competitor at
+      valence~$6$ and every $\alpha$, with equality only for $Q_8$.
+      It is false: $\CC_\alpha(\mathrm{Dic}_3) = 4.3712 > 2.6937 = \CC_\alpha(Q_8)$ for every
+      $\alpha$, $D_4$ and $\mathbb{Z}_8$ attain equality, and $\CC_\alpha(\mathbb{Z}_n)$ is
+      unbounded (Table~\ref{tab:d6}, Proposition~\ref{prop:unbounded}).
+      Its proof invoked the Gram-rigidity theorem of~\cite{Beau2026a3}, which characterises an
+      orthogonal Gram pattern of neutral generators, not a maximum of the capacity.
+      The closing paragraph of that theorem, according to which every admissible competitor at
+      $d \in \{6, 12, 24\}$ reduces to the $\mathrm{SO}(3)$-quotient case, is also withdrawn:
+      no argument was given, and the groups above are admissible competitors that do not reduce.
+      Versions~1.0--2.1 also contained a ``Step~B'' table pairing each binary group with an
+      $\mathrm{SO}(3)$ counterpart, and a figure left as a placeholder.
+      The pairings did not match the quotients ($Q_8/\{\pm1\} \cong V_4$, not $D_4$;
+      $2T/\{\pm1\} \cong A_4$, not $S_4$; $2O$ was paired with $\mathrm{Dic}_{12}$ although its
+      quotient is $S_4$), and the values were not reproducible; both are removed.
 
-      \begin{remark}[Lie-algebra spanning does not suffice]
-        \label{rem:spanning-insufficient}
-        A naive candidate for the additional hypothesis in part~(ii) would be that
-        the neutral generators $\{\rho(s) : s \in S\}$ span $\mathfrak{su}(2)$ as a
-        real Lie algebra.
-        This condition is \emph{necessary} but not \emph{sufficient}: the binary dihedral
-        group $\mathrm{Dic}_n$ can be generated by elements $s = i\sigma_y$ and
-        $t = i(\cos\theta\,\sigma_y - \sin\theta\,\sigma_x)$ whose Lie bracket
-        $[s,t] \propto i\sigma_z \neq 0$ already spans $\mathfrak{su}(2)$, yet
-        $\langle s, t \rangle = \mathrm{Dic}_n$ is binary dihedral for generic $\theta$.
-        The projective hypothesis on $\bar\rho(G)$ is the correct condition.
-      \end{remark}
+    \subsection{Neutral generating sets}
+      \label{subsec:neutral-counterexample}
 
-      \begin{remark}[Geometric interpretation: half-turns in $\mathrm{SO}(3)$]
-        \label{rem:half-turns}
-        The tracelessness condition $\chi_\rho(s) = 0$ forces $\rho(s)^2 = -I$
-        by Cayley--Hamilton, so each generator has order~$4$ in $\mathrm{SU}(2)$ and
-        projects to a \emph{half-turn} (rotation by $\pi$) in $\mathrm{SO}(3)$.
-        The projective image $\bar\rho(G)$ is therefore generated entirely by half-turns.
-        A finite subgroup of $\mathrm{SO}(3)$ generated by half-turns whose axes are
-        \emph{dihedral-compatible}---meaning all axes lie in $w^\perp \cup \{w\}$ for
-        some fixed $w \in S^2$---is dihedral; otherwise it is one of $A_4$, $S_4$, $A_5$.
-        Note that axes may be non-coplanar and still be dihedral-compatible: for instance,
-        $Q_8$ maps to $D_2 \subset \mathrm{SO}(3)$ with three mutually orthogonal half-turn
-        axes $x$, $y$, $z$, which are non-coplanar yet dihedral-compatible with $w = z$
-        (since $x, y \in z^\perp$ and $z = w$).
-        Whether $\bar\rho(G)$ is dihedral-compatible is determined by the second-moment
-        tensor $M$ of the axis distribution, as made precise in
-        Lemma~\ref{lem:adj-identity} below.
-      \end{remark}
+      Version~2.1 stated: among all finite subgroups $G \subset \mathrm{SU}(2)$ with a symmetric
+      neutral generating set of size~$d$, the binary icosahedral group uniquely maximises
+      $\CC_\alpha(G, S)$ for every $\alpha > 0$.
+      This is false.
+      Take $d = 6$.
+      The group $2I$ has $380$ generating sets made of three $\pm$-pairs of order-$4$
+      (neutral) elements, and the largest of their capacities at $\alpha = 0$ is $54.754$; since
+      $\CC_\alpha$ is non-increasing in $\alpha$, every neutral $6$-element generating set of $2I$
+      has $\CC_\alpha \leq 54.754$.
+      In $\mathrm{Dic}_{80}$ (order $320$), the neutral set $\{\pm j, \pm ja, \pm ja^2\}$ generates
+      the group and gives $\CC_\alpha = 176.3$ at $\alpha = 0$ and $92.66$ at $\alpha = 50$.
+      Over $\mathrm{Dic}_n$, $n = 3, 5, 10, 20, 40, 80$, these capacities grow roughly linearly in
+      $n$ (script output).
 
-      \noindent
-      The following three lemmas close Step~C analytically.
+      The proof given for the statement fails at several points:
+      the canonical set of $2I$ it used (order-$10$ elements) is not neutral, since
+      $\chi_{1/2} \in \{\varphi, -1/\varphi\}$ on it;
+      the identity $\sum_{\rho \neq 1}(\dim\rho)^2\|\hat A_\rho\|_F^2 = d$ of the former
+      Lemma ``Plancherel bound for Cayley graphs'' is incorrect (the Plancherel formula for
+      $f = \mathbf 1_S/d$ gives $\sum_{\rho}\dim\rho\,\|\hat A_\rho\|_F^2 = |G|/d$), and the bound
+      $\CC_\alpha \leq d/c_{\mathrm{BI}}$ drawn from it is false, since $\CC_\alpha$ does not involve
+      $c_{\mathrm{BI}}$ and grows with $|G|$;
+      the derivative $\Delta'(\alpha)$ was computed with the wrong sign
+      ($\CC_\alpha$ is non-increasing in $\alpha$);
+      and the case $2T$ was attributed to a table that contains no $2T$ data.
+      The lemma and the proposition are withdrawn.
 
-      \begin{lemma}[Plancherel bound for Cayley graphs]\label{lem:plancherel}
-        Let $G$ be a finite group and $S$ a symmetric generating set of size~$d$.
-        Write $\hat{A}_\rho = \frac{1}{d}\sum_{s \in S}\rho(s)$ for the normalised
-        adjacency operator in an irreducible representation~$\rho$.
-        Then
-        \begin{equation}\label{eq:plancherel}
-          \sum_{\rho \ne 1}(\dim\rho)^{2}\,\|\hat{A}_\rho\|_{F}^{2} = d.
-        \end{equation}
-        In particular, $A^{\max}_\rho \le \|\hat{A}_\rho\|_F \le \sqrt{d}/\dim\rho$, and
-        \begin{equation}\label{eq:plancherel-cap}
-          \CC_\alpha(G,S) \;\le\; \frac{d}{c_{\mathrm{BI}}}
-          \qquad \text{for all } \alpha \ge 0.
-        \end{equation}
-      \end{lemma}
+  \section{Groups Generated by Neutral Elements}
+    \label{sec:neutral-classification}
 
-      \begin{proof}
-        Apply the Plancherel formula to the function $f = \mathbf{1}_S/d \in \ell^2(G)$,
-        whose $\ell^2(G)$ norm equals $1/\sqrt{d}$.
-        Decomposing $f$ along irreducible representations and using orthogonality
-        of matrix coefficients yields identity~\eqref{eq:plancherel}.
-        The bound~\eqref{eq:plancherel-cap} follows since $A^{\max}_\rho =
-        \|\hat{A}_\rho\|_{\mathrm{op}} \le \|\hat{A}_\rho\|_F$
-        and $e^{-\alpha\mu_\rho} \le 1$ for every $\mu_\rho \ge 0$.
-      \end{proof}
+    The following classification is independent of the capacity functional; it identifies which
+    finite groups can carry neutral generators in a faithful two-dimensional representation.
 
-      \begin{lemma}[Adjoint identity]\label{lem:adj-identity}
-        Let $G \subset \mathrm{SU}(2)$ be a finite subgroup with symmetric neutral
-        generating set~$S$.
-        Write $\mathbf{n}_s \in S^2$ for the axis of the half-turn
-        $\bar\rho(s) \in \mathrm{SO}(3)$, and set
-        $M = \frac{1}{|S|}\sum_{s \in S}\mathbf{n}_s \otimes \mathbf{n}_s$.
-        The normalised adjacency operator in the adjoint representation satisfies
-        \begin{equation}\label{eq:adj-identity}
-          \hat{A}_{\mathrm{adj}} = 2M - I.
-        \end{equation}
-      \end{lemma}
+    \begin{namedtheorem}[Neutral generators in dimension two]
+      \label{thm:neutral-rigidity}
+      Let $G$ be a finite group with symmetric generating set $S$, $|S| = d$,
+      and let $\rho$ be an irreducible faithful representation of dimension $2$.
+      \begin{enumerate}[label=(\roman*)]
+        \item \emph{(SU(2) conclusion.)}
+          If $\chi_\rho(s) = 0$ for every $s \in S$ and $\det\circ\rho \equiv 1$,
+          then $\rho(G)$ is conjugate to a subgroup of $\mathrm{SU}(2)$.
+        \item \emph{(Klein classification.)}
+          Let $\bar\rho : G \to \mathrm{SO}(3)$ denote the image of $\rho$
+          under the double cover $\mathrm{SU}(2) \twoheadrightarrow \mathrm{SO}(3)$.
+          If $\bar\rho(G)$ is neither cyclic nor dihedral, then $\rho(G) \in \{2T, 2O, 2I\}$.
+          If $\bar\rho(G) \cong D_2$, then $\rho(G) \cong Q_8$.
+      \end{enumerate}
+    \end{namedtheorem}
 
-      \begin{proof}
-        The tracelessness condition forces $\rho(s)^2 = -I$ by Cayley--Hamilton,
-        so $\bar\rho(s)$ is a rotation by~$\pi$ about~$\mathbf{n}_s$.
-        The adjoint action of such a half-turn on $\mathbb{R}^3$ is
-        $\mathrm{Ad}(\rho(s)) = 2\mathbf{n}_s\mathbf{n}_s^{\top} - I$,
-        the Rodrigues formula at $\theta = \pi$.
-        Averaging over~$S$ gives~\eqref{eq:adj-identity}.
-      \end{proof}
+    \noindent
+    Part~(i): $\chi_\rho(s) = 0$ means $\Tr(\rho(s)) = 0$; by Maschke's theorem $\rho$ is
+    unitarisable, so $\rho(G) \subset \mathrm{U}(2)$, and $\det\circ\rho \equiv 1$ gives
+    $\rho(G) \subset \mathrm{SU}(2)$.
+    Part~(ii) applies the classification of finite subgroups of
+    $\mathrm{SL}(2,\mathbb{C})$ (Klein 1876, Blichfeldt 1905): cyclic groups $\mathbb{Z}_n$,
+    binary dihedral groups $\mathrm{Dic}_n$, and the exceptional groups $2T$, $2O$, $2I$, with
+    images in $\mathrm{SO}(3)$ the cyclic groups, the dihedral groups $D_n$, $A_4$, $S_4$ and
+    $A_5$.
+    Thus
+    \[
+      \bar\rho(G) \in \{D_2, A_4, S_4, A_5\}
+      \;\Longrightarrow\;
+      \rho(G) \in \{Q_8,\, 2T,\, 2O,\, 2I\}.
+    \]
+    The statement identifies the groups; it does not compare their capacities, and the binary
+    dihedral case $\bar\rho(G) \cong D_n$, $n \geq 3$, is admissible.
 
-      \begin{proposition}[Binary-polyhedral maximality]\label{prop:bp-maximality}
-        Among all finite subgroups $G \subset \mathrm{SU}(2)$ with symmetric
-        neutral generating set~$S$ of size~$d$, the binary icosahedral group~$2I$
-        uniquely maximises $\CC_\alpha(G,S)$ for every $\alpha > 0$.
-      \end{proposition}
+    \begin{remark}[When $\det\circ\rho = 1$ is automatic]
+      The determinant condition holds automatically when $G$ is perfect
+      ($G = [G, G]$), since then every homomorphism $G \to \mathbb{C}^*$ is trivial.
+      The groups $2T$, $2O$, $2I$ are perfect; $Q_8$ is not perfect
+      ($Q_8 / [Q_8, Q_8] \cong \mathbb{Z}_2 \times \mathbb{Z}_2$), but its
+      unique irreducible $2$-dimensional representation does satisfy
+      $\det\circ\rho \equiv 1$, which may be verified directly.
+    \end{remark}
 
-      \begin{proof}
-        By Theorem~\ref{thm:neutral-rigidity} and the Klein classification, the
-        candidates are $G \in \{\mathrm{Dic}_n,\, Q_8,\, 2T,\, 2O,\, 2I\}$.
-        Theorem~\ref{thm:bp-maximality} settles the cases $\{Q_8, 2O, 2I\}$
-        analytically via character-table computation.
-        The case $2T$ is covered by the numerical survey of Step~B (Table~\ref{tab:d24}).
-        It remains to exclude $\mathrm{Dic}_n$ for $n \ge 3$.
+    \begin{remark}[Lie-algebra spanning does not suffice]
+      \label{rem:spanning-insufficient}
+      Requiring the neutral generators $\{\rho(s) : s \in S\}$ to span $\mathfrak{su}(2)$ does not
+      exclude binary dihedral groups: $\mathrm{Dic}_n$ is generated by $s = i\sigma_y$ and
+      $t = i(\cos\theta\,\sigma_y - \sin\theta\,\sigma_x)$, whose commutator is proportional to
+      $i\sigma_z$, so the real span of $\{s, t, st\}$ is $\mathfrak{su}(2)$.
+      The condition on $\bar\rho(G)$ in part~(ii) is the one that separates the cases.
+    \end{remark}
 
-        \textit{Step~1 (geometry).}
-        For any symmetric neutral generating set of $\mathrm{Dic}_n$, the flip
-        generators project to half-turns with axes lying in a fixed plane of~$S^2$,
-        so $M_{zz} = 0$.
-        By~\eqref{eq:adj-identity}, $\hat{A}_{\mathrm{adj}}$ has eigenvalue $-1$
-        in the out-of-plane direction and eigenvalues $2M_{ii} - 1$ in the plane;
-        since $M_{xx} + M_{yy} = 1$, at least one of these is $\ge 0$.
-        Hence $\mu_{\mathrm{adj}}(\mathrm{Dic}_n) \ge 0$.
+    \begin{remark}[Geometric interpretation: half-turns in $\mathrm{SO}(3)$]
+      \label{rem:half-turns}
+      The tracelessness condition $\chi_\rho(s) = 0$ forces $\rho(s)^2 = -I$
+      by Cayley--Hamilton, so each generator has order~$4$ in $\mathrm{SU}(2)$ and
+      projects to a \emph{half-turn} (rotation by $\pi$) in $\mathrm{SO}(3)$.
+      The image $\bar\rho(G)$ is therefore generated by half-turns.
+      A finite subgroup of $\mathrm{SO}(3)$ generated by half-turns whose axes all lie in
+      $w^\perp \cup \{w\}$ for some fixed $w \in S^2$ is dihedral; otherwise it is one of $A_4$,
+      $S_4$, $A_5$.
+      For instance, $Q_8$ maps to $D_2 \subset \mathrm{SO}(3)$ with three mutually orthogonal
+      half-turn axes $x$, $y$, $z$, which satisfy this condition with $w = z$.
+    \end{remark}
 
-        For $G = 2I$, icosahedral symmetry forces $M = \frac{1}{3}I$,
-        giving $\hat{A}_{\mathrm{adj}} = -\frac{1}{3}I$ and
-        $\mu_{\mathrm{adj}}(2I) = -\frac{1}{3} < 0$.
+    \begin{lemma}[Adjoint identity]\label{lem:adj-identity}
+      Let $G \subset \mathrm{SU}(2)$ be a finite subgroup with symmetric neutral
+      generating set~$S$.
+      Write $\mathbf{n}_s \in S^2$ for the axis of the half-turn
+      $\bar\rho(s) \in \mathrm{SO}(3)$, and set
+      $M = \frac{1}{|S|}\sum_{s \in S}\mathbf{n}_s \otimes \mathbf{n}_s$.
+      The normalised adjacency operator in the adjoint representation satisfies
+      \begin{equation}\label{eq:adj-identity}
+        \hat{A}_{\mathrm{adj}} = 2M - I.
+      \end{equation}
+    \end{lemma}
 
-        \textit{Step~2 (monotonicity of the gap).}
-        Set $\Delta(\alpha) = \CC_\alpha(2I,S_{2I}) - \CC_\alpha(\mathrm{Dic}_n,S)$.
-        Differentiating term by term,
-        \begin{align}\label{eq:Delta-prime}
-          \Delta'(\alpha)
-          \;=\;\;
-          &\underbrace{
-            9\cdot\frac{A^{\max}_{\mathrm{adj}}}{c_{\mathrm{BI}}}
-            \cdot\tfrac{1}{3}\,e^{\alpha/3}
-          }_{\text{adjoint sector of }2I,\;>0} \nonumber \\[6pt]
-          &\quad+\;
-          \underbrace{
-            \sum_{\substack{\rho \ne 1,\,\mathrm{adj} \\ \rho \in \mathrm{Irr}(2I)}}
-            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_{\mathrm{BI}}}
-            \cdot|\mu_\rho|\,e^{\alpha|\mu_\rho|}
-          }_{\ge\,0\ \text{(all }\mu_\rho < 0\text{ for }2I)}
-          \;+\;
-          \underbrace{
-            \sum_{\rho \ne 1,\,\mathrm{Dic}_n}
-            (\dim\rho)^2\,\frac{A^{\max}_\rho}{c_{\mathrm{BI}}}
-            \cdot\mu_\rho\,e^{-\alpha\mu_\rho}
-          }_{\ge\,0\ \text{(all }\mu_\rho \ge 0)}.
-        \end{align}
-        The adjoint term alone makes $\Delta'(\alpha) > 0$ for all $\alpha > 0$,
-        so $\Delta$ is strictly increasing and
-        $\inf_{\alpha > 0}\Delta(\alpha) = \lim_{\alpha \to 0^+}\Delta(\alpha) = \Delta(0)$.
+    \begin{proof}
+      The adjoint action of a half-turn about $\mathbf{n}_s$ on $\mathbb{R}^3$ is
+      $2\mathbf{n}_s\mathbf{n}_s^{\top} - I$ (Rodrigues formula at $\theta = \pi$).
+      Averaging over~$S$ gives~\eqref{eq:adj-identity}.
+    \end{proof}
 
-        \textit{Step~3 (base case $\alpha = 0$).}
-        Lemma~\ref{lem:plancherel} gives $\CC_0(\mathrm{Dic}_n,S) \le d/c_{\mathrm{BI}}$,
-        uniformly in~$n$.
-        The value $\CC_0(2I,S_{2I}) > d/c_{\mathrm{BI}}$ is verified by direct computation
-        (Table~\ref{tab:d24}); this inequality is stable under small perturbations
-        of~$S_{2I}$, confirming that it is not a fine-tuned effect.
-        Hence $\Delta(0) > 0$.
-
-        Combining Steps~1--3, $\Delta(\alpha) \ge \Delta(0) > 0$ for all
-        $\alpha > 0$.
-      \end{proof}
+    \noindent
+    The adjoint identity describes one sector of the spectrum.
+    Version~2.1 used it to argue that binary dihedral groups cannot compete with $2I$; that
+    argument controls the adjoint sector only, and the counterexample of
+    Section~\ref{subsec:neutral-counterexample} shows that the other sectors dominate.
 
   \section{Summary}
-  \label{sec:summary}
+    \label{sec:summary}
 
+    \begin{enumerate}
+      \item The spectral capacity $\CC(G,S)$ is the Peter--Weyl aggregate of the one-mode
+        admissibility windows; for a general symmetric generating multiset it is defined through
+        the Laplacian spectrum, and it reduces to the sum over irreducible representations when
+        $S$ is a union of conjugacy classes.
+      \item The penalised functionals $\CC_0$ and $\CC_\alpha$ remove constructively aligned
+        eigenvalues ($\lambda < d$).
+        The penalty is motivated by axiom A3, not derived from it.
+      \item Recomputed by explicit diagonalisation, the valence-$6$ and valence-$24$ comparisons
+        of earlier versions do not hold: $Q_8$, $D_4$ and $\mathbb{Z}_8$ share one spectrum,
+        $\mathrm{Dic}_3$ exceeds $Q_8$, $A_5$ exceeds $2I$ in normalised capacity for
+        $\alpha \geq 0.25$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
+      \item At fixed valence the capacity is unbounded (Proposition~\ref{prop:unbounded}), so the
+        global maximality conjecture is refuted, and the maximality proposition for neutral
+        generating sets is false.
+      \item What holds is the central-lift decomposition (Proposition~\ref{prop:lift}): a double
+        cover has the capacity of its quotient, with the image multiset, plus a strictly positive
+        odd-sector surplus, equal to $4\sqrt3$ for $2O$ over $S_4$ and to
+        $24e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$ for $2I$ over $A_5$.
+      \item The Ramanujan property bounds the non-trivial eigenvalues on both sides and does not
+        maximise the capacity.
+      \item The groups carrying faithful neutral generators in dimension two are classified
+        (Section~\ref{sec:neutral-classification}); the binary dihedral groups belong to that
+        class, and spectral capacity does not separate them from the binary polyhedral groups.
+    \end{enumerate}
 
-  \begin{enumerate}
-    \item The spectral capacity $\CC(G,S)$ is the natural Peter--Weyl
-    aggregate of per-sector admissibility windows.
-    It reduces to $\sum_{\rho \neq \mathbf{1}} (\dim\rho)^2
-    A^{\max}_\rho / c_{\mathrm{BI}}$, making the physical content
-    transparent.
+    \noindent
+    Spectral capacity, as defined here, does not select binary polyhedral groups.
+    Any role it may play in the programme would require a different normalisation or an
+    additional constraint, which this paper does not supply.
 
-    \item The naive functional $\CC$ is inflated by sectors with
-    $\mu_\rho > 0$ (constructive alignment).
-    This inflation does not reflect genuine admissibility and
-    should be penalised.
-
-    \item The penalised functionals $\CC_0$ (hard threshold) and
-    $\CC_\alpha$ (soft) restore the quaternionic advantage.
-    At $d=6$, $Q_8$ is the unique group for which
-    $\CC = \CC_0 = \CC_\alpha$ because its non-trivial sectors
-    are all neutral or negatively aligned.
-
-    \item The Ramanujan property does not maximise $\CC$ directly.
-    It acts as a spectral consistency condition
-    (Proposition~\ref{prop:ramanujan-regularization}), preventing
-    pathological blow-up from anomalously soft modes and
-    protecting the spinorial hierarchy against excessive spectral
-    compression.
-
-    \item The binary-polyhedral maximality conjecture
-    (Conjecture~\ref{conj:binary-polyhedral-maximality}) is a
-    precise, testable statement.
-    Its deepest justification is the Hurwitz theorem
-    (Proposition~\ref{prop:hurwitz}): the binary polyhedral groups
-    are the finite-group realisation of the unique associative
-    normed division algebra in dimension $3$, and, given three
-    linearly independent neutral generators (a supplied hypothesis),
-    the neutral-generator constraint in dimension $2$ yields
-    the $\mathfrak{su}(2)$ structure.
-
-    \item The conjecture has been verified computationally through
-    Steps~A and~B (Section~\ref{sec:open}) and closed analytically
-    for $d \in \{6, 12, 24\}$ by Theorem~\ref{thm:bp-maximality}
-    (Step~C) and for the dicyclic exclusion by Step~D
-    (Proposition~\ref{prop:bp-maximality}).
-    At $d=24$, $2I$ beats $A_5$ by $+37\%$ at large $\alpha$
-    (Table~\ref{tab:d24}).
-    The same pattern holds uniformly across the binary chain
-    $Q_8 \subset 2T \subset 2O \subset 2I$: in every matched pair
-    with its $\mathrm{SO}(3)$ counterpart, the naive capacity at
-    $\alpha=0$ may favour the $\mathrm{SO}(3)$ side through
-    constructive alignment, whereas $\CC_\alpha$ for $\alpha>0$
-    consistently selects the $\mathrm{SU}(2)$ binary cover
-    (Figure~\ref{fig:stepB}).
-    The exclusion of binary dihedral groups $\mathrm{Dic}_n$ ($n \ge 3$)
-    follows from the adjoint identity $\hat{A}_{\mathrm{adj}} = 2M - I$
-    (Lemma~\ref{lem:adj-identity}): axis confinement to a plane forces
-    $\mu_{\mathrm{adj}} \ge 0$, preventing the exponential capacity growth
-    that the isotropic icosahedral distribution achieves.
-  \end{enumerate}
-
-  \medskip\noindent
-  The adjoint identity $\hat{A}_{\mathrm{adj}} = 2M - I$
-  (Lemma~\ref{lem:adj-identity}) is the key structural fact:
-  it translates the geometric anisotropy of binary dihedral groups
-  into a spectral obstruction, which the Plancherel bound
-  (Lemma~\ref{lem:plancherel}) and the monotonicity of the capacity gap
-  then convert into a strict inequality for all $\alpha > 0$.
-  The binary-polyhedral maximality of $\CC_\alpha$ is therefore a
-  near-corollary of the Hurwitz classification, mediated by the
-  isotropic distribution of icosahedral axes in $\mathrm{SU}(2)$.
-
-  \bigskip\noindent
-  \textbf{Acknowledgements.}
-  This note is a companion to the spectral admissibility programme
-  developed in the SpectralAdmissibilityNote series.
-  The formulation of $\CC_\alpha$ was suggested in working correspondence
-  on the programme.
+    \bigskip\noindent
+    \textbf{Acknowledgements.}
+    This note is a companion to the spectral admissibility programme
+    developed in the SpectralAdmissibilityNote series.
+    The formulation of $\CC_\alpha$ was suggested in working correspondence
+    on the programme.
+    Portions of the development and of the version~3.0 recomputation benefited from iterative
+    interactions with large language models used as analytical assistants; the results and their
+    interpretation remain the author's responsibility.
 
   \clearpage
   \bibliographystyle{plain}
-      \bibliography{cosmochrony-bibliography}
+  \bibliography{cosmochrony-bibliography}
 
 \end{document}

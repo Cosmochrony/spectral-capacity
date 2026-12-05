@@ -1,211 +1,267 @@
+"""Spectral capacity of finite Cayley graphs: reproducible computation for SpectralCapacity 3.0.
+
+Every value in the paper's tables is produced by this script. No character value is typed by hand.
+
+For a finite group G and a symmetric generating multiset S (|S| = d), the Cayley Laplacian
+L = d - A, (A f)(x) = sum_{s in S} f(x s), is diagonalised on l^2(G). The capacities are
+
+    C_alpha(G,S) = sum over eigenvalues lam > 0 of L (with multiplicity) of
+                   exp(-alpha * max(d - lam, 0)) / sqrt(lam),
+    C(G,S)       = C_alpha at alpha = 0,
+    C_0(G,S)     = hard threshold: sum over lam >= d (i.e. mu = d - lam <= 0) of 1/sqrt(lam),
+    C_sc         = C / (|G| sqrt(d)).
+
+When S is a union of conjugacy classes (as a multiset), L acts on the rho-isotypic block of l^2(G)
+(dimension (dim rho)^2) by the scalar lambda_rho = d - mu_rho, mu_rho = (1/dim rho) sum_s chi_rho(s),
+so these spectral formulas coincide with the sums over irreducible representations used in the paper.
+
+Groups are built from unit quaternions (Q8, 2T, 2O, 2I, Dic_n, all inside SU(2)), permutations
+(D4, S4, A5) or residues (Z_n). Run:  python spectral_capacity.py  (numpy only; deterministic).
 """
-Spectral capacity functional - valence-normalized comparison.
-
-C(G, S) = sum_{lambda>0} (dim rho)^2 / sqrt(lambda)
-
-Key issue: raw C is valence-dependent because lambda = d - mu.
-We therefore report BOTH:
-  - C_norm = C(G,S) / |G|
-  - C_scaled = C(G,S) / (|G| * sqrt(d))   [removes sqrt(d) scaling]
-
-For a fair comparison, we also show results at fixed d=6 where possible,
-and flag groups computed at other valences.
-"""
+import itertools
 
 import numpy as np
-from dataclasses import dataclass
-from typing import List, Tuple
+
+ALPHAS = (0.0, 0.25, 0.5, 1.0, 5.0)
 
 
-@dataclass
-class RepData:
-    label: str
-    dim: int
-    mu: float
-    lam: float
-    multiplicity: int
-    A_max: float
+# ---------------------------------------------------------------- groups
+
+def quat_mul(a, b):
+    a0, a1, a2, a3 = a
+    b0, b1, b2, b3 = b
+    return (a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3, a0 * b1 + a1 * b0 + a2 * b3 - a3 * b2,
+            a0 * b2 - a1 * b3 + a2 * b0 + a3 * b1, a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0)
 
 
-def rep(label, dim, mu, d):
-    lam = d - mu
-    return RepData(label, dim, mu, lam, dim*dim,
-                   1.0/np.sqrt(lam) if lam > 1e-12 else np.inf)
+def qkey(q):
+    return tuple(round(x, 9) + 0.0 for x in q)
 
 
-def capacity(reps, order, d):
-    nz = [r for r in reps if r.lam > 1e-12]
-    C = sum(r.multiplicity / np.sqrt(r.lam) for r in nz)
-    C_norm   = C / order
-    C_scaled = C / (order * np.sqrt(d))  # removes sqrt(d) dimension
-    lam_min  = min(r.lam for r in nz)
-    lam_max  = max(r.lam for r in nz)
-    R        = np.sqrt(lam_max / lam_min)
-    return C, C_norm, C_scaled, lam_min, lam_max, R
+def closure(gens, mul, ident, k=lambda x: x):
+    elems = {k(ident): ident}
+    frontier = [ident]
+    while frontier:
+        new = []
+        for x in frontier:
+            for g in gens:
+                y = mul(x, g)
+                if k(y) not in elems:
+                    elems[k(y)] = y
+                    new.append(y)
+        frontier = new
+    return list(elems.values())
 
 
-# ==========================================================================
-# d = 6 groups  (direct comparison)
-# ==========================================================================
-d6_groups = {}
+class Group:
+    def __init__(self, name, elems, mul, k):
+        self.name, self.elems, self.k = name, elems, k
+        self.idx = {k(e): i for i, e in enumerate(elems)}
+        self.n = n = len(elems)
+        self.table = np.array([[self.idx[k(mul(a, b))] for b in elems] for a in elems])
+        self.e = next(i for i in range(n) if all(self.table[i, j] == j for j in range(n)))
+        self.inv = [next(j for j in range(n) if self.table[i, j] == self.e) for i in range(n)]
+        self.order = [self._ord(i) for i in range(n)]
 
-# Z_8 with S={+/-1, +/-2 mod 8} ... d=4 minimum for abelian of order 8.
-# For d=6: use Z_6 with all non-identity, d=5... not clean.
-# Best abelian comparison at d=6: Z_2 x Z_2 x ... not order 8.
-# Use Z_8 with S = {1,2,3,5,6,7} mod 8 (all non-trivial), d=6:
-#   mu_k = sum_{s in S} cos(2pi k s / 8), k=0..7
-# S = {1,2,3,5,6,7} -> these are all elements except 0 and 4.
-S_Z8 = [1, 2, 3, 5, 6, 7]
-d = 6
-Z8_reps = []
-for k in range(8):
-    mu_k = sum(np.cos(2*np.pi*k*s/8) for s in S_Z8)
-    Z8_reps.append(rep(f"chi_{k}", 1, float(np.real(mu_k)), d))
-d6_groups["Z_8"] = (8, d, Z8_reps)
+    def _ord(self, i):
+        x, m = i, 1
+        while x != self.e:
+            x = self.table[x, i]
+            m += 1
+        return m
 
-# D_4 at d=6: S = {r,r^{-1}, s, rs, r^2s, r^3s} (2 rotations + 4 reflections)
-# mu values computed above: rho_0->6, rho_1->2, rho_2->-2, rho_3->-2, rho_4->0
-d6_groups["D_4"] = (8, 6, [
-    rep("rho_0", 1,  6.0, 6),
-    rep("rho_1", 1,  2.0, 6),
-    rep("rho_2", 1, -2.0, 6),
-    rep("rho_3", 1, -2.0, 6),
-    rep("rho_4", 2,  0.0, 6),
-])
+    def generated(self, S):
+        reach, fr = {self.e}, [self.e]
+        while fr:
+            nf = []
+            for x in fr:
+                for s in S:
+                    y = self.table[x, s]
+                    if y not in reach:
+                        reach.add(y)
+                        nf.append(y)
+            fr = nf
+        return len(reach)
 
-# Q_8 at d=6 (from paper)
-d6_groups["Q_8"] = (8, 6, [
-    rep("rho_0", 1,  6.0, 6),
-    rep("rho_1", 1, -2.0, 6),
-    rep("rho_2", 1, -2.0, 6),
-    rep("rho_3", 1, -2.0, 6),
-    rep("rho_4", 2,  0.0, 6),
-])
-
-# 2T at d=6: S = all 6 order-4 elements (one conjugacy class)
-# mu: dim-1 reps: 6, 6*Re(omega), 6*Re(omega^2) = 6, -3, -3
-# dim-2 reps: 0 (Pauli tracelessness)
-# dim-3 rep: (6*(-1))/3 = -2  -> lam=8
-omega = np.exp(2j*np.pi/3)
-d6_groups["2T"] = (24, 6, [
-    rep("rho_0", 1,  6.0,                  6),
-    rep("rho_1", 1,  float(np.real(6*omega)),   6),   # mu=-3, lam=9
-    rep("rho_2", 1,  float(np.real(6*omega**2)),6),   # mu=-3, lam=9
-    rep("rho_3", 2,  0.0,                  6),        # lam=6
-    rep("rho_4", 2,  0.0,                  6),
-    rep("rho_5", 2,  0.0,                  6),
-    rep("rho_6", 3, -2.0,                  6),        # lam=8
-])
-
-# ==========================================================================
-# Natural generating sets (not d=6)
-# ==========================================================================
-other_groups = {}
-
-# A_4 at d=11 (all non-identity)
-omega = np.exp(2j*np.pi/3)
-mu1 = float(np.real(3*1 + 4*omega + 4*omega**2))   # = -1
-mu2 = float(np.real(3*1 + 4*omega**2 + 4*omega))   # = -1
-other_groups["A_4"] = (12, 11, [
-    rep("rho_0", 1, 11.0, 11),
-    rep("rho_1", 1, mu1,  11),
-    rep("rho_2", 1, mu2,  11),
-    rep("rho_3", 3, -1.0, 11),
-])
-
-# S_4 at d=12 (transpositions + 4-cycles)
-other_groups["S_4"] = (24, 12, [
-    rep("rho_1", 1,  12.0, 12),
-    rep("rho_2", 1, -12.0, 12),
-    rep("rho_3", 2,   0.0, 12),
-    rep("rho_4", 3,   0.0, 12),
-    rep("rho_5", 3,   0.0, 12),
-])
-
-# 2I at d=24 (from paper)
-other_groups["2I"] = (120, 24, [
-    rep("chi_1", 1,  24.0, 24),
-    rep("chi_2", 2,   6.0, 24),
-    rep("chi_3", 3,   4.0, 24),
-    rep("chi_4", 4,   6.0, 24),
-    rep("chi_5", 5,   0.0, 24),
-    rep("chi_6", 6,  -4.0, 24),
-])
-
-# ==========================================================================
-# Print tables
-# ==========================================================================
-def print_group_table(label, groups_dict):
-    print(f"\n{'='*92}")
-    print(f"  {label}")
-    print(f"{'='*92}")
-    hdr = (f"  {'Group':<8} {'|G|':>5} {'d':>4}  "
-           f"{'C(G)':>8} {'C_norm':>9} {'C_scaled':>10}  "
-           f"{'lam_min':>8} {'lam_max':>8}  {'R':>7}")
-    print(hdr)
-    print(f"  {'-'*88}")
-    rows = []
-    for name, (order, d, reps) in groups_dict.items():
-        C, C_norm, C_sc, lm, lM, R = capacity(reps, order, d)
-        rows.append((C_sc, name, order, d, C, C_norm, C_sc, lm, lM, R))
-    rows.sort(key=lambda x: -x[0])
-    for row in rows:
-        _, name, order, d, C, C_norm, C_sc, lm, lM, R = row
-        print(f"  {name:<8} {order:>5} {d:>4}  "
-              f"{C:>8.3f} {C_norm:>9.5f} {C_sc:>10.6f}  "
-              f"{lm:>8.4f} {lM:>8.4f}  {R:>7.4f}")
-    print(f"  {'='*88}")
+    def by_order(self, o):
+        return [x for x in range(self.n) if self.order[x] == o]
 
 
-print_group_table("Fixed valence d=6  (direct fair comparison)", d6_groups)
-print_group_table("Natural generating sets  (for completeness)", other_groups)
+def quat_group(name, gens):
+    return Group(name, closure(gens, quat_mul, (1.0, 0.0, 0.0, 0.0), qkey), quat_mul, qkey)
 
-# ==========================================================================
-# Sector comparison within order-8 groups (d=6)
-# ==========================================================================
-print("\n\nSECTOR DETAIL: order-8 groups at d=6")
-print("="*60)
-for name in ["Z_8", "D_4", "Q_8"]:
-    order, d, reps = d6_groups[name]
-    print(f"\n{name}:")
-    print(f"  {'Sector':<12} {'dim':>4} {'mu':>7} {'lam':>7} "
-          f"{'mult':>6} {'A_max':>8}")
-    for r in reps:
-        if r.lam < 1e-12:
-            tag = "  (zero mode)"
-        else:
-            tag = ""
-        A_str = f"{r.A_max:.4f}" if r.A_max < 1e6 else "inf"
-        print(f"  {r.label:<12} {r.dim:>4} {r.mu:>7.3f} {r.lam:>7.3f} "
-              f"{r.multiplicity:>6} {A_str:>8}{tag}")
 
-# ==========================================================================
-# Sector comparison within order-24 groups
-# ==========================================================================
-print("\n\nSECTOR DETAIL: order-24 groups")
-print("="*60)
-for name in ["2T", "S_4"]:
-    if name in d6_groups:
-        order, d, reps = d6_groups[name]
-    else:
-        order, d, reps = other_groups[name]
-    print(f"\n{name} (d={d}):")
-    print(f"  {'Sector':<12} {'dim':>4} {'mu':>7} {'lam':>7} "
-          f"{'mult':>6} {'A_max':>8}")
-    for r in reps:
-        if r.lam < 1e-12:
+def perm_group(name, gens):
+    mul = lambda p, q: tuple(p[q[i]] for i in range(len(p)))
+    return Group(name, closure(gens, mul, tuple(range(len(gens[0])))), mul, lambda x: x)
+
+
+def cyclic(n):
+    return Group(f"Z_{n}", list(range(n)), lambda a, b: (a + b) % n, lambda x: x)
+
+
+I_, J_ = (0, 1, 0, 0), (0, 0, 1, 0)
+H = 0.5
+W = (H, H, H, H)
+PHI = (1 + np.sqrt(5)) / 2
+Q8 = quat_group("Q8", [I_, J_])
+T2 = quat_group("2T", [I_, J_, W])
+O2 = quat_group("2O", [I_, J_, W, (1 / np.sqrt(2), 1 / np.sqrt(2), 0, 0)])
+I2 = quat_group("2I", [I_, J_, W, (H, PHI / 2, 1 / (2 * PHI), 0)])
+D4 = perm_group("D4", [(1, 2, 3, 0), (0, 3, 2, 1)])
+S4 = perm_group("S4", [(1, 0, 2, 3), (1, 2, 3, 0)])
+A5 = perm_group("A5", [(1, 2, 0, 3, 4), (0, 1, 3, 4, 2)])
+assert (Q8.n, T2.n, O2.n, I2.n, D4.n, S4.n, A5.n) == (8, 24, 48, 120, 8, 24, 60)
+
+
+def dic(n):
+    """Binary dihedral group of order 4n inside SU(2)."""
+    return quat_group(f"Dic_{n}", [(np.cos(np.pi / n), np.sin(np.pi / n), 0, 0), J_])
+
+
+# ---------------------------------------------------------------- capacities
+
+def spectrum(G, S):
+    A = np.zeros((G.n, G.n))
+    for x in range(G.n):
+        for s in S:
+            A[x, G.table[x, s]] += 1
+    assert np.allclose(A, A.T), "S is not symmetric"
+    return len(S) - np.linalg.eigvalsh(A)
+
+
+def capacities(G, S, alphas=ALPHAS):
+    d = len(S)
+    lam = spectrum(G, S)
+    nz = lam[lam > 1e-9]
+    Ca = [float(np.sum(np.exp(-a * np.maximum(d - nz, 0)) / np.sqrt(nz))) for a in alphas]
+    C0 = float(np.sum(1 / np.sqrt(nz[nz >= d - 1e-9])))
+    return Ca, C0
+
+
+def spec_str(G, S):
+    u, c = np.unique(np.round(spectrum(G, S), 6) + 0.0, return_counts=True)
+    if len(u) > 8:
+        return f"({len(u)} distinct values, min nonzero {u[1]:g})"
+    return ", ".join(f"{x:g}^{m}" for x, m in zip(u, c))
+
+
+def row(G, S, label, alphas=ALPHAS):
+    d = len(S)
+    Ca, C0 = capacities(G, S, alphas)
+    nrm = G.n * np.sqrt(d)
+    print(f"{label:<36}|G|={G.n:<4} d={d:<3} <S>={G.generated(S):<4} spectrum {spec_str(G, S)}")
+    print(f"{'':<36}C_alpha  " + "  ".join(f"a={a:g}:{v:9.4f}" for a, v in zip(alphas, Ca))
+          + f"   C_0:{C0:9.4f}")
+    print(f"{'':<36}C_sc     " + "  ".join(f"a={a:g}:{v / nrm:9.4f}" for a, v in zip(alphas, Ca))
+          + f"   C_0,sc:{C0 / nrm:9.4f}")
+    return Ca, C0
+
+
+# ---------------------------------------------------------------- tables
+
+def table_d6():
+    print("=== Valence d = 6 (Tables 1-2) ===")
+    row(Q8, Q8.by_order(4), "Q8, S={±i,±j,±k}")
+    for omit in [x for x in range(D4.n) if D4.order[x] == 2]:
+        S = [x for x in range(D4.n) if x not in (D4.e, omit)]
+        row(D4, S, f"D4, S = D4 minus {{e, {D4.elems[omit]}}}")
+    row(cyclic(8), [1, 2, 3, 5, 6, 7], "Z8, S={±1,±2,±3}")
+    S2T = T2.by_order(4)
+    print(f"2T order-4 class generates a subgroup of order {T2.generated(S2T)} (= Q8)")
+    row(T2, S2T, "2T, S=order-4 class (not generating)")
+    D3 = dic(3)
+    row(D3, D3.by_order(4), "Dic3 (order 12), S=order-4 elements")
+    for n in (12, 30, 100):
+        row(cyclic(n), [1, n - 1, 2, n - 2, 3, n - 3], f"Z_{n}, S={{±1,±2,±3}}")
+
+
+def table_d12():
+    print("\n=== Valence d = 12: 2O over S4 (Theorem, lift) ===")
+    S2O = O2.by_order(8)
+    Ca2O, _ = row(O2, S2O, "2O, S=order-8 elements")
+    four = [x for x in range(S4.n) if S4.order[x] == 4]
+    CaS4, _ = row(S4, four * 2, "S4, 4-cycles twice (image multiset)")
+    print("difference C(2O) - C(S4 multiset):", [round(float(a - b), 6) for a, b in zip(Ca2O, CaS4)],
+          " 4*sqrt(3) =", round(float(4 * np.sqrt(3)), 6))
+
+
+def table_d24():
+    print("\n=== Valence d = 24: 2I over A5 (Table 3, Theorem, lift) ===")
+    Ca10, _ = row(I2, I2.by_order(10), "2I, S=order-10 elements")
+    row(I2, I2.by_order(5), "2I, S=order-5 elements")
+    CaA5, _ = row(A5, A5.by_order(5), "A5, S=5-cycles")
+    print("difference C(2I,ord10) - C(A5):", [round(a - b, 4) for a, b in zip(Ca10, CaA5)])
+    print("closed form 24 e^{-6a}/sqrt18 + 36/sqrt28:",
+          [round(float(24 * np.exp(-6 * a) / np.sqrt(18) + 36 / np.sqrt(28)), 4) for a in ALPHAS])
+    print("closed form C(A5) = 18 e^{-4a}/sqrt20 + 16/sqrt30 + 25/sqrt24:",
+          [round(float(18 * np.exp(-4 * a) / np.sqrt(20) + 16 / np.sqrt(30) + 25 / np.sqrt(24)), 4)
+           for a in ALPHAS])
+    for n in (60, 120, 480):
+        S = [x for k in range(1, 13) for x in (k, n - k)]
+        row(cyclic(n), S, f"Z_{n}, S={{±1,...,±12}}")
+
+
+def neutral_counterexample():
+    print("\n=== Neutral generating sets of size 6 (withdrawn proposition) ===")
+    al = (0.0, 0.5, 1.0, 5.0, 50.0)
+    O4 = I2.by_order(4)  # the order-4 elements of SU(2) are exactly the traceless ones
+    pairs = sorted({tuple(sorted((x, I2.inv[x]))) for x in O4})
+    best, count = None, 0
+    for trip in itertools.combinations(pairs, 3):
+        S = [y for p in trip for y in p]
+        if I2.generated(S) != I2.n:
             continue
-        print(f"  {r.label:<12} {r.dim:>4} {r.mu:>7.3f} {r.lam:>7.3f} "
-              f"{r.multiplicity:>6} {r.A_max:>8.4f}")
+        count += 1
+        v = capacities(I2, S, (0.0,))[0][0]
+        if best is None or v > best[0]:
+            best = (v, S)
+    Ca, _ = capacities(I2, best[1], al)
+    print(f"2I: {count} neutral generating 6-sets; max C (alpha=0) = {best[0]:.3f};"
+          f" this set: " + ", ".join(f"a={a:g}:{v:.3f}" for a, v in zip(al, Ca)))
+    for n in (3, 5, 10, 20, 40, 80):
+        D = dic(n)
+        j = D.idx[qkey(J_)]
+        a = D.idx[qkey((np.cos(np.pi / n), np.sin(np.pi / n), 0, 0))]
+        ja = D.table[j, a]
+        ja2 = D.table[ja, a]
+        S = [j, D.inv[j], ja, D.inv[ja], ja2, D.inv[ja2]]
+        assert all(abs(D.elems[s][0]) < 1e-9 for s in S)  # traceless (neutral) generators
+        Ca, _ = capacities(D, S, al)
+        print(f"Dic_{n:<3}|G|={D.n:<4}<S>={D.generated(S):<4}"
+              + ", ".join(f"a={a:g}:{v:.3f}" for a, v in zip(al, Ca)))
 
-print("\n\nKEY INSIGHT: C_scaled comparison at d=6")
-print("="*60)
-print("A higher C_scaled means more total admissible relational capacity.")
-print("Groups ranked by C_scaled (valence-independent):\n")
-all_d6 = []
-for name, (order, d, reps) in d6_groups.items():
-    C, C_norm, C_sc, lm, lM, R = capacity(reps, order, d)
-    all_d6.append((C_sc, name, order))
-all_d6.sort(key=lambda x: -x[0])
-for rank, (C_sc, name, order) in enumerate(all_d6, 1):
-    print(f"  {rank}. {name:<6}  |G|={order:>3}   C_scaled={C_sc:.6f}")
+
+def lift_check():
+    print("\n=== Central-lift decomposition (Proposition): C(cover) - C(quotient) = odd-sector part ===")
+    cases = [(Q8, Q8.by_order(4), "Q8 -> V4"), (O2, O2.by_order(8), "2O -> S4"),
+             (I2, I2.by_order(10), "2I -> A5"), (I2, I2.by_order(4), "2I -> A5 (order-4)")]
+    for G, S, label in cases:
+        minus = G.idx[qkey((-1.0, 0.0, 0.0, 0.0))]
+        # quotient group G/{±1}: classes {x, -x}; build its Cayley operator on even functions
+        A = np.zeros((G.n, G.n))
+        for x in range(G.n):
+            for s in S:
+                A[x, G.table[x, s]] += 1
+        P_even = np.zeros((G.n, G.n))
+        for x in range(G.n):
+            mx = G.table[x, minus]
+            P_even[x, x] += 0.5
+            P_even[x, mx] += 0.5
+        d = len(S)
+        ev = np.linalg.eigvalsh(P_even @ A @ P_even + 10 * d * (np.eye(G.n) - P_even))
+        ev_even = ev[ev < 5 * d]
+        P_odd = np.eye(G.n) - P_even
+        ev = np.linalg.eigvalsh(P_odd @ A @ P_odd + 10 * d * P_even)
+        ev_odd = ev[ev < 5 * d]
+        lam_odd = d - ev_odd
+        print(f"{label:<22} d={d:<3} even/odd sector sizes {len(ev_even)}/{len(ev_odd)};"
+              f" min odd Laplacian eigenvalue {lam_odd.min():.4f} (> 0)")
+
+
+if __name__ == "__main__":
+    table_d6()
+    table_d12()
+    table_d24()
+    neutral_counterexample()
+    lift_check()

@@ -1,168 +1,112 @@
-This repository contains the source of the **Spectral Capacity** Cosmochrony paper  
-*Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*.
+This repository contains the source of the **Spectral Capacity** Cosmochrony paper
+*Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality*.
 
-This work extends the **spectral admissibility programme** by introducing a
-global functional that aggregates admissible modal capacity across all
-representation sectors of a relational Cayley graph.
+The paper defines a global functional that aggregates the one-mode admissibility windows of the
+**spectral admissibility programme** over all sectors of a finite Cayley graph, and asks whether it
+singles out binary polyhedral groups. Version 3.0 answers that it does not.
 
-While spectral admissibility constrains individual modes under bounded flux,
-the spectral capacity functional measures the **total admissible capacity
-of a relational structure**.
+## Version 3.0 (correction)
 
-## Core Result
+Versions 1.0–2.1 were titled *Spectral Capacity Functional and the Binary-Polyhedral Maximality
+Conjecture*. They claimed that binary polyhedral groups maximise the penalised capacity at fixed
+valence, proved it for $d \in \{6, 12, 24\}$, and extended it to all finite subgroups of
+$\mathrm{SU}(2)$ with neutral generators. Version 3.0 recomputes every value by explicit
+diagonalisation of the Cayley Laplacian (`code/spectral_capacity.py`) and withdraws:
 
-For a finite group $G$ with symmetric generating set $S$, the **spectral capacity**
-of the Cayley graph $\Gamma(G,S)$ is defined as
+- the valence-6 maximality of $Q_8$ (former Theorem, part (i)) and the claim that every competitor
+  reduces to the $\mathrm{SO}(3)$-quotient case;
+- the global maximality conjecture, which is refuted;
+- the maximality proposition for neutral generating sets and the "Plancherel bound" lemma used in
+  its proof;
+- the former valence-6 and valence-24 tables, the Step B table and its placeholder figure.
 
-$C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}}$
+The former script typed adjacency eigenvalues by hand and carried errors; it is replaced.
 
-where
+## Definitions
 
-- $\rho$ runs over irreducible representations
-- $\lambda_\rho$ is the Laplacian eigenvalue in sector $\rho$
-- $(\dim\rho)^2$ is the Peter–Weyl multiplicity in $\ell^2(G)$
+For a finite group $G$ and a symmetric generating multiset $S$, $|S| = d$, let $L = d - A$ be the
+Cayley Laplacian on $\ell^2(G)$. The **spectral capacity** is
 
-This functional is the **Peter–Weyl aggregation of admissibility windows**:
+$C(G,S)=\sum_{\lambda\in\mathrm{spec}(L),\,\lambda>0}\frac{1}{\sqrt{\lambda}}$
 
-$C(G,S) \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$
+with multiplicity. When $S$ is a union of conjugacy classes, $L$ acts on the $\rho$-isotypic block
+by $\lambda_\rho = d - \mu_\rho$, and
 
-and therefore quantifies the **global admissible spectral capacity** of the system.
+$C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$,
 
-## Interference and Penalised Variants
+the Peter–Weyl aggregate of the windows $A_\rho^{\max} = c_{\mathrm{BI}}/\sqrt{\lambda_\rho}$.
 
-Naive aggregation introduces an artefact:  
-constructive alignment between $S$ and certain representations lowers
-$\lambda_\rho$ and artificially inflates capacity.
+Eigenvalues $\lambda < d$ (constructive alignment, $\mu > 0$) inflate $C$. Two penalised variants
+remove them:
 
-This violates the admissibility principle (no premature selection).
+$C_0(G,S)=\sum_{\lambda\ge d}\frac{1}{\sqrt{\lambda}}, \qquad C_\alpha(G,S)=\sum_{\lambda>0}\frac{e^{-\alpha\max(d-\lambda,0)}}{\sqrt{\lambda}}$.
 
-Two corrected functionals are introduced.
+The penalty is motivated by axiom A3 (no premature selection), not derived from it.
 
-### Hard-threshold capacity
+## Results
 
-$C_0(G,S)= \sum_{\rho} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \mathbf{1}[\mu_\rho\le0]$
+**Central-lift decomposition (proved).** If $\pi\colon\widetilde G\to G$ has central kernel of
+order 2 and $\widetilde S$ generates $\widetilde G$, then
 
-### Soft penalised capacity
+$C_\alpha(\widetilde G,\widetilde S) = C_\alpha(G,\pi(\widetilde S)) + C_\alpha^{-}$, with $C_\alpha^{-} > 0$,
 
-$C_\alpha(G,S)= \sum_{\rho} \frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} e^{-\alpha \max(\mu_\rho,0)}$
+where $\pi(\widetilde S)$ is counted as a multiset and $C_\alpha^{-}$ is the odd-sector
+(spinorial) contribution. In closed form:
 
-The soft variant provides a continuous and structurally faithful formulation.
+- $d = 12$, $2O$ over $S_4$ (each four-cycle twice): surplus $4\sqrt{3}$ for every $\alpha$;
+- $d = 24$, $2I$ over $A_5$ (five-cycles): surplus $24e^{-6\alpha}/\sqrt{18} + 36/\sqrt{28}$.
 
-## Main Theorem (Verified Valences)
+This compares a double cover only with its own quotient.
 
-The central result of the paper is an **exact algebraic proof** of
-binary-cover dominance for the three valences relevant to the programme:
+**Counterexamples to maximality.**
 
-$d \in \{6, 12, 24\}$.
+- $d = 6$: $Q_8$, $D_4$ and $\mathbb{Z}_8$ have the same spectrum $0, 6^4, 8^3$;
+  $\mathrm{Dic}_3$ has $C_\alpha = 4.3712 > 2.6937 = C_\alpha(Q_8)$ for every $\alpha$.
+- Fixed valence: $C_\alpha(\mathbb{Z}_n, \{\pm1,\dots,\pm m\}) \to \infty$ as $n \to \infty$ (proved).
+- $d = 24$: in normalised capacity $C_{\alpha,\mathrm{sc}} = C_\alpha/(|G|\sqrt{d})$, $A_5$ exceeds
+  $2I$ for every $\alpha \ge 0.25$, and $\mathbb{Z}_{120}$ exceeds $2I$ for every $\alpha$.
+- Neutral generators, $d = 6$: every neutral generating set of $2I$ has $C_\alpha \le 54.754$,
+  while $\mathrm{Dic}_{80}$ reaches $C_\alpha \ge 92.66$.
 
-For each case, the corresponding binary polyhedral group strictly dominates
-its canonical SO(3)-quotient competitor at the level of the unnormalised capacity
-$C_\alpha$.
+**Ramanujan window.** The Ramanujan property bounds every non-trivial eigenvalue in
+$[(\sqrt{d-1}-1)^2, (\sqrt{d-1}+1)^2]$. It constrains the spectrum and does not maximise $C$.
 
-### Structure of the result
-
-- The **bosonic sectors** of a binary group reproduce exactly the capacity
-  of its SO(3) quotient:
-
-  $C_\alpha(\text{binary},\mathrm{bosonic}) = C_\alpha(\text{quotient})$
-
-- The **fermionic sectors** contribute a strictly positive surplus:
-
-  $C_\alpha(\text{binary}) = C_\alpha(\text{quotient}) + C_\alpha^{\mathrm{ferm}} > C_\alpha(\text{quotient})$
-
-- All structural differentiation between a binary group and its quotient
-  is therefore carried entirely by the **fermionic surplus**
-
-This yields strict dominance:
-
-- $Q_8$ at $d=6$
-- $2O$ over $S_4$ at $d=12$
-- $2I$ over $A_5$ at $d=24$
-
-The result is **purely algebraic** and relies only on classical character tables.
-
-## Conceptual Mechanism
-
-The maximality mechanism decomposes into three structural ingredients:
-
-1. **Neutral-generator structure**  
-   Binary groups admit generating sets with $\chi_\rho(s)=0$, preventing
-   artificial spectral inflation
-
-2. **Bosonic invariance under SU(2) → SO(3)**  
-   Quotienting preserves all bosonic contributions exactly
-
-3. **Fermionic surplus**  
-   Spinorial sectors add strictly positive capacity unavailable in SO(3)
-
-This explains why binary covers systematically dominate their quotients.
-
-## Dicyclic Exclusion
-
-Binary dihedral groups $\mathrm{Dic}_n$ are excluded structurally.
-
-Their generating axes are confined to a plane, leading to:
-
-- non-negative adjoint alignment $\mu_{\mathrm{adj}} \ge 0$
-- absence of exponential growth under penalisation
-
-This prevents them from competing with isotropic binary polyhedral groups.
-
-## Global Conjecture
-
-The general conjecture is:
-
-> For every admissible valence $d$, the binary polyhedral group $G_{\mathrm{bp}}(d)$
-> uniquely maximises $C_\alpha(G,S)$ among all groups with $|S|=d$.
-
-The proof is complete for $d \in \{6,12,24\}$ and reduces in general to:
-
-- classification of neutral generating sets
-- exclusion of dicyclic configurations
-
-## Ramanujan Property
-
-The Ramanujan property does not maximise $C_\alpha$ directly.
-
-It acts as a **spectral consistency condition**:
-
-- prevents artificial eigenvalue collapse
-- ensures that capacity reflects genuine structure rather than artefacts
+**Neutral generators.** The finite groups with faithful two-dimensional traceless generators are
+classified (Klein): they include the binary dihedral groups, which spectral capacity does not
+separate from the binary polyhedral groups.
 
 ## Status
 
-The framework is:
+Spectral capacity, as defined here, does not select binary polyhedral groups. Any role in the
+programme would need a different normalisation or an additional constraint, which the paper does
+not supply.
 
-- fully representation-theoretic
-- analytically closed for $d \in \{6,12,24\}$
-- structurally grounded in SU(2) representation theory
-- consistent with the spectral admissibility programme
+## Reproducing the tables
 
-It does not assume:
-
-- particle ontology
-- quantum postulates
-- external dynamics beyond bounded flux
-
-## Repository Structure
+```bash
+cd code
+pip install -r requirements.txt
+python spectral_capacity.py
 ```
-paper/
-├── pdf/ # Compiled Spectral Capacity paper
-├── tex/ # LaTeX sources
-└── README.md
+
+The output is stored in `code/spectral_capacity_output.txt`.
+
+## Repository structure
+
+```
+code/   # spectral_capacity.py (all table values), its output
+tex/    # LaTeX sources and bibliography
+out/    # compiled PDF
 ```
 
 ## Citation
 
 If you reference this work, please cite:
 
-> J. Beau, *Spectral Capacity Functional and the Binary-Polyhedral Maximality Conjecture*, Zenodo, 2026.
+> J. Beau, *Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of
+> Binary-Polyhedral Maximality*, Zenodo, 2026. https://doi.org/10.5281/zenodo.18945273
 
 ## Contributions
 
-This repository is intended as a research reference.
-
-Critical feedback, mathematical scrutiny, and independent spectral analyses
-are welcome.  
-Please open an issue to discuss conceptual points, technical details,
-or possible extensions.
+This repository is intended as a research reference. Critical feedback, mathematical scrutiny and
+independent spectral analyses are welcome; please open an issue.
