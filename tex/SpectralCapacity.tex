@@ -39,9 +39,9 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     The spectral capacity $C(G,S)$ is the sum of $1/\sqrt{\lambda}$ over the positive eigenvalues of
     the Cayley Laplacian, with multiplicity; when $S$ is a union of conjugacy classes it is the
     aggregate of these windows with Peter\textendash Weyl multiplicities,
-    $\sum_{\lambda_\rho > 0} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$, and an
-    interference-penalised variant $C_\alpha$ downweights sectors constructively aligned with the
-    generating set.
+    $\sum_{\lambda_\rho > 0} (\dim\rho)^{2}/\sqrt{\lambda_{\rho}}$.
+    An interference-penalised variant $C_\alpha$ downweights the eigenvalues $\lambda < d$, where
+    the generating set is constructively aligned.
     Earlier versions of this paper claimed that binary polyhedral groups maximise $C_\alpha$ at
     fixed valence, claimed a proof for $d \in \{6, 12, 24\}$, and extended the claim to all finite
     subgroups of $\mathrm{SU}(2)$ with neutral generators.
@@ -65,6 +65,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
     eigenvalues, and keeps the classification of finite groups admitting traceless generators.
     It establishes no selection of binary polyhedral groups by spectral capacity.
 
+    \enlargethispage{2\baselineskip}
     \medskip
     \noindent\textbf{Keywords:}
     Spectral graph theory; Cayley graphs; Representation theory; $\mathrm{SU}(2)$ subgroups;
@@ -157,8 +158,10 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
         = \frac{1}{c_{\mathrm{BI}}} \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
         (\dim\rho)^{2}\, A^{\max}_{\rho}
         = \sum_{\substack{\rho \in \widehat{G} \\ \lambda_{\rho} > 0}}
-        \frac{(\dim\rho)^{2}}{\sqrt{\lambda_{\rho}}}.
+        \frac{(\dim\rho)^{2}}{\sqrt{\lambda_{\rho}}}
       \end{equation}
+      for $S$ a union of conjugacy classes; Definition~\ref{def:capacity} gives the general form
+      through the Laplacian spectrum.
       No new parameter is introduced.
       Since $\sum_\rho (\dim\rho)^2 = |G|$, the functional is a sum of $|G| - 1$ positive terms
       when the graph is connected, each at least $1/\sqrt{2d}$, so $C(G,S) \geq (|G|-1)/\sqrt{2d}$
