@@ -34,7 +34,9 @@ by $\lambda_\rho = d - \mu_\rho$, and
 
 $C(G,S)=\sum_{\rho\in\widehat{G},\,\lambda_\rho>0}\frac{(\dim\rho)^2}{\sqrt{\lambda_\rho}} \propto \sum_{\rho\neq 1} (\dim\rho)^2 A_\rho^{\max}$,
 
-the Peter–Weyl aggregate of the windows $A_\rho^{\max} = c_{\mathrm{BI}}/\sqrt{\lambda_\rho}$.
+the Peter–Weyl aggregate of the windows $A_\rho^{\max} = c_{\mathrm{BI}}/\sqrt{\lambda_\rho}$. These windows are a
+hypothesis of the framework, not a consequence of the capacity axiom [A-cap] (they presuppose an oscillatory
+second-order sector); $C$ does not depend on $c_{\mathrm{BI}}$.
 
 Eigenvalues $\lambda < d$ (constructive alignment, $\mu > 0$) inflate $C$. Two penalised variants
 remove them:

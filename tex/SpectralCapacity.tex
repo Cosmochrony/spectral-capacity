@@ -23,21 +23,21 @@
 \newcommand{\Ghat}{\widehat{G}}
 \newcommand{\diag}{\mathrm{diag}}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdftitle={Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}, pdfauthor={J\'er\^ome Beau}, pdfsubject={Spectral capacity of finite Cayley graphs, version 3.0}, pdfkeywords={Spectral graph theory, Cayley graphs, central extensions, SU(2) subgroups}}
+\hypersetup{pdftitle={Spectral Capacity of Finite Cayley Graphs: Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}, pdfauthor={J\'er\^ome Beau}, pdfsubject={Spectral capacity of finite Cayley graphs, version 3.1}, pdfkeywords={Spectral graph theory, Cayley graphs, central extensions, SU(2) subgroups}}
 
 \title{Spectral Capacity of Finite Cayley Graphs:\\
 Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
 \author{Jérôme Beau}
-\date{December 2026, Version 3.0}
+\date{December 2026, Version 3.1}
 
 \begin{document}
   \maketitle
 
   \enlargethispage{2\baselineskip}
   \begin{abstract}
-    The bounded-flux admissibility constraint of the Cosmochrony framework assigns to each
+    A per-sector amplitude hypothesis of the Cosmochrony framework assigns to each
     spectral sector $\rho$ of a finite Cayley graph a maximal effective amplitude
-    $A^{\max}_{\rho} = c_{\mathrm{BI}}/\sqrt{\lambda_{\rho}}$.
+    $A^{\max}_{\rho} = c_{\mathrm{BI}}/\sqrt{\lambda_{\rho}}$; the capacity results do not depend on $c_{\mathrm{BI}}$.
     The spectral capacity $C(G,S)$ is the sum of $1/\sqrt{\lambda}$ over the positive eigenvalues of
     the Cayley Laplacian, with multiplicity; when $S$ is a union of conjugacy classes it is the
     aggregate of these windows with Peter\textendash Weyl multiplicities,
@@ -127,7 +127,7 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
 
     \subsection{The admissibility principle at the local level}
 
-      The spectral admissibility programme of the Cosmochrony framework assigns to each
+      The spectral admissibility programme of the Cosmochrony framework assigns, as a hypothesis, to each
       irreducible sector $\rho \in \widehat{G}$ of a finite Cayley graph $\Gamma(G, S)$
       a maximal effective amplitude
       \begin{equation}
@@ -135,7 +135,13 @@ Central-Lift Surplus and the Failure of Binary-Polyhedral Maximality}
       \end{equation}
       where $\lambda_{\rho} = |S| - \mu_{\rho}$ is the Laplacian eigenvalue of $\rho$ (for $S$ a
       union of conjugacy classes; Remark~\ref{rem:irrep-form}) and
-      $c_{\mathrm{BI}}$ is the Born\textendash Infeld saturation constant~\cite{Beau2026c}.
+      $c_{\mathrm{BI}}$ is the bound of the capacity axiom [A-cap] on the per-node relaxation rate~\cite{Beau2026c}.
+      The window is not a consequence of [A-cap]: it presupposes an oscillatory second-order sector with
+      frequency $\sqrt{\lambda_\rho}$, which~\cite{Beau2026c} does not supply (under its first-order relaxation flow a
+      mode of amplitude $A$ has rate $\lambda A$), and a single-mode reading, whereas [A-cap] bounds the per-node rate
+      of a superposition.
+      Here $\lambda_\rho$ is a dimensionless graph eigenvalue, so a time unit is implicit in the window.
+      The capacity $C(G,S)$ below divides $c_{\mathrm{BI}}$ out, and none of its results depends on this hypothesis.
       The one-mode analysis finds that the spin-$\frac{1}{2}$ sector achieves
       the largest $A^{\max}_{\rho}$ on $Q_{8}$, $2I$, and every member of the LPS family:
       this is a local statement, sector by sector.
